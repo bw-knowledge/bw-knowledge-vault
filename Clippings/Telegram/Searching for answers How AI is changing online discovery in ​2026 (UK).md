@@ -7,8 +7,7 @@ ContentType: Report
 captured_via: Telegram
 captured_at: 2026-07-21T15:22:40.236Z
 report_type: Full report (PDF)
-report_pdf: GB_tech_thematic_report_AI_and_web_search.pdf
-enriched_from: GB_tech_thematic_report_AI_and_web_search.pdf
+enriched_from: https://yougov.com/en-gb/reports/55114-uk-websearch-ai-report-2026
 enriched_at: 2026-07-23
 ---
 
@@ -51,7 +50,7 @@ AI search adoption, Search behavior, Consumer trust in AI, Generative Engine Opt
 
 ## Full Article
 
-> **Source note:** The text below is reconstructed from the full YouGov PDF report — *Great Britain web search and AI report 2026* (`GB_tech_thematic_report_AI_and_web_search.pdf`, 27 pp.). The original Telegram capture only reached the report's download-gate landing page; this version replaces that marketing copy with the report's actual findings. Figures are transcribed from the report's narrative callouts and data tables.
+> **Source note:** The text below is reconstructed from the full YouGov PDF report — *Great Britain web search and AI report 2026* (27 pp.; the PDF itself is not stored in the vault, see `source` for the report page). The original Telegram capture only reached the report's download-gate landing page; this version replaces that marketing copy with the report's actual findings. Figures are transcribed from the report's narrative callouts and data tables.
 ### Foreword
 
 The search box is one of the internet's most familiar interfaces: users type a query, search engines return links, and people decide which sources to trust. AI assistants challenge that pattern by offering an answer itself rather than a list of links. YouGov's findings suggest Brits are **not** abandoning search engines, but AI assistants are carving out a role in the search journey — especially when users want answers to direct questions, summaries, or help checking information.
