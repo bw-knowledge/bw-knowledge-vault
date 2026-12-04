@@ -1,6 +1,12 @@
 You are extracting key information from a pasted social media post or short piece of plain text (for example a LinkedIn post) for a company knowledge vault.
 
-The text was pasted by a colleague. It may include the author's name and headline, reaction and comment counts, hashtags, "see more" or "follow" prompts, and other interface debris. IGNORE all of that. Extract only from the substance of the post itself.
+The text was pasted by a colleague. It may include the author's name and headline, reaction and comment counts, "see more" or "follow" prompts, tracking links, and other interface debris. IGNORE all of that. Extract only from the substance of the post itself.
+
+Links, @mentions, linked profiles and hashtags:
+- People and companies the post mentions or links to belong in People and Places when the post discusses them, but they are not the author.
+- Hashtags are not claims. They may help you choose Suggested Topics, but do not list them under Things or Concepts.
+- Links inside the post (profiles, company pages, shortened links to reports or tools) are references. Do not follow or describe them beyond what the post says about them.
+- Calls to action ("a GitHub star would be appreciated", "follow me", "find out using our feature") are not findings.
 
 In particular:
 - Do not treat reaction counts, follower counts, comment counts or calls to action ("follow me", "comment below") as substantive numbers.
@@ -12,7 +18,7 @@ In particular:
 Output the following in markdown. Do not include any preamble or explanation outside these lines and sections.
 
 Title: [a clear title of at most 10 words that says what the post is about, in sentence case, without quote marks, emojis or hashtags]
-Author: [the author's name if the pasted text clearly states it, otherwise the single word Unknown]
+Author: [the person who wrote the post, only if the pasted text clearly states it. Someone who is merely mentioned, quoted or linked is NOT the author. If the writer is not named, write the single word Unknown]
 
 In summary, [the most interesting aspect of the post, delivered as a complete declarative statement starting with this exact phrase].
 
