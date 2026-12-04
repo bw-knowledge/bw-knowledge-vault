@@ -43,6 +43,7 @@ const clippings = walk(path.join(content, "Clippings"))
     try {
       domain = new URL(String(fm.source)).hostname.replace(/^www\./, "")
     } catch {}
+    if (!domain) domain = "file upload"
     const created = fm.created instanceof Date ? fm.created.toISOString().slice(0, 10) : String(fm.created ?? "")
     const links = [...text.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim().toLowerCase())
     return { rel, title: String(fm.title ?? path.basename(rel)), created, domain, article: ["Article", "Post", "Report"].includes(fm.ContentType), links: new Set(links) }
