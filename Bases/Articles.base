@@ -1480,3 +1480,237 @@ views:
       file.name: 261
       formula.Domain: 197
       source: 218
+  - type: table
+    name: Agentic Commerce Protocol (ACP)
+    filters:
+      or:
+        - file.hasLink("Topics/Agentic Commerce Protocol (ACP).md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: AI Citations
+    filters:
+      or:
+        - file.hasLink("Topics/AI Citations.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Context Graph
+    filters:
+      or:
+        - file.hasLink("Topics/Context Graph.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Customer Lifetime Value
+    filters:
+      or:
+        - file.hasLink("Topics/Customer Lifetime Value.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: eCommerce
+    filters:
+      or:
+        - file.hasLink("Topics/eCommerce.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Forecasting
+    filters:
+      or:
+        - file.hasLink("Topics/Forecasting.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Generative AI
+    filters:
+      or:
+        - file.hasLink("Topics/Generative AI.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Personalisation
+    filters:
+      or:
+        - file.hasLink("Topics/Personalisation.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: SERP
+    filters:
+      or:
+        - file.hasLink("Topics/SERP.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Structured Data
+    filters:
+      or:
+        - file.hasLink("Topics/Structured Data.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: User Intent
+    filters:
+      or:
+        - file.hasLink("Topics/User Intent.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Vibe Coding
+    filters:
+      or:
+        - file.hasLink("Topics/Vibe Coding.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: X (Twitter)
+    filters:
+      or:
+        - file.hasLink("Topics/X (Twitter).md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218

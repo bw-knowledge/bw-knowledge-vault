@@ -16,7 +16,7 @@
         12496,
         3296
       ],
-      "webhookId": "e10abf88-43bd-4ec8-a56a-7e2d0136e168",
+      "webhookId": "d258aabe-d965-4dba-8a00-60b90f0be926",
       "credentials": {
         "telegramApi": {
           "id": "xmI58emhYOVxw0jo",
@@ -156,7 +156,9 @@
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "Operation cancelled.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "3078e1b0-b7e8-42cb-a2bd-d0fb2c07d640",
       "name": "Cancelled Reply",
@@ -166,7 +168,104 @@
         13168,
         3104
       ],
-      "webhookId": "76b577ca-c645-4a7c-8e68-b02c184c4951",
+      "webhookId": "cc7390ef-b935-47bd-9a3b-4cb8d3059e2b",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "list",
+        "owner": {
+          "__rl": true,
+          "mode": "list",
+          "value": "bw-knowledge"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "Topics/"
+      },
+      "id": "d9e20171-40c3-4362-8800-24a777f3e29a",
+      "name": "List Topics",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        13168,
+        3296
+      ],
+      "webhookId": "6217197f-e384-44dc-8e10-283dd8467e04",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst errorItem = items.find(item => item.json.error);\nif (errorItem) {\n  const error = errorItem.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  return [{ json: { chatId, text: 'Unable to list topics from GitHub: ' + message } }];\n}\n\nconst topics = items\n  .map(item => item.json.name)\n  .filter(name => name && name.endsWith('.md'))\n  .map(name => name.replace(/\\.md$/, ''))\n  .sort();\n\nconst text = topics.length === 0\n  ? 'No topics yet...'\n  : 'Available topics:\\n' + topics.map(t => '- ' + t).join('\\n');\n\nreturn [{ json: { chatId, text } }];"
+      },
+      "id": "de73119e-56bc-4f4d-b73a-f5a30fd7b15f",
+      "name": "Format Topics Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        13392,
+        3296
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a48898d6-feb9-42e5-81a6-57fc586f07d3",
+      "name": "List Topics Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        13616,
+        3296
+      ],
+      "webhookId": "b4b25223-597e-4f42-aa24-29145ecc1526",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "📚 *Knowledge Hub Bot*\n\n*Commands:*\n• /clip and paste a URL → captures the article as a clipping\n• /list\\_topics → shows your current topic notes\n• /help → shows this message\n• /cancel or /reset → clears the current session\n\n*How it works:*\n1\\. Send me a link\n2\\. I fetch and summarise the article \\(\\~30 seconds\\)\n3\\. A formatted clipping appears in your Obsidian vault under Clippings/Telegram/\n4\\. The clipping includes a summary, headlines, entities, and suggested topics",
+        "additionalFields": {
+          "parse_mode": "MarkdownV2",
+          "appendAttribution": false
+        }
+      },
+      "id": "66b5a83b-06b3-475a-935e-3b14bc94e13f",
+      "name": "Help Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        13168,
+        3488
+      ],
+      "webhookId": "c9551c80-710c-40fe-a494-c28542c90280",
       "credentials": {
         "telegramApi": {
           "id": "xmI58emhYOVxw0jo",
@@ -222,498 +321,6 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "I didn't find a URL in your message. Use /clip and forward me a link to capture, or use /help.",
-        "additionalFields": {}
-      },
-      "id": "8d5f10a6-c27e-4216-bafe-50406b94d7b8",
-      "name": "No URL Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        13616,
-        3008
-      ],
-      "webhookId": "21ed174d-bc2a-425b-a1e7-3a16f724e150",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "📥 Capturing... this takes about 30 seconds.",
-        "additionalFields": {}
-      },
-      "id": "e763bd2b-d92b-4d13-893b-6987da56cd63",
-      "name": "Immediate Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        14288,
-        2928
-      ],
-      "webhookId": "27400ca1-f9a9-43c0-b7f7-842f82abb7ba",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsCode": "const firecrawlResult = $('Firecrawl Scrape').first().json;\nconst firecrawlData = firecrawlResult.data || firecrawlResult;\nconst markdown = firecrawlData.markdown || '';\nconst title = firecrawlData.metadata?.title || 'Untitled';\nconst url = $('Extract URL').first().json.url;\n\n// --- Fetch and decode the prompt template ---\n\nconst promptResult = $('Get Prompt Template').first();\n\nif (promptResult.error || promptResult.json?.error) {\n  const error = promptResult.error || promptResult.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to fetch Templates/URL Interpreter Prompt.md: ' + message);\n}\n\nfunction decodeContent(item) {\n  const json = item.json || {};\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n  if (typeof json.fileContent === 'string') return json.fileContent;\n  if (typeof json.data === 'string') return json.data;\n  return '';\n}\n\nconst promptTemplate = decodeContent(promptResult);\nif (!promptTemplate.trim()) {\n  throw new Error('Templates/URL Interpreter Prompt.md is empty');\n}\n\n// --- Build topic list and matched topics section ---\n\nconst topicsItems = $('GitHub List Topics Capture').all();\nconst topicListError = topicsItems.find(item => item.json.error);\nif (topicListError) {\n  const error = topicListError.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to list topics from GitHub: ' + message);\n}\n\nconst existingTopics = topicsItems\n  .map(item => item.json.name)\n  .filter(name => name && name.endsWith('.md'))\n  .map(name => name.replace(/\\.md$/, ''))\n  .sort();\n\nconst matchedTopicsSection = existingTopics.length > 0\n  ? `## Matched Topics\n\nFrom the following list of existing vault topic notes, identify any that this article is PRIMARILY ABOUT (not merely mentioned in passing or published by):\n\n${existingTopics.join(', ')}\n\nA topic only matches if the article would meaningfully contribute to that topic's note when synthesised. \n- An article about FAQ schema deprecation is ABOUT [[Schema Markup]] and [[Technical SEO]], not [[Google]] — Google is the actor, not the topic.\nFormat each matched topic as an Obsidian wikilink in double square brackets, comma-separated. For example: [[Digital PR]], [[Generative Engine Optimisation (GEO)]]. Be conservative. If no topic from the list applies, write \"None\" with no wikilinks.`\n  : '';\n\n// --- Substitute placeholders ---\n\nconst truncatedContent = markdown.length > 40000\n  ? markdown.substring(0, 40000) + '\\n\\n[Content truncated]'\n  : markdown;\n\nconst prompt = promptTemplate\n  .replace('{MATCHED_TOPICS_SECTION}', matchedTopicsSection)\n  .replace('{TITLE}', title)\n  .replace('{URL}', url)\n  .replace('{CONTENT}', truncatedContent);\n\nreturn [{ json: { prompt, title, url } }];"
-      },
-      "id": "6409c0a0-731b-49e4-8f25-847f9203ceda",
-      "name": "Build Anthropic Prompt",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        15184,
-        2928
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const anthropicResponse = $input.first().json;\nconst body = anthropicResponse.text || '';\nconst promptData = $('Build Anthropic Prompt').first().json;\nconst title = promptData.title;\nconst url = promptData.url;\nconst firecrawlData = $('Firecrawl Scrape').first().json;\nconst firecrawlInner = firecrawlData.data || firecrawlData;\nconst fullText = firecrawlInner.markdown || '';\n\n\nconst now = new Date();\nconst isoTimestamp = now.toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\n\nconst escapedTitle = title.replace(/\"/g, '\\\\\"');\n\nconst frontmatter = `---\\ntitle: \"${escapedTitle}\"\\ncreated: ${dateStr}\\nsource: \"${url}\"\\ntags:\\nContentType: \"Article\"\\ncaptured_via: \"Telegram\"\\ncaptured_at: \"${isoTimestamp}\"\\n---`;\n\nconst clipping = `${frontmatter}\\n\\n${body}\\n\\n---\\n\\n## Full Article\\n\\n${fullText}`;\n\nreturn [{ json: { clipping, body, title, url, dateStr } }];"
-      },
-      "id": "810543b6-6947-4d2f-895e-d34c9c072e6b",
-      "name": "Build Clipping",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        15760,
-        2928
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const { title, clipping, body, url, dateStr } = $input.first().json;\n\n// Sanitise: strip / \\ : * ? \" < > |, collapse whitespace, trim to 100 chars\nconst sanitised = title\n  .replace(/[\\/\\\\:*?\"<>|]/g, '')\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .substring(0, 100) || 'Untitled';\n\nconst filename = sanitised + '.md';\nconst path = 'Clippings/Telegram/' + filename;\n\nreturn [{ json: { filename, path, clipping, body, title, url, dateStr } }];"
-      },
-      "id": "690aa658-32a5-4074-ad4e-41d9e64a8bd8",
-      "name": "Build Filename",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        15984,
-        2928
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nconst fileExists = !checkResult.error && !checkResult.json?.error;\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      'Already captured',\n      '',\n      escapeHtml(buildData.title),\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      'Vault path: <code>' + escapeHtml(buildData.path) + '</code>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
-      },
-      "id": "679bdeb9-a684-4a23-83fd-3370c848cd1b",
-      "name": "Resolve Filename",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        16432,
-        2928
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : 'See clipping';\n\nconst text = [\n  'Captured',\n  '',\n  escapeHtml(title),\n  '',\n  escapeHtml(summaryLine),\n  '',\n  'Suggested topics: ' + escapeHtml(suggestedTopics),\n  '',\n  'Vault path: <code>Clippings/Telegram/' + escapeHtml(filename) + '</code>',\n].join('\\n');\n\nreturn [{ json: { chatId, text } }];"
-      },
-      "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
-      "name": "Build Success Reply",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        17776,
-        2784
-      ]
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "parse_mode": "HTML"
-        }
-      },
-      "id": "76c7e6c9-7bbf-437b-b2af-cad30e69d9f7",
-      "name": "Success Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        18000,
-        2784
-      ],
-      "webhookId": "18a12bb6-ba0f-4e9f-9a44-cb4d6b94ddae",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsCode": "const items = $input.all();\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst errorItem = items.find(item => item.json.error);\nif (errorItem) {\n  const error = errorItem.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  return [{ json: { chatId, text: 'Unable to list topics from GitHub: ' + message } }];\n}\n\nconst topics = items\n  .map(item => item.json.name)\n  .filter(name => name && name.endsWith('.md'))\n  .map(name => name.replace(/\\.md$/, ''))\n  .sort();\n\nconst text = topics.length === 0\n  ? 'No topics yet...'\n  : 'Available topics:\\n' + topics.map(t => '- ' + t).join('\\n');\n\nreturn [{ json: { chatId, text } }];"
-      },
-      "id": "de73119e-56bc-4f4d-b73a-f5a30fd7b15f",
-      "name": "Format Topics Reply",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        13392,
-        3296
-      ]
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {}
-      },
-      "id": "a48898d6-feb9-42e5-81a6-57fc586f07d3",
-      "name": "List Topics Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        13616,
-        3296
-      ],
-      "webhookId": "bd5799c3-1829-4980-9ce5-52e2358a6303",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "📚 *Knowledge Hub Bot*\n\n*Commands:*\n• /clip and paste a URL → captures the article as a clipping\n• /list\\_topics → shows your current topic notes\n• /help → shows this message\n• /cancel or /reset → clears the current session\n\n*How it works:*\n1\\. Send me a link\n2\\. I fetch and summarise the article \\(\\~30 seconds\\)\n3\\. A formatted clipping appears in your Obsidian vault under Clippings/Telegram/\n4\\. The clipping includes a summary, headlines, entities, and suggested topics",
-        "additionalFields": {
-          "parse_mode": "MarkdownV2"
-        }
-      },
-      "id": "66b5a83b-06b3-475a-935e-3b14bc94e13f",
-      "name": "Help Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        13168,
-        3488
-      ],
-      "webhookId": "a0d7f280-e2cc-4840-b41b-ee60e415b23e",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "Forward me a link to capture, or use /help.",
-        "additionalFields": {}
-      },
-      "id": "cdcc26f1-4b24-4bf5-84dc-5c5a7e8a7330",
-      "name": "Fallback Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        13168,
-        3680
-      ],
-      "webhookId": "378b4713-a8c5-4132-a928-25d167263722",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      },
-      "disabled": true
-    },
-    {
-      "parameters": {
-        "operation": "scrape",
-        "url": "={{ $('Extract URL').first().json.url }}",
-        "scrapeOptions": {
-          "options": {
-            "formats": {
-              "format": [
-                {}
-              ]
-            },
-            "headers": {}
-          }
-        },
-        "requestOptions": {}
-      },
-      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
-      "typeVersion": 1,
-      "position": [
-        14512,
-        2928
-      ],
-      "id": "4054bb43-d8e9-49df-8ef9-e8fccdd36274",
-      "name": "Firecrawl Scrape",
-      "credentials": {
-        "firecrawlApi": {
-          "id": "QCAYeEppdfWzzkzj",
-          "name": "Firecrawl API"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "={{ $('Build Anthropic Prompt').first().json.prompt }}",
-        "messages": {
-          "messageValues": [
-            {
-              "message": "="
-            }
-          ]
-        },
-        "batching": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chainLlm",
-      "typeVersion": 1.9,
-      "position": [
-        15408,
-        2928
-      ],
-      "id": "6094ba48-00d5-4bab-a228-1b4112d7527c",
-      "name": "Basic LLM Chain"
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "value": "claude-haiku-4-5-20251001",
-          "mode": "list",
-          "cachedResultName": "Claude Haiku 4.5"
-        },
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
-      "typeVersion": 1.5,
-      "position": [
-        15488,
-        3152
-      ],
-      "id": "525f4d79-d041-430c-92f2-fcc78ea783a6",
-      "name": "Anthropic Chat Model",
-      "credentials": {
-        "anthropicApi": {
-          "id": "CmEP1YQpDRe6GVkt",
-          "name": "Doug Anthropic Account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "operation": "get",
-        "owner": {
-          "__rl": true,
-          "value": "https://github.com/bw-knowledge",
-          "mode": "url"
-        },
-        "repository": {
-          "__rl": true,
-          "value": "bw-knowledge-vault",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge-vault",
-          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
-        },
-        "filePath": "={{ 'Clippings/Telegram/' + $('Build Filename').first().json.filename }}",
-        "additionalParameters": {}
-      },
-      "type": "n8n-nodes-base.github",
-      "typeVersion": 1.1,
-      "position": [
-        16208,
-        2928
-      ],
-      "id": "cdd89105-6e7a-4726-a45f-da972f4b7457",
-      "name": "Get a file",
-      "webhookId": "153e4850-32cb-489d-9043-b7e7065b2003",
-      "credentials": {
-        "githubApi": {
-          "id": "uKzLxAYe4LsCFnJt",
-          "name": "GitHub account"
-        }
-      },
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "owner": {
-          "__rl": true,
-          "value": "https://github.com/bw-knowledge",
-          "mode": "url"
-        },
-        "repository": {
-          "__rl": true,
-          "value": "bw-knowledge-vault",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge-vault",
-          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
-        },
-        "filePath": "={{ $json.path }}",
-        "fileContent": "={{ $json.clipping }}",
-        "commitMessage": "={{ $json.commitMessage }}"
-      },
-      "type": "n8n-nodes-base.github",
-      "typeVersion": 1.1,
-      "position": [
-        16880,
-        2976
-      ],
-      "id": "a6db508f-98ca-4e04-8f55-cbc7ba6c157f",
-      "name": "Create a file",
-      "webhookId": "4408ed46-af40-4d6a-8425-05c863830555",
-      "retryOnFail": true,
-      "credentials": {
-        "githubApi": {
-          "id": "uKzLxAYe4LsCFnJt",
-          "name": "GitHub account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "operation": "list",
-        "owner": {
-          "__rl": true,
-          "mode": "list",
-          "value": "bw-knowledge"
-        },
-        "repository": {
-          "__rl": true,
-          "value": "bw-knowledge-vault",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge-vault",
-          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
-        },
-        "filePath": "Topics/"
-      },
-      "type": "n8n-nodes-base.github",
-      "typeVersion": 1.1,
-      "position": [
-        14960,
-        2928
-      ],
-      "id": "31207af3-0a58-4780-b5fd-47df589f6df1",
-      "name": "GitHub List Topics Capture",
-      "webhookId": "e46c0372-8463-4807-a769-00d61e555c23",
-      "credentials": {
-        "githubApi": {
-          "id": "uKzLxAYe4LsCFnJt",
-          "name": "GitHub account"
-        }
-      },
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "operation": "list",
-        "owner": {
-          "__rl": true,
-          "mode": "list",
-          "value": "bw-knowledge"
-        },
-        "repository": {
-          "__rl": true,
-          "value": "bw-knowledge-vault",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge-vault",
-          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
-        },
-        "filePath": "Topics/"
-      },
-      "type": "n8n-nodes-base.github",
-      "typeVersion": 1.1,
-      "position": [
-        13168,
-        3296
-      ],
-      "id": "d9e20171-40c3-4362-8800-24a777f3e29a",
-      "name": "List Topics",
-      "webhookId": "e46c0372-8463-4807-a769-00d61e555c23",
-      "credentials": {
-        "githubApi": {
-          "id": "uKzLxAYe4LsCFnJt",
-          "name": "GitHub account"
-        }
-      },
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 1
-          },
-          "conditions": [
-            {
-              "id": "cond-duplicate-article",
-              "leftValue": "={{ $json.duplicateArticle }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "6e2325d2-ee0a-4c5d-92a8-00dbecfce368",
-      "name": "Duplicate Article?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [
-        16656,
-        2928
-      ]
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "parse_mode": "HTML"
-        }
-      },
-      "id": "7a0255df-500b-4099-a866-a874d3142ef9",
-      "name": "Duplicate Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        16880,
-        2720
-      ],
-      "webhookId": "f9f87497-8197-4c50-ad3c-b9d9e123a348",
-      "credentials": {
-        "telegramApi": {
-          "id": "xmI58emhYOVxw0jo",
-          "name": "bwclipper_bot"
-        }
-      }
-    },
-    {
-      "parameters": {
         "resource": "file",
         "operation": "get",
         "owner": {
@@ -731,15 +338,15 @@
         "filePath": ".code/sources.json",
         "additionalParameters": {}
       },
+      "id": "6d2bd5ff-cc05-410c-8886-690240ad6545",
+      "name": "Get Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         13616,
         2816
       ],
-      "id": "6d2bd5ff-cc05-410c-8886-690240ad6545",
-      "name": "Get Source Index",
-      "webhookId": "153e4850-32cb-489d-9043-b7e7065b2003",
+      "webhookId": "fea05609-1166-49de-a739-cf5b4bab5b63",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
@@ -750,7 +357,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const checkResult = $input.first();\nconst sourceIndexExists = !checkResult.error && !checkResult.json?.error;\nconst incoming = $('Extract URL').first().json;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction normaliseUrl(value) {\n  if (!value) return '';\n  try {\n    const parsed = new URL(value.trim());\n    parsed.hash = '';\n    if (parsed.pathname !== '/') parsed.pathname = parsed.pathname.replace(/\\/+$/, '');\n    return parsed.toString();\n  } catch (error) {\n    return value.trim().replace(/\\/+$/, '');\n  }\n}\n\nasync function readContent(item) {\n  const json = item.json || {};\n\n  if (item.binary?.data) {\n    const buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\n    return buffer.toString('utf8');\n  }\n\n  if (typeof json.fileContent === 'string') return json.fileContent;\n\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n\n  if (typeof json.data === 'string') return json.data;\n\n  if (json.data && typeof json.data.content === 'string') {\n    try {\n      return Buffer.from(json.data.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.data.content;\n    }\n  }\n\n  return '';\n}\n\nfunction parseSources(content) {\n  if (!content.trim()) return {};\n  try {\n    const parsed = JSON.parse(content);\n    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};\n  } catch (error) {\n    throw new Error('Unable to parse Templates/sources.json: ' + error.message);\n  }\n}\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst sources = parseSources(await readContent.call(this, checkResult));\nconst normalisedUrl = normaliseUrl(incoming.url);\nconst existingPath = sources[normalisedUrl];\nconst duplicateArticle = Boolean(existingPath);\n\nconst text = duplicateArticle\n  ? [\n      'Already captured',\n      '',\n      escapeHtml(incoming.url),\n      '',\n      'Matched on source URL.',\n      '',\n      'Vault path: <code>' + escapeHtml(existingPath) + '</code>',\n    ].join('\\n')\n  : '';\n\nreturn [{\n  json: {\n    ...incoming,\n    chatId,\n    sourceIndexExists,\n    sources,\n    normalisedUrl,\n    duplicateArticle,\n    duplicateReason: duplicateArticle ? 'same source URL' : '',\n    path: existingPath || '',\n    text,\n  },\n}];\n"
+        "jsCode": "const checkResult = $input.first();\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst sourceIndexExists = !isNotFound(checkResult);\nconst incoming = $('Extract URL').first().json;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction normaliseUrl(value) {\n  if (!value) return '';\n  try {\n    const parsed = new URL(value.trim());\n    parsed.hash = '';\n    if (parsed.pathname !== '/') parsed.pathname = parsed.pathname.replace(/\\/+$/, '');\n    return parsed.toString();\n  } catch (error) {\n    return value.trim().replace(/\\/+$/, '');\n  }\n}\n\nasync function readContent(item) {\n  const json = item.json || {};\n\n  if (item.binary?.data) {\n    const buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\n    return buffer.toString('utf8');\n  }\n\n  if (typeof json.fileContent === 'string') return json.fileContent;\n\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n\n  if (typeof json.data === 'string') return json.data;\n\n  if (json.data && typeof json.data.content === 'string') {\n    try {\n      return Buffer.from(json.data.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.data.content;\n    }\n  }\n\n  return '';\n}\n\nfunction parseSources(content) {\n  if (!content.trim()) return {};\n  try {\n    const parsed = JSON.parse(content);\n    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};\n  } catch (error) {\n    throw new Error('Unable to parse Templates/sources.json: ' + error.message);\n  }\n}\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nfunction pageUrlFor(path) {\n  return SITE + '/' + encodeURI(quartzSlug(path));\n}\n\nconst sources = parseSources(await readContent.call(this, checkResult));\nconst normalisedUrl = normaliseUrl(incoming.url);\nconst existingPath = sources[normalisedUrl];\nconst duplicateArticle = Boolean(existingPath);\n\nconst text = duplicateArticle\n  ? [\n      '♻️ <b>Already captured</b>',\n      '',\n      '<b>' + escapeHtml(incoming.title || incoming.url) + '</b>',\n      '',\n      'Matched on source URL.',\n      '',\n      '📖 <a href=\"' + escapeHtml(pageUrlFor(existingPath)) + '\">Read it on the Knowledge Hub</a>',\n    ].join('\\n')\n  : '';\n\nreturn [{\n  json: {\n    ...incoming,\n    chatId,\n    sourceIndexExists,\n    sources,\n    normalisedUrl,\n    duplicateArticle,\n    duplicateReason: duplicateArticle ? 'same source URL' : '',\n    path: existingPath || '',\n    text,\n  },\n}];\n"
       },
       "id": "0ef1c71d-e9b8-4059-897b-9f58b61c0c39",
       "name": "Check Source Index",
@@ -793,6 +400,365 @@
         14064,
         2816
       ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "7a0255df-500b-4099-a866-a874d3142ef9",
+      "name": "Duplicate Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        16880,
+        2720
+      ],
+      "webhookId": "be02be3c-1a8e-4660-a8bf-3d94c5e834b2",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "📥 Capturing... this takes about 30 seconds.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e763bd2b-d92b-4d13-893b-6987da56cd63",
+      "name": "Immediate Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14288,
+        2928
+      ],
+      "webhookId": "bcd6c0d6-e8a7-4adb-8563-26809aaef71d",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $('Extract URL').first().json.url }}",
+        "scrapeOptions": {
+          "options": {
+            "formats": {
+              "format": [
+                {}
+              ]
+            },
+            "headers": {}
+          }
+        },
+        "requestOptions": {}
+      },
+      "id": "4054bb43-d8e9-49df-8ef9-e8fccdd36274",
+      "name": "Firecrawl Scrape",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        14512,
+        2928
+      ],
+      "credentials": {
+        "firecrawlApi": {
+          "id": "QCAYeEppdfWzzkzj",
+          "name": "Firecrawl API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "bw-knowledge",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge",
+          "cachedResultUrl": "https://github.com/bw-knowledge"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "Templates/URL Interpreter Prompt.md",
+        "asBinaryProperty": false,
+        "additionalParameters": {}
+      },
+      "id": "464b2cfd-1c27-4e24-86ec-b6573cd347b4",
+      "name": "Get Prompt Template",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        14736,
+        2928
+      ],
+      "webhookId": "9aeefc31-9bb1-47e9-a646-264a06ec0352",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "list",
+        "owner": {
+          "__rl": true,
+          "mode": "list",
+          "value": "bw-knowledge"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "Topics/"
+      },
+      "id": "31207af3-0a58-4780-b5fd-47df589f6df1",
+      "name": "GitHub List Topics Capture",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        14960,
+        2928
+      ],
+      "webhookId": "64f35abb-9e06-4d57-b3d3-db324f281764",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const firecrawlResult = $('Firecrawl Scrape').first().json;\nconst firecrawlData = firecrawlResult.data || firecrawlResult;\nconst markdown = firecrawlData.markdown || '';\nconst title = firecrawlData.metadata?.title || 'Untitled';\nconst url = $('Extract URL').first().json.url;\n\n// --- Fetch and decode the prompt template ---\n\nconst promptResult = $('Get Prompt Template').first();\n\nif (promptResult.error || promptResult.json?.error) {\n  const error = promptResult.error || promptResult.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to fetch Templates/URL Interpreter Prompt.md: ' + message);\n}\n\nfunction decodeContent(item) {\n  const json = item.json || {};\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n  if (typeof json.fileContent === 'string') return json.fileContent;\n  if (typeof json.data === 'string') return json.data;\n  return '';\n}\n\nconst promptTemplate = decodeContent(promptResult);\nif (!promptTemplate.trim()) {\n  throw new Error('Templates/URL Interpreter Prompt.md is empty');\n}\n\n// --- Build topic list and matched topics section ---\n\nconst topicsItems = $('GitHub List Topics Capture').all();\nconst topicListError = topicsItems.find(item => item.json.error);\nif (topicListError) {\n  const error = topicListError.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to list topics from GitHub: ' + message);\n}\n\nconst existingTopics = topicsItems\n  .map(item => item.json.name)\n  .filter(name => name && name.endsWith('.md'))\n  .map(name => name.replace(/\\.md$/, ''))\n  .sort();\n\nconst matchedTopicsSection = existingTopics.length > 0\n  ? `## Matched Topics\n\nFrom the following list of existing vault topic notes, identify any that this article is PRIMARILY ABOUT (not merely mentioned in passing or published by):\n\n${existingTopics.join(', ')}\n\nA topic only matches if the article would meaningfully contribute to that topic's note when synthesised. \n- An article about FAQ schema deprecation is ABOUT [[Schema Markup]] and [[Technical SEO]], not [[Google]] — Google is the actor, not the topic.\nFormat each matched topic as an Obsidian wikilink in double square brackets, comma-separated. For example: [[Digital PR]], [[Generative Engine Optimisation (GEO)]]. Be conservative. If no topic from the list applies, write \"None\" with no wikilinks.`\n  : '';\n\n// --- Substitute placeholders ---\n\nconst truncatedContent = markdown.length > 40000\n  ? markdown.substring(0, 40000) + '\\n\\n[Content truncated]'\n  : markdown;\n\nconst prompt = promptTemplate\n  .replace('{MATCHED_TOPICS_SECTION}', matchedTopicsSection)\n  .replace('{TITLE}', title)\n  .replace('{URL}', url)\n  .replace('{CONTENT}', truncatedContent);\n\nreturn [{ json: { prompt, title, url } }];"
+      },
+      "id": "6409c0a0-731b-49e4-8f25-847f9203ceda",
+      "name": "Build Anthropic Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15184,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Build Anthropic Prompt').first().json.prompt }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "="
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "6094ba48-00d5-4bab-a228-1b4112d7527c",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        15408,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "id": "525f4d79-d041-430c-92f2-fcc78ea783a6",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        15488,
+        3152
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "CmEP1YQpDRe6GVkt",
+          "name": "Doug Anthropic Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const anthropicResponse = $input.first().json;\nconst body = anthropicResponse.text || '';\nconst promptData = $('Build Anthropic Prompt').first().json;\nconst title = promptData.title;\nconst url = promptData.url;\nconst firecrawlData = $('Firecrawl Scrape').first().json;\nconst firecrawlInner = firecrawlData.data || firecrawlData;\nconst fullText = firecrawlInner.markdown || '';\n\n\nconst now = new Date();\nconst isoTimestamp = now.toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\n\nconst escapedTitle = title.replace(/\"/g, '\\\\\"');\n\nconst frontmatter = `---\\ntitle: \"${escapedTitle}\"\\ncreated: ${dateStr}\\nsource: \"${url}\"\\ntags:\\nContentType: \"Article\"\\ncaptured_via: \"Telegram\"\\ncaptured_at: \"${isoTimestamp}\"\\n---`;\n\nconst clipping = `${frontmatter}\\n\\n${body}\\n\\n---\\n\\n## Full Article\\n\\n${fullText}`;\n\nreturn [{ json: { clipping, body, title, url, dateStr } }];"
+      },
+      "id": "810543b6-6947-4d2f-895e-d34c9c072e6b",
+      "name": "Build Clipping",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15760,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { title, clipping, body, url, dateStr } = $input.first().json;\n\n// Sanitise: strip / \\ : * ? \" < > |, collapse whitespace, trim to 100 chars\nconst sanitised = title\n  .replace(/[\\/\\\\:*?\"<>|]/g, '')\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .substring(0, 100) || 'Untitled';\n\nconst filename = sanitised + '.md';\nconst path = 'Clippings/Telegram/' + filename;\n\nreturn [{ json: { filename, path, clipping, body, title, url, dateStr } }];"
+      },
+      "id": "690aa658-32a5-4074-ad4e-41d9e64a8bd8",
+      "name": "Build Filename",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15984,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "https://github.com/bw-knowledge",
+          "mode": "url"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "={{ 'Clippings/Telegram/' + $('Build Filename').first().json.filename }}",
+        "additionalParameters": {}
+      },
+      "id": "cdd89105-6e7a-4726-a45f-da972f4b7457",
+      "name": "Get a file",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        16208,
+        2928
+      ],
+      "webhookId": "fbccb568-ad9c-4cf6-9f54-92c7b67c864f",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst fileExists = !isNotFound(checkResult);\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nfunction pageUrlFor(path) {\n  return SITE + '/' + encodeURI(quartzSlug(path));\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      '♻️ <b>Already captured</b>',\n      '',\n      '<b>' + escapeHtml(buildData.title) + '</b>',\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      '📖 <a href=\"' + escapeHtml(pageUrlFor(buildData.path)) + '\">Read it on the Knowledge Hub</a>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
+      },
+      "id": "679bdeb9-a684-4a23-83fd-3370c848cd1b",
+      "name": "Resolve Filename",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16432,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-duplicate-article",
+              "leftValue": "={{ $json.duplicateArticle }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6e2325d2-ee0a-4c5d-92a8-00dbecfce368",
+      "name": "Duplicate Article?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        16656,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "https://github.com/bw-knowledge",
+          "mode": "url"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "={{ $json.path }}",
+        "fileContent": "={{ $json.clipping }}",
+        "commitMessage": "={{ $json.commitMessage }}"
+      },
+      "id": "a6db508f-98ca-4e04-8f55-cbc7ba6c157f",
+      "name": "Create a file",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        16880,
+        2976
+      ],
+      "retryOnFail": true,
+      "webhookId": "77dd3f99-6feb-4c6b-87ad-efd3e08d890d",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
@@ -860,20 +826,58 @@
         "fileContent": "={{ $json.sourceIndexContent }}",
         "commitMessage": "={{ $json.commitMessage }}"
       },
+      "id": "636f5736-dc2c-427a-9e2c-b78b3fef1903",
+      "name": "Update Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         17552,
         2688
       ],
-      "id": "636f5736-dc2c-427a-9e2c-b78b3fef1903",
-      "name": "Update Source Index",
-      "webhookId": "4408ed46-af40-4d6a-8425-05c863830555",
       "retryOnFail": true,
+      "webhookId": "963c5d4d-8bdb-4a29-be46-415c2cb95d7f",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
           "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (sourceUrl) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
+      },
+      "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
+      "name": "Build Success Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        17776,
+        2784
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "76c7e6c9-7bbf-437b-b2af-cad30e69d9f7",
+      "name": "Success Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        18000,
+        2784
+      ],
+      "webhookId": "9e4c5f7f-9659-4108-9f8b-41451ddc0f7b",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
         }
       }
     },
@@ -896,61 +900,22 @@
         "fileContent": "={{ $json.sourceIndexContent }}",
         "commitMessage": "={{ $json.commitMessage }}"
       },
+      "id": "39b24a58-e161-45e4-bf43-a3517405afdf",
+      "name": "Create Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         17552,
         2880
       ],
-      "id": "39b24a58-e161-45e4-bf43-a3517405afdf",
-      "name": "Create Source Index",
-      "webhookId": "4408ed46-af40-4d6a-8425-05c863830555",
       "retryOnFail": true,
+      "webhookId": "b2e1fad4-f484-4a8d-bf9c-7138187c8537",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
           "name": "GitHub account"
         }
       }
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "operation": "get",
-        "owner": {
-          "__rl": true,
-          "value": "bw-knowledge",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge",
-          "cachedResultUrl": "https://github.com/bw-knowledge"
-        },
-        "repository": {
-          "__rl": true,
-          "value": "bw-knowledge-vault",
-          "mode": "list",
-          "cachedResultName": "bw-knowledge-vault",
-          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
-        },
-        "filePath": "Templates/URL Interpreter Prompt.md",
-        "asBinaryProperty": false,
-        "additionalParameters": {}
-      },
-      "type": "n8n-nodes-base.github",
-      "typeVersion": 1.1,
-      "position": [
-        14736,
-        2928
-      ],
-      "id": "464b2cfd-1c27-4e24-86ec-b6573cd347b4",
-      "name": "Get Prompt Template",
-      "webhookId": "2351603f-e72e-4837-8a39-c3acb349cc11",
-      "credentials": {
-        "githubApi": {
-          "id": "uKzLxAYe4LsCFnJt",
-          "name": "GitHub account"
-        }
-      },
-      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -985,15 +950,15 @@
         "asBinaryProperty": false,
         "additionalParameters": {}
       },
+      "id": "353dfbca-4f29-4210-9a99-8cbeca23f555",
+      "name": "Get Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         17328,
         3168
       ],
-      "id": "353dfbca-4f29-4210-9a99-8cbeca23f555",
-      "name": "Get Capture Log",
-      "webhookId": "153e4850-32cb-489d-9043-b7e7065b2003",
+      "webhookId": "34fb848e-bb5b-4f38-89b7-2baa94a7fa47",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
@@ -1004,7 +969,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const logEntry = $('Build Capture Log Entry').first().json.logEntry;\nconst getResult = $input.first();\nconst fileExists = !getResult.error && !getResult.json?.error;\n\nlet existingContent = '';\nlet sha = undefined;\n\nif (fileExists) {\n  const json = getResult.json || {};\n  sha = json.sha || json.data?.sha;\n\n  function decodeContent(j) {\n    if (typeof j.content === 'string') {\n      try { return Buffer.from(j.content.replace(/\\s/g, ''), 'base64').toString('utf8'); } catch(e) { return j.content; }\n    }\n    if (typeof j.fileContent === 'string') return j.fileContent;\n    if (typeof j.data === 'string') return j.data;\n    if (j.data && typeof j.data.content === 'string') {\n      try { return Buffer.from(j.data.content.replace(/\\s/g, ''), 'base64').toString('utf8'); } catch(e) { return j.data.content; }\n    }\n    return '';\n  }\n\n  existingContent = decodeContent(json);\n}\n\nconst NL = String.fromCharCode(10);\nconst trimmed = existingContent.trimEnd();\nconst newContent = trimmed ? trimmed + NL + logEntry : logEntry;\nreturn [{ json: { newContent, sha, fileExists } }];"
+        "jsCode": "const logEntry = $('Build Capture Log Entry').first().json.logEntry;\nconst getResult = $input.first();\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst fileExists = !isNotFound(getResult);\n\nlet existingContent = '';\nlet sha = undefined;\n\nif (fileExists) {\n  const json = getResult.json || {};\n  sha = json.sha || json.data?.sha;\n\n  function decodeContent(j) {\n    if (typeof j.content === 'string') {\n      try { return Buffer.from(j.content.replace(/\\s/g, ''), 'base64').toString('utf8'); } catch(e) { return j.content; }\n    }\n    if (typeof j.fileContent === 'string') return j.fileContent;\n    if (typeof j.data === 'string') return j.data;\n    if (j.data && typeof j.data.content === 'string') {\n      try { return Buffer.from(j.data.content.replace(/\\s/g, ''), 'base64').toString('utf8'); } catch(e) { return j.data.content; }\n    }\n    return '';\n  }\n\n  existingContent = decodeContent(json);\n}\n\nconst NL = String.fromCharCode(10);\nconst trimmed = existingContent.trimEnd();\nconst newContent = trimmed ? trimmed + NL + logEntry : logEntry;\nreturn [{ json: { newContent, sha, fileExists } }];"
       },
       "id": "3d6fb642-2185-42b0-aae5-ef95e9958977",
       "name": "Append Log Entry",
@@ -1068,16 +1033,16 @@
         "fileContent": "={{ $json.newContent }}",
         "commitMessage": "Capture log: append entry"
       },
+      "id": "01e6d33c-492a-463f-9306-7758a806ee52",
+      "name": "Update Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         18000,
         3072
       ],
-      "id": "01e6d33c-492a-463f-9306-7758a806ee52",
-      "name": "Update Capture Log",
-      "webhookId": "4408ed46-af40-4d6a-8425-05c863830555",
       "retryOnFail": true,
+      "webhookId": "822cddb9-f324-45d4-bd91-ac0df5b5905f",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
@@ -1104,22 +1069,96 @@
         "fileContent": "={{ $json.newContent }}",
         "commitMessage": "Capture log: create"
       },
+      "id": "8f7a40d6-ba74-479d-801d-a89865ece4c8",
+      "name": "Create Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
         18000,
         3264
       ],
-      "id": "8f7a40d6-ba74-479d-801d-a89865ece4c8",
-      "name": "Create Capture Log",
-      "webhookId": "4408ed46-af40-4d6a-8425-05c863830555",
       "retryOnFail": true,
+      "webhookId": "de96b455-92fa-4e36-ba3c-0a63f2face4e",
       "credentials": {
         "githubApi": {
           "id": "uKzLxAYe4LsCFnJt",
           "name": "GitHub account"
         }
       }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "=\"❌ Couldn't capture that URL.\\n\\n*Reason:* {{ $json.error.message }}\"",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "d656e3d4-f106-4674-bdef-5eb7c09760cc",
+      "name": "FireCrawl Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14752,
+        3120
+      ],
+      "webhookId": "19063032-35a3-4751-aaa0-7b28463b373c",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "I didn't find a URL in your message. Use /clip and forward me a link to capture, or use /help.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8d5f10a6-c27e-4216-bafe-50406b94d7b8",
+      "name": "No URL Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        13616,
+        3008
+      ],
+      "webhookId": "16d7c91e-2d16-4e4e-85ca-8167cfd54653",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "Forward me a link to capture, or use /help.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "cdcc26f1-4b24-4bf5-84dc-5c5a7e8a7330",
+      "name": "Fallback Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        13168,
+        3680
+      ],
+      "webhookId": "8b986e53-8ca2-4a85-a720-0fe9da09783f",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      },
+      "disabled": true
     }
   ],
   "pinData": {},
@@ -1178,6 +1217,28 @@
         ]
       ]
     },
+    "List Topics": {
+      "main": [
+        [
+          {
+            "node": "Format Topics Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Topics Reply": {
+      "main": [
+        [
+          {
+            "node": "List Topics Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Extract URL": {
       "main": [
         [
@@ -1201,183 +1262,6 @@
         [
           {
             "node": "No URL Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Immediate Reply": {
-      "main": [
-        [
-          {
-            "node": "Firecrawl Scrape",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Build Anthropic Prompt": {
-      "main": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Build Clipping": {
-      "main": [
-        [
-          {
-            "node": "Build Filename",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Build Filename": {
-      "main": [
-        [
-          {
-            "node": "Get a file",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Resolve Filename": {
-      "main": [
-        [
-          {
-            "node": "Duplicate Article?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Build Success Reply": {
-      "main": [
-        [
-          {
-            "node": "Success Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Topics Reply": {
-      "main": [
-        [
-          {
-            "node": "List Topics Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Firecrawl Scrape": {
-      "main": [
-        [
-          {
-            "node": "Get Prompt Template",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anthropic Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Basic LLM Chain": {
-      "main": [
-        [
-          {
-            "node": "Build Clipping",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get a file": {
-      "main": [
-        [
-          {
-            "node": "Resolve Filename",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create a file": {
-      "main": [
-        [
-          {
-            "node": "Build Source Index Update",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Build Capture Log Entry",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GitHub List Topics Capture": {
-      "main": [
-        [
-          {
-            "node": "Build Anthropic Prompt",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "List Topics": {
-      "main": [
-        [
-          {
-            "node": "Format Topics Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Duplicate Article?": {
-      "main": [
-        [
-          {
-            "node": "Duplicate Reply",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Create a file",
             "type": "main",
             "index": 0
           }
@@ -1424,6 +1308,168 @@
         ]
       ]
     },
+    "Immediate Reply": {
+      "main": [
+        [
+          {
+            "node": "Firecrawl Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firecrawl Scrape": {
+      "main": [
+        [
+          {
+            "node": "Get Prompt Template",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FireCrawl Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Prompt Template": {
+      "main": [
+        [
+          {
+            "node": "GitHub List Topics Capture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub List Topics Capture": {
+      "main": [
+        [
+          {
+            "node": "Build Anthropic Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Anthropic Prompt": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Build Clipping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Clipping": {
+      "main": [
+        [
+          {
+            "node": "Build Filename",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Filename": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Resolve Filename",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Filename": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Article?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Article?": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a file": {
+      "main": [
+        [
+          {
+            "node": "Build Source Index Update",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Capture Log Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Build Source Index Update": {
       "main": [
         [
@@ -1464,22 +1510,22 @@
         ]
       ]
     },
-    "Create Source Index": {
+    "Build Success Reply": {
       "main": [
         [
           {
-            "node": "Build Success Reply",
+            "node": "Success Reply",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Get Prompt Template": {
+    "Create Source Index": {
       "main": [
         [
           {
-            "node": "GitHub List Topics Capture",
+            "node": "Build Success Reply",
             "type": "main",
             "index": 0
           }
@@ -1548,11 +1594,12 @@
     "errorWorkflow": "hUQXitUsEfcl3X06",
     "timeSavedPerExecution": 10
   },
-  "versionId": "62ac25fa-934f-4623-aac7-aaee1dcea058",
+  "versionId": "1a5b58ec-06c8-4bd2-912c-667dc3e1df50",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f05a478acf53faa792a63a68536b8465e780fffe48db0488a2724497ce50241e"
   },
+  "nodeGroups": [],
   "id": "xo9M1ItRvwkrTRqx",
   "tags": []
 }

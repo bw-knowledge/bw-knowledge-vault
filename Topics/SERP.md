@@ -6,7 +6,6 @@ aliases:
   - SERPs
   - Search Engine Results Pages
 ---
-
 # Resources 
 
 ![[Articles.base#SERP]]

@@ -4,7 +4,6 @@ aliases:
   - Hyper-Personalisation
   - Hyper-Personalization
 ---
-
 # Resources 
 
 ![[Articles.base#Personalisation]]

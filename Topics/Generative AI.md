@@ -6,7 +6,6 @@ aliases:
   - AI-Generated Content
   - AI Content
 ---
-
 # Resources 
 
 ![[Articles.base#Generative AI]]
