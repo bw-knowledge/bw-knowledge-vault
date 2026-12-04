@@ -1,5 +1,5 @@
 ---
-title: "Untitled"
+title: "Search Insider 2026 by DataForSEO"
 created: 2026-12-04
 source: "https://dataforseo.com/wp-content/uploads/2026/10/Search-Insider-2026-by-DataForSEO.pdf"
 tags:
