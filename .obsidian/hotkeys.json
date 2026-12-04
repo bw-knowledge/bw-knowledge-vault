@@ -1,0 +1,11 @@
+{
+  "templater-obsidian:Templates/resources-dynamic.md": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "K"
+    }
+  ]
+}

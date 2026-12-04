@@ -9,7 +9,6 @@ aliases:
   - OpenAI's Agentic Commerce Protocol (ACP)
   - Agentic Commerce
 ---
-
 # Resources 
 
 ![[Articles.base#Agentic Commerce Protocol (ACP)]]

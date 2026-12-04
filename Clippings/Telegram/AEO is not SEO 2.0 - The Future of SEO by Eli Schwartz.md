@@ -84,7 +84,7 @@ Your brand visibility now depends on your ability to provide the most authoritat
 
 **LLMs are personalized**
 
-Traditional search rankings had a meaningful baseline, as anyone who ever put together a ranking report knows. Google’s results for a specific keyword were broadly consistent across users at a given moment over long periods, with some super minor personalization at the margins based on location or search history. That consistency is what made rank tracking a useful signal and allowed many to use it as a fraudulent KPI. You could check a keyword, see a position, and draw a reasonably accurate conclusion about your visibility for that query.
+Traditional search rankings had a meaningful baseline, as anyone who ever put together a ranking report knows. Google’s results for a specific keyword were broadly consistent across users at a given moment over long periods, with some super minor [[Personalisation|personalization]] at the margins based on location or search history. That consistency is what made rank tracking a useful signal and allowed many to use it as a fraudulent KPI. You could check a keyword, see a position, and draw a reasonably accurate conclusion about your visibility for that query.
 
 [![](https://substackcdn.com/image/fetch/$s_!Jabw!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3e06b355-82a7-49ce-9bf9-2088a39bbc1b_1562x768.png)](https://substackcdn.com/image/fetch/$s_!Jabw!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3e06b355-82a7-49ce-9bf9-2088a39bbc1b_1562x768.png)
 

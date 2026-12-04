@@ -45,7 +45,7 @@ AI search adoption, Search behavior, Consumer trust in AI, Generative Engine Opt
 - **Places:** Great Britain / United Kingdom (primary); 19-market comparison including India, Indonesia, UAE, Saudi Arabia, Singapore, Switzerland, Hong Kong, Mexico, Spain, Australia, Poland, Italy, Germany, Canada, Sweden, France, Denmark, U.S.
 - **Numbers:** GB sample n=2,003; 85% used a search engine in 30 days; 65% search online daily; 58% at least sometimes start with AI; 18% frequent (daily) AI searchers; 54% GB AI searchers (vs 89% top markets, 48% U.S.); 71% of AI searchers use it more than a year ago; 31% trust AI assistants (49% among users); 62% of non-users uncomfortable with data personalisation
 - **Things:** AI assistants / chatbots; search engines; maps/navigation apps; video platforms; social media; online forums; marketplaces; source links; verified/authenticity labels
-- **Concepts:** Online discovery / search journey; the trust gap; "AI searchers" vs "non-AI searchers"; generational search divide; answer utility vs. link trust; personalisation and the privacy ceiling; verification behaviour; click-through vs. stop-searching after an AI answer
+- **Concepts:** Online discovery / search journey; the trust gap; "AI searchers" vs "non-AI searchers"; generational search divide; answer utility vs. link trust; [[personalisation]] and the privacy ceiling; verification behaviour; click-through vs. stop-searching after an AI answer
 
 ---
 
