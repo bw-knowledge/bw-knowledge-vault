@@ -8,7 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a **knowledge capture pipeline** — not a traditional code project. There is no build system, package.json, or test runner. The "code" is an n8n workflow definition and a set of Obsidian vault files (markdown clippings, topic notes, templates, and a database definition).
 
-**Flow:** Telegram URL → n8n Cloud → Firecrawl scrape → Claude Haiku 4.5 summary → GitHub commit → Obsidian Git pull
+**Flow:** Telegram `/clip` + URL → n8n Cloud → Firecrawl scrape → Claude Haiku 4.5 summary → GitHub commit → Obsidian Git pull, and the team reads the result on the website (see Team Website)
+
+**Branding:** the agency now trades as **Fieldwork** (formerly Big Wednesday). Older files, the bot's username (`bwclipper_bot`) and the `bw-knowledge` GitHub account keep the old BW name; leave those as they are.
 
 ---
 
@@ -16,7 +18,7 @@ This is a **knowledge capture pipeline** — not a traditional code project. The
 
 ```
 .code/                        ← automation metadata (not app code)
-  Knowledge Hub Capture.json  ← full n8n workflow export (1563 lines)
+  Knowledge Hub Capture.json  ← the only copy of the n8n workflow export (an older copy in the repo root was deleted)
   sources.json                ← URL→vault-path index (updated by n8n on each capture)
   capture-log.jsonl           ← JSONL append-log of every capture (one entry per line)
 
@@ -26,6 +28,8 @@ Topics/                       ← curated topic notes (hand-maintained)
 Templates/                    ← Obsidian Templater scripts + the Claude prompt template
 Bases/Articles.base           ← Obsidian database definition with domain-extraction formula
 .obsidian/                    ← vault config (gitignored plugin state; core + community plugins tracked)
+site/                         ← Quartz build for the team website (see Team Website)
+wrangler.jsonc                ← Cloudflare Worker config for the website
 ```
 
 ---
@@ -39,6 +43,23 @@ Node order:
 > Telegram Trigger → Session Manager → Route by Action → Extract URL → URL Found? → Immediate Reply → Firecrawl Scrape → GitHub List Topics Capture → Build Anthropic Prompt → Basic LLM Chain (Claude Haiku 4.5) → Build Clipping → Build Filename → Get a File → Resolve Filename → Create a File → **[fan-out]** → Build Success Reply + Build Source Index Update + Build Capture Log Entry → Success Reply / Update Source Index / Append Log Entry
 
 To update the workflow: edit `.code/Knowledge Hub Capture.json` and import it in n8n Cloud, or use the n8n MCP tools available in this session.
+
+**Bot replies** are built in Code nodes and sent by Telegram nodes (HTML parse mode, n8n attribution footer switched off on every Telegram node):
+- `Build Success Reply` → "✅ Captured": title, summary, suggested and matched topics, a link to the article's page on the website, and the original article link.
+- `Check Source Index` (same URL seen before) and `Resolve Filename` (same filename) → "♻️ Already captured" with the site link.
+- Site links use Quartz's slug rules (whitespace → `-`, `&` → `-and-`, `%` → `-percent`, `?` and `#` removed, then `encodeURI`), e.g. `Clippings/Telegram/A & B.md` → `/Clippings/Telegram/A--and--B`. The same helper is pasted into each node, so if the filename sanitiser in `Build Filename` or the site's slugging changes, update all of them.
+
+---
+
+## Team Website
+
+The team read the vault on a read-only site rather than through Git or Obsidian.
+
+- **URL:** https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev/ (Cloudflare Worker `fieldwork-knowledge-hub`, behind Cloudflare Access with a one-time PIN)
+- **Build:** Quartz in `site/`; `bash site/build.sh` writes `site/public` (gitignored). `site/prepare.mjs` copies Topics, Clippings and Attachments and turns Bases embeds into plain article lists. Config is `site/quartz.config.ts`, `site/quartz.layout.ts` and `site/custom.scss`; Quartz is pinned to a commit in `build.sh`.
+- **Deploy:** Cloudflare Workers Builds rebuilds on every commit to `main` (including bot captures), so a new capture appears a few minutes later. Branch pushes get preview builds. The Worker name must match `name` in `wrangler.jsonc`.
+- **Theme:** follows each visitor's device light/dark setting.
+- **If captures stop appearing:** check the n8n GitHub token first (90-day expiry), then the Cloudflare build log.
 
 ---
 
@@ -100,6 +121,7 @@ Append-only JSONL log. One JSON object per line:
 - **`Buffer` is not available in n8n expression fields** — only inside Code nodes. Decode/encode in the Code node, pass plain string to `fileContent`.
 - **`\\n` in n8n jsCode does not produce a newline at runtime** — use `String.fromCharCode(10)` instead. The JSON→JS escape chain is lossy in n8n's sandbox.
 - **GitHub GET file response has multiple shapes** — always handle all four: `json.content` (base64), `json.fileContent` (plain), `json.data` (string), `json.data.content` (base64 nested).
+- **Telegram nodes append an n8n attribution footer by default** — set `additionalFields.appendAttribution` to `false` on every Telegram node.
 - **`retryOnFail: true` on GitHub append nodes causes duplicate entries** — a SHA conflict on retry writes stale content again. Remove `retryOnFail` from any node that does an append operation.
 - **`trimEnd()` before appending** normalises CRLF/trailing whitespace so the separator check is reliable.
 
