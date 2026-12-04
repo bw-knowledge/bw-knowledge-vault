@@ -10,7 +10,9 @@ report_type: Full report (PDF)
 enriched_from: https://yougov.com/en-gb/reports/55114-uk-websearch-ai-report-2026
 enriched_at: 2026-07-23
 ---
-
+  
+Jan Willem Bobbink - GSC Wizard
+Jan-Willem Bobbink
 In summary, traditional search engines remain the default gateway to online information for British consumers (85% used one in the past 30 days), but AI assistants have carved out a regular role in the search journey — especially for direct answers, summaries and verification — with trust, not utility, remaining the decisive barrier to wider adoption.
 
 ## Suggested Topics
