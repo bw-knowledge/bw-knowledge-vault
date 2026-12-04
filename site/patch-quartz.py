@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Colour graph nodes by vault folder, mirroring the Obsidian graph colour groups.
-Usage: patch-graph.py <quartzDir>. Fails loudly if Quartz's code no longer matches (pinned version: see build.sh)."""
+"""Small patches to Quartz so the site matches Obsidian.
+1. Colour graph nodes by vault folder, mirroring the Obsidian graph colour groups.
+2. Do not treat things like "#4-10" as tags (Obsidian needs a letter in a tag).
+Usage: patch-quartz.py <quartzDir>. Fails loudly if Quartz's code no longer matches (pinned version: see build.sh)."""
 import sys, pathlib
 
 q = pathlib.Path(sys.argv[1])
@@ -46,4 +48,7 @@ patch("quartz/components/Graph.tsx",
           <li class="topics">Topics</li>
         </ul>
 ''')
-print("graph patched")
+patch("quartz/plugins/transformers/ofm.ts",
+'''                if (/^[\/\d]+$/.test(tag)) {''',
+'''                if (/^[\/\d_-]+$/.test(tag)) {''')
+print("quartz patched")
