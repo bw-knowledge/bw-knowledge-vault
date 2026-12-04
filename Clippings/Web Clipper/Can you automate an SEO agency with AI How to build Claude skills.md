@@ -1,11 +1,11 @@
 ---
-title: "Can you automate an SEO agency with AI How to build Claude skills"
+title: Can you automate an SEO agency with AI How to build Claude skills
 created: 2026-12-04
-source: "Telegram file: Can_you_automate_an_SEO_agency_with_AI_How_to_build_Claude_skills.md"
+source: https://www.youtube.com/watch?v=Mz_DzUDuY8w
 tags:
-ContentType: "Article"
-captured_via: "Telegram (file)"
-captured_at: "2026-12-04T15:37:38.537Z"
+ContentType: Article
+captured_via: Telegram (file)
+captured_at: 2026-12-04T15:37:38.537Z
 ---
 
 In summary, automating SEO agency work with AI requires human expertise at the center of the process, not just in the loop, and the most effective implementations combine AI skills and workflows with strategic human judgment, subject matter expertise, and rigorous quality control.
