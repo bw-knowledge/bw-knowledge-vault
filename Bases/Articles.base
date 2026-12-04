@@ -1,6 +1,9 @@
 filters:
   and:
-    - ContentType == "Article"
+    - or:
+        - ContentType == "Article"
+        - ContentType == "Post"
+        - ContentType == "Report"
 formulas:
   Domain: source.toString().replace(/^(?:https?:\/\/)?(?:www\.)?([^\/?#]+).*$/, "$1")
 properties:
@@ -1461,7 +1464,6 @@ views:
       file.name: 261
       formula.Domain: 197
       source: 218
-
   - type: table
     name: AI adoption in consulting is everywhere. AI profitability is nowhere. Here’s why
     filters:
@@ -1600,12 +1602,13 @@ views:
       - source
       - watched
     sort:
+      - property: file.ctime
+        direction: DESC
       - property: file.name
         direction: DESC
     columnSize:
-      file.name: 261
+      file.name: 370
       formula.Domain: 197
-      source: 218
   - type: table
     name: Personalisation
     filters:
