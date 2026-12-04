@@ -3,14 +3,19 @@
   "nodes": [
     {
       "parameters": {
-        "updates": ["message"],
+        "updates": [
+          "message"
+        ],
         "additionalFields": {}
       },
       "id": "c139175e-d377-4a99-9be9-b7cf2b1ac765",
       "name": "Telegram Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.1,
-      "position": [12496, 3296],
+      "position": [
+        12496,
+        3296
+      ],
       "webhookId": "d258aabe-d965-4dba-8a00-60b90f0be926",
       "credentials": {
         "telegramApi": {
@@ -27,7 +32,10 @@
       "name": "Session Manager",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [12720, 3296]
+      "position": [
+        12720,
+        3296
+      ]
     },
     {
       "parameters": {
@@ -139,19 +147,27 @@
       "name": "Route by Action",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3,
-      "position": [12944, 3248]
+      "position": [
+        12944,
+        3248
+      ]
     },
     {
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "Operation cancelled.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "3078e1b0-b7e8-42cb-a2bd-d0fb2c07d640",
       "name": "Cancelled Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [13168, 3104],
+      "position": [
+        13168,
+        3104
+      ],
       "webhookId": "cc7390ef-b935-47bd-9a3b-4cb8d3059e2b",
       "credentials": {
         "telegramApi": {
@@ -182,7 +198,10 @@
       "name": "List Topics",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [13168, 3296],
+      "position": [
+        13168,
+        3296
+      ],
       "webhookId": "6217197f-e384-44dc-8e10-283dd8467e04",
       "credentials": {
         "githubApi": {
@@ -200,19 +219,27 @@
       "name": "Format Topics Reply",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [13392, 3296]
+      "position": [
+        13392,
+        3296
+      ]
     },
     {
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "a48898d6-feb9-42e5-81a6-57fc586f07d3",
       "name": "List Topics Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [13616, 3296],
+      "position": [
+        13616,
+        3296
+      ],
       "webhookId": "b4b25223-597e-4f42-aa24-29145ecc1526",
       "credentials": {
         "telegramApi": {
@@ -226,14 +253,18 @@
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "📚 *Knowledge Hub Bot*\n\n*Commands:*\n• /clip and paste a URL → captures the article as a clipping\n• /list\\_topics → shows your current topic notes\n• /help → shows this message\n• /cancel or /reset → clears the current session\n\n*How it works:*\n1\\. Send me a link\n2\\. I fetch and summarise the article \\(\\~30 seconds\\)\n3\\. A formatted clipping appears in your Obsidian vault under Clippings/Telegram/\n4\\. The clipping includes a summary, headlines, entities, and suggested topics",
         "additionalFields": {
-          "parse_mode": "MarkdownV2"
+          "parse_mode": "MarkdownV2",
+          "appendAttribution": false
         }
       },
       "id": "66b5a83b-06b3-475a-935e-3b14bc94e13f",
       "name": "Help Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [13168, 3488],
+      "position": [
+        13168,
+        3488
+      ],
       "webhookId": "c9551c80-710c-40fe-a494-c28542c90280",
       "credentials": {
         "telegramApi": {
@@ -250,7 +281,10 @@
       "name": "Extract URL",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [13168, 2912]
+      "position": [
+        13168,
+        2912
+      ]
     },
     {
       "parameters": {
@@ -280,7 +314,10 @@
       "name": "URL Found?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [13392, 2912]
+      "position": [
+        13392,
+        2912
+      ]
     },
     {
       "parameters": {
@@ -305,7 +342,10 @@
       "name": "Get Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [13616, 2816],
+      "position": [
+        13616,
+        2816
+      ],
       "webhookId": "fea05609-1166-49de-a739-cf5b4bab5b63",
       "credentials": {
         "githubApi": {
@@ -317,13 +357,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const checkResult = $input.first();\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst sourceIndexExists = !isNotFound(checkResult);\nconst incoming = $('Extract URL').first().json;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction normaliseUrl(value) {\n  if (!value) return '';\n  try {\n    const parsed = new URL(value.trim());\n    parsed.hash = '';\n    if (parsed.pathname !== '/') parsed.pathname = parsed.pathname.replace(/\\/+$/, '');\n    return parsed.toString();\n  } catch (error) {\n    return value.trim().replace(/\\/+$/, '');\n  }\n}\n\nasync function readContent(item) {\n  const json = item.json || {};\n\n  if (item.binary?.data) {\n    const buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\n    return buffer.toString('utf8');\n  }\n\n  if (typeof json.fileContent === 'string') return json.fileContent;\n\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n\n  if (typeof json.data === 'string') return json.data;\n\n  if (json.data && typeof json.data.content === 'string') {\n    try {\n      return Buffer.from(json.data.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.data.content;\n    }\n  }\n\n  return '';\n}\n\nfunction parseSources(content) {\n  if (!content.trim()) return {};\n  try {\n    const parsed = JSON.parse(content);\n    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};\n  } catch (error) {\n    throw new Error('Unable to parse Templates/sources.json: ' + error.message);\n  }\n}\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst sources = parseSources(await readContent.call(this, checkResult));\nconst normalisedUrl = normaliseUrl(incoming.url);\nconst existingPath = sources[normalisedUrl];\nconst duplicateArticle = Boolean(existingPath);\n\nconst text = duplicateArticle\n  ? [\n      'Already captured',\n      '',\n      escapeHtml(incoming.url),\n      '',\n      'Matched on source URL.',\n      '',\n      'Vault path: <code>' + escapeHtml(existingPath) + '</code>',\n    ].join('\\n')\n  : '';\n\nreturn [{\n  json: {\n    ...incoming,\n    chatId,\n    sourceIndexExists,\n    sources,\n    normalisedUrl,\n    duplicateArticle,\n    duplicateReason: duplicateArticle ? 'same source URL' : '',\n    path: existingPath || '',\n    text,\n  },\n}];\n"
+        "jsCode": "const checkResult = $input.first();\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst sourceIndexExists = !isNotFound(checkResult);\nconst incoming = $('Extract URL').first().json;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction normaliseUrl(value) {\n  if (!value) return '';\n  try {\n    const parsed = new URL(value.trim());\n    parsed.hash = '';\n    if (parsed.pathname !== '/') parsed.pathname = parsed.pathname.replace(/\\/+$/, '');\n    return parsed.toString();\n  } catch (error) {\n    return value.trim().replace(/\\/+$/, '');\n  }\n}\n\nasync function readContent(item) {\n  const json = item.json || {};\n\n  if (item.binary?.data) {\n    const buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\n    return buffer.toString('utf8');\n  }\n\n  if (typeof json.fileContent === 'string') return json.fileContent;\n\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n\n  if (typeof json.data === 'string') return json.data;\n\n  if (json.data && typeof json.data.content === 'string') {\n    try {\n      return Buffer.from(json.data.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.data.content;\n    }\n  }\n\n  return '';\n}\n\nfunction parseSources(content) {\n  if (!content.trim()) return {};\n  try {\n    const parsed = JSON.parse(content);\n    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};\n  } catch (error) {\n    throw new Error('Unable to parse Templates/sources.json: ' + error.message);\n  }\n}\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nfunction pageUrlFor(path) {\n  return SITE + '/' + encodeURI(quartzSlug(path));\n}\n\nconst sources = parseSources(await readContent.call(this, checkResult));\nconst normalisedUrl = normaliseUrl(incoming.url);\nconst existingPath = sources[normalisedUrl];\nconst duplicateArticle = Boolean(existingPath);\n\nconst text = duplicateArticle\n  ? [\n      '♻️ <b>Already captured</b>',\n      '',\n      '<b>' + escapeHtml(incoming.title || incoming.url) + '</b>',\n      '',\n      'Matched on source URL.',\n      '',\n      '📖 <a href=\"' + escapeHtml(pageUrlFor(existingPath)) + '\">Read it on the Knowledge Hub</a>',\n    ].join('\\n')\n  : '';\n\nreturn [{\n  json: {\n    ...incoming,\n    chatId,\n    sourceIndexExists,\n    sources,\n    normalisedUrl,\n    duplicateArticle,\n    duplicateReason: duplicateArticle ? 'same source URL' : '',\n    path: existingPath || '',\n    text,\n  },\n}];\n"
       },
       "id": "0ef1c71d-e9b8-4059-897b-9f58b61c0c39",
       "name": "Check Source Index",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [13840, 2816]
+      "position": [
+        13840,
+        2816
+      ]
     },
     {
       "parameters": {
@@ -353,21 +396,28 @@
       "name": "Source Duplicate?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [14064, 2816]
+      "position": [
+        14064,
+        2816
+      ]
     },
     {
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "parse_mode": "HTML"
+          "parse_mode": "HTML",
+          "appendAttribution": false
         }
       },
       "id": "7a0255df-500b-4099-a866-a874d3142ef9",
       "name": "Duplicate Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [16880, 2720],
+      "position": [
+        16880,
+        2720
+      ],
       "webhookId": "be02be3c-1a8e-4660-a8bf-3d94c5e834b2",
       "credentials": {
         "telegramApi": {
@@ -380,13 +430,18 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "📥 Capturing... this takes about 30 seconds.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "e763bd2b-d92b-4d13-893b-6987da56cd63",
       "name": "Immediate Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [14288, 2928],
+      "position": [
+        14288,
+        2928
+      ],
       "webhookId": "bcd6c0d6-e8a7-4adb-8563-26809aaef71d",
       "credentials": {
         "telegramApi": {
@@ -402,7 +457,9 @@
         "scrapeOptions": {
           "options": {
             "formats": {
-              "format": [{}]
+              "format": [
+                {}
+              ]
             },
             "headers": {}
           }
@@ -413,7 +470,10 @@
       "name": "Firecrawl Scrape",
       "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
       "typeVersion": 1,
-      "position": [14512, 2928],
+      "position": [
+        14512,
+        2928
+      ],
       "credentials": {
         "firecrawlApi": {
           "id": "QCAYeEppdfWzzkzj",
@@ -448,7 +508,10 @@
       "name": "Get Prompt Template",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [14736, 2928],
+      "position": [
+        14736,
+        2928
+      ],
       "webhookId": "9aeefc31-9bb1-47e9-a646-264a06ec0352",
       "credentials": {
         "githubApi": {
@@ -480,7 +543,10 @@
       "name": "GitHub List Topics Capture",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [14960, 2928],
+      "position": [
+        14960,
+        2928
+      ],
       "webhookId": "64f35abb-9e06-4d57-b3d3-db324f281764",
       "credentials": {
         "githubApi": {
@@ -498,7 +564,10 @@
       "name": "Build Anthropic Prompt",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [15184, 2928]
+      "position": [
+        15184,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -517,7 +586,10 @@
       "name": "Basic LLM Chain",
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
-      "position": [15408, 2928]
+      "position": [
+        15408,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -533,7 +605,10 @@
       "name": "Anthropic Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.5,
-      "position": [15488, 3152],
+      "position": [
+        15488,
+        3152
+      ],
       "credentials": {
         "anthropicApi": {
           "id": "CmEP1YQpDRe6GVkt",
@@ -549,7 +624,10 @@
       "name": "Build Clipping",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [15760, 2928]
+      "position": [
+        15760,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -559,7 +637,10 @@
       "name": "Build Filename",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [15984, 2928]
+      "position": [
+        15984,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -584,7 +665,10 @@
       "name": "Get a file",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [16208, 2928],
+      "position": [
+        16208,
+        2928
+      ],
       "webhookId": "fbccb568-ad9c-4cf6-9f54-92c7b67c864f",
       "credentials": {
         "githubApi": {
@@ -596,13 +680,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst fileExists = !isNotFound(checkResult);\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      'Already captured',\n      '',\n      escapeHtml(buildData.title),\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      'Vault path: <code>' + escapeHtml(buildData.path) + '</code>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
+        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nfunction isNotFound(item) {\n  const err = item.error || item.json?.error;\n  if (!err) return false;\n  const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err));\n  if (/could not be found|not found|404/i.test(msg)) return true;\n  throw new Error('GitHub lookup failed (not a missing-file error): ' + msg);\n}\nconst fileExists = !isNotFound(checkResult);\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nfunction pageUrlFor(path) {\n  return SITE + '/' + encodeURI(quartzSlug(path));\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      '♻️ <b>Already captured</b>',\n      '',\n      '<b>' + escapeHtml(buildData.title) + '</b>',\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      '📖 <a href=\"' + escapeHtml(pageUrlFor(buildData.path)) + '\">Read it on the Knowledge Hub</a>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
       },
       "id": "679bdeb9-a684-4a23-83fd-3370c848cd1b",
       "name": "Resolve Filename",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [16432, 2928]
+      "position": [
+        16432,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -632,7 +719,10 @@
       "name": "Duplicate Article?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [16656, 2928]
+      "position": [
+        16656,
+        2928
+      ]
     },
     {
       "parameters": {
@@ -657,7 +747,10 @@
       "name": "Create a file",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [16880, 2976],
+      "position": [
+        16880,
+        2976
+      ],
       "retryOnFail": true,
       "webhookId": "77dd3f99-6feb-4c6b-87ad-efd3e08d890d",
       "credentials": {
@@ -675,7 +768,10 @@
       "name": "Build Source Index Update",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [17104, 2784]
+      "position": [
+        17104,
+        2784
+      ]
     },
     {
       "parameters": {
@@ -705,7 +801,10 @@
       "name": "Source Index Exists?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [17328, 2784]
+      "position": [
+        17328,
+        2784
+      ]
     },
     {
       "parameters": {
@@ -731,7 +830,10 @@
       "name": "Update Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [17552, 2688],
+      "position": [
+        17552,
+        2688
+      ],
       "retryOnFail": true,
       "webhookId": "963c5d4d-8bdb-4a29-be46-415c2cb95d7f",
       "credentials": {
@@ -743,20 +845,23 @@
     },
     {
       "parameters": {
-        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Topics:</b> ' + escapeHtml(suggestedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (sourceUrl) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
+        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (sourceUrl) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
       },
       "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
       "name": "Build Success Reply",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [17776, 2784]
+      "position": [
+        17776,
+        2784
+      ]
     },
     {
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "appendAttribution": true,
+          "appendAttribution": false,
           "parse_mode": "HTML"
         }
       },
@@ -764,7 +869,10 @@
       "name": "Success Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [18000, 2784],
+      "position": [
+        18000,
+        2784
+      ],
       "webhookId": "9e4c5f7f-9659-4108-9f8b-41451ddc0f7b",
       "credentials": {
         "telegramApi": {
@@ -796,7 +904,10 @@
       "name": "Create Source Index",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [17552, 2880],
+      "position": [
+        17552,
+        2880
+      ],
       "retryOnFail": true,
       "webhookId": "b2e1fad4-f484-4a8d-bf9c-7138187c8537",
       "credentials": {
@@ -814,7 +925,10 @@
       "name": "Build Capture Log Entry",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [17104, 3168]
+      "position": [
+        17104,
+        3168
+      ]
     },
     {
       "parameters": {
@@ -840,7 +954,10 @@
       "name": "Get Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [17328, 3168],
+      "position": [
+        17328,
+        3168
+      ],
       "webhookId": "34fb848e-bb5b-4f38-89b7-2baa94a7fa47",
       "credentials": {
         "githubApi": {
@@ -858,7 +975,10 @@
       "name": "Append Log Entry",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [17552, 3168]
+      "position": [
+        17552,
+        3168
+      ]
     },
     {
       "parameters": {
@@ -888,7 +1008,10 @@
       "name": "Log File Exists?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [17776, 3168]
+      "position": [
+        17776,
+        3168
+      ]
     },
     {
       "parameters": {
@@ -914,7 +1037,10 @@
       "name": "Update Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [18000, 3072],
+      "position": [
+        18000,
+        3072
+      ],
       "retryOnFail": true,
       "webhookId": "822cddb9-f324-45d4-bd91-ac0df5b5905f",
       "credentials": {
@@ -947,7 +1073,10 @@
       "name": "Create Capture Log",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
-      "position": [18000, 3264],
+      "position": [
+        18000,
+        3264
+      ],
       "retryOnFail": true,
       "webhookId": "de96b455-92fa-4e36-ba3c-0a63f2face4e",
       "credentials": {
@@ -962,14 +1091,18 @@
         "chatId": "={{ $json.chatId }}",
         "text": "=\"❌ Couldn't capture that URL.\\n\\n*Reason:* {{ $json.error.message }}\"",
         "additionalFields": {
-          "parse_mode": "HTML"
+          "parse_mode": "HTML",
+          "appendAttribution": false
         }
       },
       "id": "d656e3d4-f106-4674-bdef-5eb7c09760cc",
       "name": "FireCrawl Error",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [14752, 3120],
+      "position": [
+        14752,
+        3120
+      ],
       "webhookId": "19063032-35a3-4751-aaa0-7b28463b373c",
       "credentials": {
         "telegramApi": {
@@ -982,13 +1115,18 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "I didn't find a URL in your message. Use /clip and forward me a link to capture, or use /help.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "8d5f10a6-c27e-4216-bafe-50406b94d7b8",
       "name": "No URL Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [13616, 3008],
+      "position": [
+        13616,
+        3008
+      ],
       "webhookId": "16d7c91e-2d16-4e4e-85ca-8167cfd54653",
       "credentials": {
         "telegramApi": {
@@ -1001,13 +1139,18 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "Forward me a link to capture, or use /help.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "cdcc26f1-4b24-4bf5-84dc-5c5a7e8a7330",
       "name": "Fallback Reply",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [13168, 3680],
+      "position": [
+        13168,
+        3680
+      ],
       "webhookId": "8b986e53-8ca2-4a85-a720-0fe9da09783f",
       "credentials": {
         "telegramApi": {
