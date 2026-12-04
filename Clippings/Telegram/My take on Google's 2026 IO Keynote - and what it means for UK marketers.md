@@ -42,23 +42,7 @@ Google Search Evolution, AI Search Features, E-commerce AI Integration
 
 ## Full Article
 
-<<<<<<< HEAD
-Agree & Join LinkedIn
-
-
-By clicking Continue to join or sign in, you agree to LinkedIn’s [User Agreement](https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement), [Privacy Policy](https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy), and [Cookie Policy](https://www.linkedin.com/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy).
-
-
-``````````````
-
-``````````````[Skip to main content](https://www.linkedin.com/pulse/my-take-googles-2026-io-keynote-what-means-uk-marketers-coley-vduze/#main-content)
-
-````````
-
 Unsurprisingly, there's been a lot of noise coming off the back of [[Google IO|Google's I/O]] keynote, which aired last night for those of us based in the UK. Here's my tuppence worth, with a focus on what actually matters for businesses...
-=======
-Unsurprisingly, there's been a lot of noise coming off the back of Google's I/O keynote, which aired last night for those of us based in the UK. Here's my tuppence worth, with a focus on what actually matters for businesses...
->>>>>>> origin/main
 
 ### Gemini's scale is hard to ignore
 
