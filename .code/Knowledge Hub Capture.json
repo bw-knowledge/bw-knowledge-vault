@@ -1468,7 +1468,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const nl = String.fromCharCode(10);\nconst extract = $('Extract URL').first().json;\nconst item = $input.first();\nif (!item.binary || !item.binary.data) throw new Error('Could not read the attached file.');\nconst buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\nlet text = buffer.toString('utf8').replace(/^﻿/, '').split(String.fromCharCode(13, 10)).join(nl);\nif (!text.trim()) throw new Error('The attached file is empty.');\n\nconst isoTimestamp = new Date().toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\nconst q = (value) => String(value).replace(/\"/g, '\\\\\"');\n\n// Split off existing frontmatter (e.g. from the Obsidian Web Clipper)\nlet fm = '';\nlet content = text;\nif (text.startsWith('---' + nl)) {\n  const end = text.indexOf(nl + '---', 3);\n  if (end !== -1) {\n    fm = text.substring(4, end);\n    content = text.substring(end + 4).replace(/^\\s*\\n/, '');\n  }\n}\n\nfunction fmValue(key) {\n  const m = fm.match(new RegExp('^' + key + ':\\\\s*(.*)$', 'm'));\n  if (!m) return '';\n  return m[1].trim().replace(/^[\"']|[\"']$/g, '');\n}\n\nconst heading = content.match(/^#\\s+(.+)$/m);\nconst title = fmValue('title')\n  || (heading ? heading[1].trim() : '')\n  || extract.fileName.replace(/\\.(md|markdown|txt)$/i, '').replace(/[_-]+/g, ' ').trim()\n  || 'Untitled';\n\nconst sourceFromFm = fmValue('source') || fmValue('url');\nconst realSource = /^https?:\\/\\//.test(sourceFromFm) ? sourceFromFm : (/^https?:\\/\\//.test(extract.url) ? extract.url : '');\nconst source = realSource || sourceFromFm || ('Telegram file: ' + extract.fileName);\n\n// Add only the fields the file does not already have\nconst lines = fm ? fm.split(nl) : [];\nconst has = (key) => lines.some((l) => l.startsWith(key + ':'));\nif (!has('title')) lines.push('title: \"' + q(title) + '\"');\nif (!has('created')) lines.push('created: ' + dateStr);\nif (!has('source')) lines.push('source: \"' + q(source) + '\"');\nif (!has('tags')) lines.push('tags:');\nif (!has('ContentType')) lines.push('ContentType: \"Article\"');\nif (!has('captured_via')) lines.push('captured_via: \"Telegram (file)\"');\nif (!has('captured_at')) lines.push('captured_at: \"' + isoTimestamp + '\"');\n\nconst clipping = '---' + nl + lines.join(nl) + nl + '---' + nl + nl + content.trim() + nl;\nconst preview = content.replace(/^#+\\s.*$/gm, '').replace(/\\s+/g, ' ').trim().substring(0, 200);\n\nconst header = '---' + nl + lines.join(nl) + nl + '---';\nreturn [{ json: { clipping, header, content: content.trim(), author: fmValue('author'), body: preview, title, url: realSource || extract.url, dateStr, folder: 'Clippings/Web Clipper/' } }];"
+        "jsCode": "const nl = String.fromCharCode(10);\nconst extract = $('Extract URL').first().json;\nconst item = $input.first();\nif (!item.binary || !item.binary.data) throw new Error('Could not read the attached file.');\nconst buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\nlet text = buffer.toString('utf8').replace(/^﻿/, '').split(String.fromCharCode(13, 10)).join(nl);\nif (!text.trim()) throw new Error('The attached file is empty.');\n\nconst isoTimestamp = new Date().toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\nconst q = (value) => String(value).replace(/\"/g, '\\\\\"');\n\n// Split off existing frontmatter (e.g. from the Obsidian Web Clipper)\nlet fm = '';\nlet content = text;\nif (text.startsWith('---' + nl)) {\n  const end = text.indexOf(nl + '---', 3);\n  if (end !== -1) {\n    fm = text.substring(4, end);\n    content = text.substring(end + 4).replace(/^\\s*\\n/, '');\n  }\n}\n\nfunction fmValue(key) {\n  const m = fm.match(new RegExp('^' + key + ':\\\\s*(.*)$', 'm'));\n  if (!m) return '';\n  return m[1].trim().replace(/^[\"']|[\"']$/g, '');\n}\n\nconst heading = content.match(/^#\\s+(.+)$/m);\nconst title = fmValue('title')\n  || (heading ? heading[1].trim() : '')\n  || extract.fileName.replace(/\\.(md|markdown|txt)$/i, '').replace(/[_-]+/g, ' ').trim()\n  || 'Untitled';\n\nconst sourceFromFm = fmValue('source') || fmValue('url');\nconst realSource = /^https?:\\/\\//.test(sourceFromFm) ? sourceFromFm : (/^https?:\\/\\//.test(extract.url) ? extract.url : '');\nconst source = realSource || sourceFromFm || ('Telegram file: ' + extract.fileName);\n\n// Add only the fields the file does not already have\nconst lines = fm ? fm.split(nl) : [];\nconst has = (key) => lines.some((l) => l.startsWith(key + ':'));\nif (!has('title')) lines.push('title: \"' + q(title) + '\"');\nif (!has('created')) lines.push('created: ' + dateStr);\nif (!has('source')) lines.push('source: \"' + q(source) + '\"');\nif (!has('tags')) lines.push('tags:');\nif (!has('ContentType')) lines.push('ContentType: \"Article\"');\nif (!has('captured_via')) lines.push('captured_via: \"Telegram (file)\"');\nif (!has('captured_at')) lines.push('captured_at: \"' + isoTimestamp + '\"');\n\nconst clipping = '---' + nl + lines.join(nl) + nl + '---' + nl + nl + content.trim() + nl;\nconst preview = content.replace(/^#+\\s.*$/gm, '').replace(/\\s+/g, ' ').trim().substring(0, 200);\n\nconst header = '---' + nl + lines.join(nl) + nl + '---';\n// Web Clipper's Interpreter mode already writes an AI summary into the file: keep it, do not summarise twice\nconst alreadySummarised = /^In summary,/m.test(content);\nreturn [{ json: { alreadySummarised, clipping, header, content: content.trim(), author: fmValue('author'), body: preview, title, url: realSource || extract.url, dateStr, folder: 'Clippings/Web Clipper/' } }];"
       },
       "id": "93707be2-09ef-4b1d-8e3e-50e494013fca",
       "name": "Build Text Clipping",
@@ -1504,6 +1504,39 @@
           "name": "bwclipper_bot"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-summarised",
+              "leftValue": "={{ $json.alreadySummarised }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "033575b8-445e-43d3-af52-e2ebca3edd82",
+      "name": "Already Summarised?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        14960,
+        4150
+      ]
     }
   ],
   "pinData": {},
@@ -2088,7 +2121,7 @@
       "main": [
         [
           {
-            "node": "Get PDF Prompt Template",
+            "node": "Already Summarised?",
             "type": "main",
             "index": 0
           }
@@ -2096,6 +2129,24 @@
         [
           {
             "node": "Text File Error Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already Summarised?": {
+      "main": [
+        [
+          {
+            "node": "Build Filename",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get PDF Prompt Template",
             "type": "main",
             "index": 0
           }
