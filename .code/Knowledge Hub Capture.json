@@ -26,7 +26,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const staticData = $getWorkflowStaticData('global');\nconst sessions = staticData.knowledgeHubSessions || {};\nconst SESSION_TTL = 30 * 60 * 1000;\n\nconst msg = $input.first().json.message;\nconst chatId = msg.chat.id.toString();\nconst text = (msg.text || '').trim().replace(/@\\w+$/, '').trim();\nconst now = Date.now();\n\n// Clean expired sessions\nfor (const [id, s] of Object.entries(sessions)) {\n  if (now - s.lastActivity > SESSION_TTL) delete sessions[id];\n}\n\n// /cancel or /reset\nif (text === '/cancel' || text === '/reset') {\n  delete sessions[chatId];\n  staticData.knowledgeHubSessions = sessions;\n  return [{ json: { action: 'cancelled', chatId, text, message: msg } }];\n}\n\n// Touch/init session\nif (!sessions[chatId]) {\n  sessions[chatId] = { state: 'idle', lastActivity: now };\n} else {\n  sessions[chatId].lastActivity = now;\n}\nstaticData.knowledgeHubSessions = sessions;\n\nreturn [{ json: { action: 'continue', chatId, text, message: msg } }];"
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nconst sessions = staticData.knowledgeHubSessions || {};\nconst SESSION_TTL = 30 * 60 * 1000;\n\nconst msg = $input.first().json.message;\nconst chatId = msg.chat.id.toString();\nconst text = (msg.text || msg.caption || '').trim().replace(/@\\w+$/, '').trim();\nconst now = Date.now();\n\n// Clean expired sessions\nfor (const [id, s] of Object.entries(sessions)) {\n  if (now - s.lastActivity > SESSION_TTL) delete sessions[id];\n}\n\n// /cancel or /reset\nif (text === '/cancel' || text === '/reset') {\n  delete sessions[chatId];\n  staticData.knowledgeHubSessions = sessions;\n  return [{ json: { action: 'cancelled', chatId, text, message: msg } }];\n}\n\n// Touch/init session\nif (!sessions[chatId]) {\n  sessions[chatId] = { state: 'idle', lastActivity: now };\n} else {\n  sessions[chatId].lastActivity = now;\n}\nstaticData.knowledgeHubSessions = sessions;\n\nreturn [{ json: { action: 'continue', chatId, text, message: msg } }];"
       },
       "id": "51f2f10d-42dd-48e9-9525-48ef29b00b45",
       "name": "Session Manager",
@@ -275,7 +275,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\nreturn [{ json: { ...$input.first().json, url, hasUrl: url !== null } }];"
+        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\n// PDF sent as a file (the /clip caption may also carry a link to the original)\nconst msg = $input.first().json.message || {};\nconst doc = msg.document;\nconst isPdf = Boolean(doc && (doc.mime_type === 'application/pdf' || /\\.pdf$/i.test(doc.file_name || '')));\nlet pdf = {};\nif (isPdf) {\n  const caption = ($input.first().json.text || '').replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/, '').trim();\n  pdf = {\n    isPdf: true,\n    fileId: doc.file_id,\n    fileName: doc.file_name || 'document.pdf',\n    pdfNote: caption,\n    sourceIsLink: url !== null,\n  };\n  // No link in the caption: use a stable pseudo-source so the source index can still de-duplicate\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else {\n  pdf = { isPdf: false };\n}\n\nreturn [{ json: { ...$input.first().json, ...pdf, url, hasUrl: url !== null } }];"
       },
       "id": "dc1a5493-f358-49bf-aa9d-2e0dc37f9ff2",
       "name": "Extract URL",
@@ -845,7 +845,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (sourceUrl) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
+        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (/^https?:\\/\\//.test(sourceUrl)) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
       },
       "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
       "name": "Build Success Reply",
@@ -1159,6 +1159,253 @@
         }
       },
       "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-is-pdf",
+              "leftValue": "={{ $('Extract URL').first().json.isPdf }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fa703c03-9054-41dc-9dbc-af62e62a0bc0",
+      "name": "PDF Upload?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        14400,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Extract URL').first().json.fileId }}",
+        "download": true,
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1f3f9cd2-6655-4fb1-b25e-8f056d41d31e",
+      "name": "Download PDF",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14512,
+        3700
+      ],
+      "webhookId": "baba710a-8d5e-4c1e-888b-337772d7c088",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "id": "c18cf79d-6f97-4f29-951b-886fa1c33ca8",
+      "name": "Extract PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        14736,
+        3700
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "bw-knowledge",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge",
+          "cachedResultUrl": "https://github.com/bw-knowledge"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "Templates/URL Interpreter Prompt - PDF.md",
+        "asBinaryProperty": false,
+        "additionalParameters": {}
+      },
+      "id": "ce533ecd-0a24-495c-84be-60a557cd7f48",
+      "name": "Get PDF Prompt Template",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        14960,
+        3700
+      ],
+      "webhookId": "ea57c73e-cfac-490e-8838-a924aa84e612",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "list",
+        "owner": {
+          "__rl": true,
+          "mode": "list",
+          "value": "bw-knowledge"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bw-knowledge-vault",
+          "mode": "list",
+          "cachedResultName": "bw-knowledge-vault",
+          "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
+        },
+        "filePath": "Topics/"
+      },
+      "id": "4977ee33-f7c3-4cb2-a7cd-0cbcd05fd36d",
+      "name": "GitHub List Topics PDF",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        15184,
+        3700
+      ],
+      "webhookId": "3ac12f34-3487-4612-b16c-8dd9bcaf9401",
+      "credentials": {
+        "githubApi": {
+          "id": "uKzLxAYe4LsCFnJt",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const pdfText = ($('Extract PDF Text').first().json.text || '').trim();\nconst info = $('Extract PDF Text').first().json.info || {};\nconst extract = $('Extract URL').first().json;\nconst url = extract.url;\nconst fileName = extract.fileName || 'document.pdf';\n\n// Scanned / image-only PDFs have no text layer and need OCR, which this flow does not do\nif (pdfText.length < 200) {\n  throw new Error('This PDF has no readable text layer (it may be scanned). Add it by hand or send a text version.');\n}\n\nconst title = (info.Title && String(info.Title).trim()) || fileName.replace(/\\.pdf$/i, '').replace(/[_-]+/g, ' ').trim() || 'Untitled PDF';\nconst publisher = extract.pdfNote || (info.Author ? String(info.Author).trim() : '');\n\n// --- Fetch and decode the PDF prompt template ---\nconst promptResult = $('Get PDF Prompt Template').first();\nif (promptResult.error || promptResult.json?.error) {\n  const error = promptResult.error || promptResult.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to fetch Templates/URL Interpreter Prompt - PDF.md: ' + message);\n}\n\nfunction decodeContent(item) {\n  const json = item.json || {};\n  if (typeof json.content === 'string') {\n    try {\n      return Buffer.from(json.content.replace(/\\s/g, ''), 'base64').toString('utf8');\n    } catch (error) {\n      return json.content;\n    }\n  }\n  if (typeof json.fileContent === 'string') return json.fileContent;\n  if (typeof json.data === 'string') return json.data;\n  return '';\n}\n\nconst promptTemplate = decodeContent(promptResult);\nif (!promptTemplate.trim()) {\n  throw new Error('Templates/URL Interpreter Prompt - PDF.md is empty');\n}\n\n// --- Topic list and matched topics section ---\nconst topicsItems = $('GitHub List Topics PDF').all();\nconst topicListError = topicsItems.find(item => item.json.error);\nif (topicListError) {\n  const error = topicListError.json.error;\n  const message = typeof error === 'string' ? error : (error.message || JSON.stringify(error));\n  throw new Error('Unable to list topics from GitHub: ' + message);\n}\n\nconst existingTopics = topicsItems\n  .map(item => item.json.name)\n  .filter(name => name && name.endsWith('.md'))\n  .map(name => name.replace(/\\.md$/, ''))\n  .sort();\n\nconst matchedTopicsSection = existingTopics.length > 0\n  ? `## Matched Topics\n\nFrom the following list of existing vault topic notes, identify any that this document is PRIMARILY ABOUT (not merely mentioned in passing or published by):\n\n${existingTopics.join(', ')}\n\nA topic only matches if the document would meaningfully contribute to that topic's note when synthesised.\nFormat each matched topic as an Obsidian wikilink in double square brackets, comma-separated. For example: [[Digital PR]], [[Generative Engine Optimisation (GEO)]]. Be conservative. If no topic from the list applies, write \"None\" with no wikilinks.`\n  : '';\n\n// --- Substitute placeholders (function replacers so \"$\" in the content is not treated as a pattern) ---\nconst MAX_CHARS = 60000;\nconst truncatedContent = pdfText.length > MAX_CHARS\n  ? pdfText.substring(0, MAX_CHARS) + '\\n\\n[Content truncated]'\n  : pdfText;\n\nconst prompt = promptTemplate\n  .replace('{MATCHED_TOPICS_SECTION}', () => matchedTopicsSection)\n  .replace('{TITLE}', () => title)\n  .replace('{PUBLISHER}', () => publisher || 'Unknown')\n  .replace('{URL}', () => url.startsWith('telegram-file://') ? 'PDF upload (' + fileName + ')' : url)\n  .replace('{CONTENT}', () => truncatedContent);\n\nreturn [{ json: { prompt, title, url, publisher, fileName, pageCount: $('Extract PDF Text').first().json.numpages || null } }];"
+      },
+      "id": "36a129cb-0e0a-465e-9660-ebe02c102c68",
+      "name": "Build PDF Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15408,
+        3700
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Build PDF Prompt').first().json.prompt }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "="
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "9c785dd0-36c9-4841-99e4-dd7b41580b50",
+      "name": "PDF LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        15632,
+        3700
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "id": "2017f007-c547-4e89-ad75-7b353a713900",
+      "name": "PDF Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        15712,
+        3924
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "CmEP1YQpDRe6GVkt",
+          "name": "Doug Anthropic Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = ($input.first().json.text || '').trim();\nconst promptData = $('Build PDF Prompt').first().json;\nconst title = promptData.title;\nconst url = promptData.url;\nconst isLink = /^https?:\\/\\//.test(url);\n\nconst isoTimestamp = new Date().toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\n\nconst q = (value) => String(value).replace(/\"/g, '\\\\\"');\nconst source = isLink ? url : 'PDF upload: ' + promptData.fileName;\n\nconst lines = ['---', 'title: \"' + q(title) + '\"'];\nif (promptData.publisher) lines.push('author:', '  - \"' + q(promptData.publisher) + '\"');\nlines.push(\n  'created: ' + dateStr,\n  'source: \"' + q(source) + '\"',\n  'tags:',\n  'ContentType: \"Report\"',\n  'captured_via: \"Telegram (PDF)\"',\n  'captured_at: \"' + isoTimestamp + '\"',\n  '---'\n);\n\n// Link-only storage: the full text is deliberately not stored in the vault\nconst clipping = lines.join(String.fromCharCode(10)) + String.fromCharCode(10, 10) + body + String.fromCharCode(10);\n\nreturn [{ json: { clipping, body, title, url, dateStr } }];"
+      },
+      "id": "612b43bc-2ece-4349-84e2-f9a98c4b2091",
+      "name": "Build PDF Clipping",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15984,
+        3700
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "={{ '❌ Couldn\\'t capture that PDF.' + String.fromCharCode(10,10) + 'Reason: ' + ($json.error && $json.error.message ? $json.error.message : 'unknown error') }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "6051b2cf-48b9-4601-9691-8adc830f186a",
+      "name": "PDF Error Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14960,
+        3924
+      ],
+      "webhookId": "8d407583-9752-45d9-8ed7-82123788f3b5",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -1312,7 +1559,7 @@
       "main": [
         [
           {
-            "node": "Firecrawl Scrape",
+            "node": "PDF Upload?",
             "type": "main",
             "index": 0
           }
@@ -1577,6 +1824,126 @@
         [
           {
             "node": "Create Capture Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF Upload?": {
+      "main": [
+        [
+          {
+            "node": "Download PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Firecrawl Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PDF Error Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Text": {
+      "main": [
+        [
+          {
+            "node": "Get PDF Prompt Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get PDF Prompt Template": {
+      "main": [
+        [
+          {
+            "node": "GitHub List Topics PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub List Topics PDF": {
+      "main": [
+        [
+          {
+            "node": "Build PDF Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build PDF Prompt": {
+      "main": [
+        [
+          {
+            "node": "PDF LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PDF Error Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "PDF LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Build PDF Clipping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build PDF Clipping": {
+      "main": [
+        [
+          {
+            "node": "Build Filename",
             "type": "main",
             "index": 0
           }

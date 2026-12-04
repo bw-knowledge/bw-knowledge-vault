@@ -44,6 +44,8 @@ Node order:
 
 To update the workflow: edit `.code/Knowledge Hub Capture.json` and import it in n8n Cloud, or use the n8n MCP tools available in this session.
 
+**PDF branch (on branch `claude/pdf-prompt-variant`, not yet imported into n8n):** a PDF sent to the bot with the caption `/clip` (optionally followed by the original link and a publisher name) is handled after `Immediate Reply` via `PDF Upload?` → Download PDF → Extract PDF Text → Get PDF Prompt Template (`Templates/URL Interpreter Prompt - PDF.md`) → GitHub List Topics PDF → Build PDF Prompt → PDF LLM Chain → Build PDF Clipping → `Build Filename` (then the normal path). The clipping has `ContentType: "Report"` and no Full Article section (link-only). With no link in the caption, the source index uses a `telegram-file://` pseudo-URL and the frontmatter `source` reads `PDF upload: <filename>`. Scanned PDFs (no text layer) get an error reply.
+
 **Bot replies** are built in Code nodes and sent by Telegram nodes (HTML parse mode, n8n attribution footer switched off on every Telegram node):
 - `Build Success Reply` → "✅ Captured": title, summary, suggested and matched topics, a link to the article's page on the website, and the original article link.
 - `Check Source Index` (same URL seen before) and `Resolve Filename` (same filename) → "♻️ Already captured" with the site link.
