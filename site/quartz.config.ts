@@ -14,7 +14,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "en-GB",
-    baseUrl: "bw-knowledge-vault.lively-haze-8c82.workers.dev",
+    baseUrl: "fieldwork-knowledge-hub.lively-haze-8c82.workers.dev",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
