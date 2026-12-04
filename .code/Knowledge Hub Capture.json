@@ -1385,7 +1385,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "={{ '❌ Couldn\\'t capture that PDF.' + String.fromCharCode(10,10) + (($json.error && $json.error.message && /too big/i.test($json.error.message)) ? 'Telegram only lets bots download files up to 20 MB. Send a link to the file instead (/clip followed by the URL), or a smaller version.' : 'Reason: ' + ($json.error && $json.error.message ? $json.error.message : 'unknown error')) }}",
+        "text": "={{ (() => { const e = $json.error; const m = typeof e === 'string' ? e : ((e && (e.message || e.description)) || $json.message || ''); const nl = String.fromCharCode(10, 10); if (/too big/i.test(m)) { return '❌ Couldn\\'t capture that PDF.' + nl + 'Telegram only lets bots download files up to 20 MB. Send a link to the file instead (/clip followed by the URL), or a smaller version.'; } return '❌ Couldn\\'t capture that PDF.' + nl + 'Reason: ' + (m || 'unknown error'); })() }}",
         "additionalFields": {
           "parse_mode": "HTML",
           "appendAttribution": false
@@ -1483,7 +1483,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
-        "text": "={{ '❌ Couldn\\'t capture that file.' + String.fromCharCode(10,10) + (($json.error && $json.error.message && /too big/i.test($json.error.message)) ? 'Telegram only lets bots download files up to 20 MB. Send a link to the file instead (/clip followed by the URL), or a smaller version.' : 'Reason: ' + ($json.error && $json.error.message ? $json.error.message : 'unknown error')) }}",
+        "text": "={{ (() => { const e = $json.error; const m = typeof e === 'string' ? e : ((e && (e.message || e.description)) || $json.message || ''); const nl = String.fromCharCode(10, 10); if (/too big/i.test(m)) { return '❌ Couldn\\'t capture that file.' + nl + 'Telegram only lets bots download files up to 20 MB. Send a link to the file instead (/clip followed by the URL), or a smaller version.'; } return '❌ Couldn\\'t capture that file.' + nl + 'Reason: ' + (m || 'unknown error'); })() }}",
         "additionalFields": {
           "parse_mode": "HTML",
           "appendAttribution": false
