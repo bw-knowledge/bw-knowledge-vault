@@ -11,5 +11,7 @@ git -C "$WORK" checkout "$QUARTZ_COMMIT"
 (cd "$WORK" && npm ci)
 
 cp "$VAULT/site/quartz.config.ts" "$VAULT/site/quartz.layout.ts" "$WORK/"
+cp "$VAULT/site/custom.scss" "$WORK/quartz/styles/custom.scss"
+cp "$VAULT/site/static/"* "$WORK/quartz/static/"
 node "$VAULT/site/prepare.mjs" "$VAULT" "$WORK/content" "$WORK"
 (cd "$WORK" && npx quartz build -d content -o "$VAULT/site/public")

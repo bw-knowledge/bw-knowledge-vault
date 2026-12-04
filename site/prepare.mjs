@@ -86,10 +86,10 @@ const topics = fs
 fs.writeFileSync(
   path.join(content, "index.md"),
   `---
-title: BW Knowledge Hub
+title: Fieldwork Knowledge Hub
 ---
 
-Big Wednesday's internal collection of articles and research on AI search, GEO, SEO, digital PR and AI in marketing. Read-only: add new links by sending them to the Telegram bot.
+Fieldwork's internal collection of articles and research on AI search, GEO, SEO, digital PR and AI in marketing. Read-only: add new links by sending them to the Telegram bot.
 
 ## Latest articles
 
