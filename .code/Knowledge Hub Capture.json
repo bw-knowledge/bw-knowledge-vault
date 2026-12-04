@@ -275,7 +275,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\n// PDF sent as a file (the /clip caption may also carry a link to the original)\nconst msg = $input.first().json.message || {};\nconst doc = msg.document;\nconst isPdf = Boolean(doc && (doc.mime_type === 'application/pdf' || /\\.pdf$/i.test(doc.file_name || '')));\nlet pdf = {};\nif (isPdf) {\n  const caption = ($input.first().json.text || '').replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/, '').trim();\n  pdf = {\n    isPdf: true,\n    fileId: doc.file_id,\n    fileName: doc.file_name || 'document.pdf',\n    pdfNote: caption,\n    sourceIsLink: url !== null,\n  };\n  // No link in the caption: use a stable pseudo-source so the source index can still de-duplicate\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else {\n  pdf = { isPdf: false };\n}\n\nreturn [{ json: { ...$input.first().json, ...pdf, url, hasUrl: url !== null } }];"
+        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\n// PDF sent as a file (the /clip caption may also carry a link to the original)\nconst msg = $input.first().json.message || {};\nconst doc = msg.document;\nconst isPdf = Boolean(doc && (doc.mime_type === 'application/pdf' || /\\.pdf$/i.test(doc.file_name || '')));\nconst isTextFile = Boolean(doc && !isPdf && (/\\.(md|markdown|txt)$/i.test(doc.file_name || '') || ['text/plain', 'text/markdown'].includes(doc.mime_type)));\nlet pdf = {};\nif (isTextFile) {\n  pdf = { isTextFile: true, isPdf: false, fileId: doc.file_id, fileName: doc.file_name || 'clipping.md', sourceIsLink: url !== null };\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else if (isPdf) {\n  const caption = ($input.first().json.text || '').replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/, '').trim();\n  pdf = {\n    isPdf: true,\n    fileId: doc.file_id,\n    fileName: doc.file_name || 'document.pdf',\n    pdfNote: caption,\n    sourceIsLink: url !== null,\n  };\n  // No link in the caption: use a stable pseudo-source so the source index can still de-duplicate\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else {\n  pdf = { isPdf: false, isTextFile: false };\n}\n\nreturn [{ json: { ...$input.first().json, ...pdf, url, hasUrl: url !== null } }];"
       },
       "id": "dc1a5493-f358-49bf-aa9d-2e0dc37f9ff2",
       "name": "Extract URL",
@@ -631,7 +631,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const { title, clipping, body, url, dateStr } = $input.first().json;\n\n// Sanitise: strip / \\ : * ? \" < > |, collapse whitespace, trim to 100 chars\nconst sanitised = title\n  .replace(/[\\/\\\\:*?\"<>|]/g, '')\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .substring(0, 100) || 'Untitled';\n\nconst filename = sanitised + '.md';\nconst path = 'Clippings/Telegram/' + filename;\n\nreturn [{ json: { filename, path, clipping, body, title, url, dateStr } }];"
+        "jsCode": "const { title, clipping, body, url, dateStr, folder } = $input.first().json;\n\n// Sanitise: strip / \\ : * ? \" < > |, collapse whitespace, trim to 100 chars\nconst sanitised = title\n  .replace(/[\\/\\\\:*?\"<>|]/g, '')\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .substring(0, 100) || 'Untitled';\n\nconst filename = sanitised + '.md';\nconst path = (folder || 'Clippings/Telegram/') + filename;\n\nreturn [{ json: { filename, path, clipping, body, title, url, dateStr } }];"
       },
       "id": "690aa658-32a5-4074-ad4e-41d9e64a8bd8",
       "name": "Build Filename",
@@ -658,7 +658,7 @@
           "cachedResultName": "bw-knowledge-vault",
           "cachedResultUrl": "https://github.com/bw-knowledge/bw-knowledge-vault"
         },
-        "filePath": "={{ 'Clippings/Telegram/' + $('Build Filename').first().json.filename }}",
+        "filePath": "={{ $('Build Filename').first().json.path }}",
         "additionalParameters": {}
       },
       "id": "cdd89105-6e7a-4726-a45f-da972f4b7457",
@@ -845,7 +845,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (/^https?:\\/\\//.test(sourceUrl)) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
+        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug(resolveData.path || ('Clippings/Telegram/' + filename)));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (/^https?:\\/\\//.test(sourceUrl)) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];\n"
       },
       "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
       "name": "Build Success Reply",
@@ -1406,6 +1406,104 @@
           "name": "bwclipper_bot"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-is-text",
+              "leftValue": "={{ $('Extract URL').first().json.isTextFile }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ac80b9ca-fb53-4ea6-b294-b36569d7f46f",
+      "name": "Text File Upload?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        14600,
+        2928
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Extract URL').first().json.fileId }}",
+        "download": true,
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7fd11a92-b569-48d1-8814-edde6dadc2a2",
+      "name": "Download Text File",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14512,
+        4150
+      ],
+      "webhookId": "f5de5e55-aff6-4192-b4ec-a48e3f0ecfb7",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const nl = String.fromCharCode(10);\nconst extract = $('Extract URL').first().json;\nconst item = $input.first();\nif (!item.binary || !item.binary.data) throw new Error('Could not read the attached file.');\nconst buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\nlet text = buffer.toString('utf8').replace(/^﻿/, '').split(String.fromCharCode(13, 10)).join(nl);\nif (!text.trim()) throw new Error('The attached file is empty.');\n\nconst isoTimestamp = new Date().toISOString();\nconst dateStr = isoTimestamp.split('T')[0];\nconst q = (value) => String(value).replace(/\"/g, '\\\\\"');\n\n// Split off existing frontmatter (e.g. from the Obsidian Web Clipper)\nlet fm = '';\nlet content = text;\nif (text.startsWith('---' + nl)) {\n  const end = text.indexOf(nl + '---', 3);\n  if (end !== -1) {\n    fm = text.substring(4, end);\n    content = text.substring(end + 4).replace(/^\\s*\\n/, '');\n  }\n}\n\nfunction fmValue(key) {\n  const m = fm.match(new RegExp('^' + key + ':\\\\s*(.*)$', 'm'));\n  if (!m) return '';\n  return m[1].trim().replace(/^[\"']|[\"']$/g, '');\n}\n\nconst heading = content.match(/^#\\s+(.+)$/m);\nconst title = fmValue('title')\n  || (heading ? heading[1].trim() : '')\n  || extract.fileName.replace(/\\.(md|markdown|txt)$/i, '').replace(/[_-]+/g, ' ').trim()\n  || 'Untitled';\n\nconst sourceFromFm = fmValue('source') || fmValue('url');\nconst realSource = /^https?:\\/\\//.test(sourceFromFm) ? sourceFromFm : (/^https?:\\/\\//.test(extract.url) ? extract.url : '');\nconst source = realSource || sourceFromFm || ('Telegram file: ' + extract.fileName);\n\n// Add only the fields the file does not already have\nconst lines = fm ? fm.split(nl) : [];\nconst has = (key) => lines.some((l) => l.startsWith(key + ':'));\nif (!has('title')) lines.push('title: \"' + q(title) + '\"');\nif (!has('created')) lines.push('created: ' + dateStr);\nif (!has('source')) lines.push('source: \"' + q(source) + '\"');\nif (!has('tags')) lines.push('tags:');\nif (!has('ContentType')) lines.push('ContentType: \"Article\"');\nif (!has('captured_via')) lines.push('captured_via: \"Telegram (file)\"');\nif (!has('captured_at')) lines.push('captured_at: \"' + isoTimestamp + '\"');\n\nconst clipping = '---' + nl + lines.join(nl) + nl + '---' + nl + nl + content.trim() + nl;\nconst preview = content.replace(/^#+\\s.*$/gm, '').replace(/\\s+/g, ' ').trim().substring(0, 200);\n\nreturn [{ json: { clipping, body: preview, title, url: realSource || extract.url, dateStr, folder: 'Clippings/Web Clipper/' } }];"
+      },
+      "id": "93707be2-09ef-4b1d-8e3e-50e494013fca",
+      "name": "Build Text Clipping",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        14736,
+        4150
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "={{ '❌ Couldn\\'t capture that file.' + String.fromCharCode(10,10) + 'Reason: ' + ($json.error && $json.error.message ? $json.error.message : 'unknown error') }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "0a99d94e-828f-492f-ad8c-b5abd608ea18",
+      "name": "Text File Error Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        14736,
+        4374
+      ],
+      "webhookId": "a70da096-1257-4d7e-962f-6c2575b3bdea",
+      "credentials": {
+        "telegramApi": {
+          "id": "xmI58emhYOVxw0jo",
+          "name": "bwclipper_bot"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -1841,7 +1939,7 @@
         ],
         [
           {
-            "node": "Firecrawl Scrape",
+            "node": "Text File Upload?",
             "type": "main",
             "index": 0
           }
@@ -1944,6 +2042,60 @@
         [
           {
             "node": "Build Filename",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text File Upload?": {
+      "main": [
+        [
+          {
+            "node": "Download Text File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Firecrawl Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Text File": {
+      "main": [
+        [
+          {
+            "node": "Build Text Clipping",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text File Error Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Text Clipping": {
+      "main": [
+        [
+          {
+            "node": "Build Filename",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text File Error Reply",
             "type": "main",
             "index": 0
           }
