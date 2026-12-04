@@ -15,7 +15,9 @@ In summary, Crowd DNA argues that brands win commercially by tapping into slow, 
 
 Cultural Strategy, Cultural Insights, Research Methods
 
-{MATCHED_TOPICS_SECTION}
+## Matched Topics
+
+[[Strategy]], [[Qualitative Data]], [[Quantitative Data]]
 
 ## Headlines
 

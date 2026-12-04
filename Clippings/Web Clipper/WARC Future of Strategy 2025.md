@@ -1,10 +1,23 @@
+---
+title: "WARC | The Future of Strategy 2025"
+author:
+  - "WARC"
+created: 2026-11-20
+source: "PDF upload (WARC, Future of Strategy 2025, 66 pages)"
+tags:
+ContentType: "Report"
+captured_via: "Manual PDF extraction"
+captured_at: 2026-11-20T17:48:00+00:00
+---
 In summary, WARC's 2025 survey of 1,127 strategists finds that agency strategy is in decline at the very moment clients most need clear thinking, with work moving to independents and AI leaving the profession divided on its own future.
 
 ## Suggested Topics
 
 Agency Strategy, Independent Strategists, AI in Strategy
 
-{MATCHED_TOPICS_SECTION}
+## Matched Topics
+
+[[Strategy]], [[Synthetic Data]], [[Generative AI]]
 
 ## Headlines
 
@@ -21,7 +34,3 @@ Agency Strategy, Independent Strategists, AI in Strategy
 - **Numbers:** 1,127 strategists surveyed in August 2025; 80% say strategy is at a crossroads; 62% say it is treated as expendable; 47% cite fear of risk leading to bland work as the biggest threat; 41% cite AI commoditisation; 38% cite strategy seen as a value-add rather than a paid deliverable; 37% cite headcount reductions from consolidation; 27% report headcount increase (52% in 2022); 31% expect headcount growth (47% in 2024); 14% expect decline (6% in 2024); 41% say planning gained influence with clients (48% in 2024); 46% say it gained influence within their agency (52% in 2024); 43% see a clear career path (51% in 2024); 38% say their company invests in training (43% in 2024); 56% of independents versus 40% of creative-agency strategists spending more time upstream; 40% prefer fixed fees; 22% prefer time-based fees; diversity hiring-target frameworks fell from 29% to 19%
 - **Things:** WARC Future of Strategy survey, WARC podcast, synthetic data and synthetic personas, AI research tools
 - **Concepts:** Strategy paradox, VUCA, strategy as a service, gift with purchase, upstream versus downstream work, asymmetric advantage, bland work, solution-agnostic strategy, systems thinking, hourglass team structure, human-led research, growth partner
-
----
-
-Article title: WARC | The Future of Strategy Article source: PDF upload (WARC, Future of Strategy 2025, 66 pages)
