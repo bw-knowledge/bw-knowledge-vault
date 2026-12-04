@@ -1,0 +1,103 @@
+// Prepares a Quartz content folder from the vault.
+// Usage: node prepare.mjs <vaultDir> <contentDir> <quartzDir>
+// - copies Topics, Clippings and Attachments (skips Templates, .obsidian, .code)
+// - replaces Obsidian Bases embeds (![[Articles.base#View]]) with plain article lists
+// - writes a home page
+import fs from "node:fs"
+import path from "node:path"
+import { createRequire } from "node:module"
+
+const [vault, content, quartz] = process.argv.slice(2)
+const require = createRequire(path.join(quartz, "package.json"))
+const yaml = require("js-yaml")
+
+fs.rmSync(content, { recursive: true, force: true })
+fs.mkdirSync(content, { recursive: true })
+for (const dir of ["Topics", "Clippings", "Attachments"]) {
+  if (fs.existsSync(path.join(vault, dir)))
+    fs.cpSync(path.join(vault, dir), path.join(content, dir), { recursive: true })
+}
+
+const walk = (d) =>
+  fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)],
+  )
+
+// --- read clippings ---
+const frontmatter = (text) => {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!m) return {}
+  try {
+    return yaml.load(m[1]) ?? {}
+  } catch {
+    return {}
+  }
+}
+const clippings = walk(path.join(content, "Clippings"))
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => {
+    const text = fs.readFileSync(f, "utf8")
+    const fm = frontmatter(text)
+    const rel = path.relative(content, f).replace(/\.md$/, "")
+    let domain = ""
+    try {
+      domain = new URL(String(fm.source)).hostname.replace(/^www\./, "")
+    } catch {}
+    const created = fm.created instanceof Date ? fm.created.toISOString().slice(0, 10) : String(fm.created ?? "")
+    const links = [...text.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim().toLowerCase())
+    return { rel, title: String(fm.title ?? path.basename(rel)), created, domain, article: fm.ContentType === "Article", links: new Set(links) }
+  })
+  .filter((c) => c.article)
+  .sort((a, b) => b.created.localeCompare(a.created))
+
+const listFor = (items) =>
+  items.length
+    ? items.map((c) => `- [[${c.rel}|${c.title.replace(/[|\]\[]/g, " ")}]] — ${c.domain || "unknown source"}, ${c.created}`).join("\n")
+    : "_No articles yet._"
+
+// --- views from the base file ---
+const base = yaml.load(fs.readFileSync(path.join(vault, "Bases", "Articles.base"), "utf8"))
+const views = new Map((base.views ?? []).map((v) => [v.name, v]))
+const render = (view) => {
+  if (!view) return "_Article list unavailable._"
+  const raw = JSON.stringify(view.filters ?? {})
+  const m = raw.match(/hasLink\(\\"Topics\/(.+?)\.md\\"\)/)
+  if (!m) return listFor(clippings)
+  const topic = m[1].toLowerCase()
+  return listFor(clippings.filter((c) => c.links.has(topic)))
+}
+
+let replaced = 0
+for (const f of walk(content).filter((f) => f.endsWith(".md"))) {
+  const text = fs.readFileSync(f, "utf8")
+  const out = text.replace(/!\[\[Articles\.base#([^\]]+)\]\]/g, (_, name) => {
+    replaced++
+    return render(views.get(name.trim()))
+  })
+  if (out !== text) fs.writeFileSync(f, out)
+}
+
+// --- home page ---
+const topics = fs
+  .readdirSync(path.join(content, "Topics"))
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => f.replace(/\.md$/, ""))
+  .sort((a, b) => a.localeCompare(b))
+fs.writeFileSync(
+  path.join(content, "index.md"),
+  `---
+title: BW Knowledge Hub
+---
+
+Big Wednesday's internal collection of articles and research on AI search, GEO, SEO, digital PR and AI in marketing. Read-only: add new links by sending them to the Telegram bot.
+
+## Latest articles
+
+${listFor(clippings.slice(0, 15))}
+
+## Topics
+
+${topics.map((t) => `- [[Topics/${t}|${t}]]`).join("\n")}
+`,
+)
+console.log(`clippings: ${clippings.length}, topics: ${topics.length}, base embeds replaced: ${replaced}`)
