@@ -1,6 +1,8 @@
 filters:
-  and:
+  or:
     - ContentType == "Article"
+    - ContentType == "Post"
+    - ContentType == "Report"
 formulas:
   Domain: source.toString().replace(/^(?:https?:\/\/)?(?:www\.)?([^\/?#]+).*$/, "$1")
 properties:

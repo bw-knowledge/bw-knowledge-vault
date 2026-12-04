@@ -45,7 +45,7 @@ const clippings = walk(path.join(content, "Clippings"))
     } catch {}
     const created = fm.created instanceof Date ? fm.created.toISOString().slice(0, 10) : String(fm.created ?? "")
     const links = [...text.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim().toLowerCase())
-    return { rel, title: String(fm.title ?? path.basename(rel)), created, domain, article: fm.ContentType === "Article", links: new Set(links) }
+    return { rel, title: String(fm.title ?? path.basename(rel)), created, domain, article: ["Article", "Post", "Report"].includes(fm.ContentType), links: new Set(links) }
   })
   .filter((c) => c.article)
   .sort((a, b) => b.created.localeCompare(a.created))
