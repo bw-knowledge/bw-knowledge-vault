@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+This file provides guidance to Codex when working with code in this repository.
 
 ---
 
@@ -8,7 +8,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 This is a **knowledge capture pipeline** — not a traditional code project. There is no build system, package.json, or test runner. The "code" is an n8n workflow definition and a set of Obsidian vault files (markdown clippings, topic notes, templates, and a database definition).
 
-**Flow:** Telegram URL → n8n Cloud → Firecrawl scrape → Codex Haiku 4.5 summary → GitHub commit → Obsidian Git pull
+**Flow:** Telegram URL → n8n Cloud → Firecrawl scrape → Claude Haiku 4.5 summary → GitHub commit → Obsidian Git pull
 
 ---
 
@@ -36,7 +36,7 @@ Bases/Articles.base           ← Obsidian database definition with domain-extra
 **Workflow definition:** `.code/Knowledge Hub Capture.json`
 
 Node order:
-> Telegram Trigger → Session Manager → Route by Action → Extract URL → URL Found? → Immediate Reply → Firecrawl Scrape → GitHub List Topics Capture → Build Anthropic Prompt → Basic LLM Chain (Codex Haiku 4.5) → Build Clipping → Build Filename → Get a File → Resolve Filename → Create a File → **[fan-out]** → Build Success Reply + Build Source Index Update + Build Capture Log Entry → Success Reply / Update Source Index / Append Log Entry
+> Telegram Trigger → Session Manager → Route by Action → Extract URL → URL Found? → Immediate Reply → Firecrawl Scrape → GitHub List Topics Capture → Build Anthropic Prompt → Basic LLM Chain (Claude Haiku 4.5) → Build Clipping → Build Filename → Get a File → Resolve Filename → Create a File → **[fan-out]** → Build Success Reply + Build Source Index Update + Build Capture Log Entry → Success Reply / Update Source Index / Append Log Entry
 
 To update the workflow: edit `.code/Knowledge Hub Capture.json` and import it in n8n Cloud, or use the n8n MCP tools available in this session.
 
@@ -141,7 +141,7 @@ GitHub is the source of truth. Obsidian Git pulls commits automatically into the
 - To sync when remote has moved ahead (common after automated captures): `git stash → git rebase origin/main → git stash pop`
 - To revert: `git revert HEAD` (new commit) — not `git reset --hard` (rewrites history, causes non-fast-forward push rejections)
 
-**Never commit `.Codex/settings.local.json`** — treat it the same as `.env.local`. If it's tracked, remove with `git rm --cached .Codex/settings.local.json`.
+**Never commit `.claude/settings.local.json`** — treat it the same as `.env.local`. If it's tracked, remove with `git rm --cached .claude/settings.local.json`.
 
 ---
 
