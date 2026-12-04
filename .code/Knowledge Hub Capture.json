@@ -156,7 +156,9 @@
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "Operation cancelled.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "3078e1b0-b7e8-42cb-a2bd-d0fb2c07d640",
       "name": "Cancelled Reply",
@@ -224,7 +226,9 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "I didn't find a URL in your message. Use /clip and forward me a link to capture, or use /help.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "8d5f10a6-c27e-4216-bafe-50406b94d7b8",
       "name": "No URL Reply",
@@ -246,7 +250,9 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "📥 Capturing... this takes about 30 seconds.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "e763bd2b-d92b-4d13-893b-6987da56cd63",
       "name": "Immediate Reply",
@@ -305,7 +311,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nconst fileExists = !checkResult.error && !checkResult.json?.error;\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      'Already captured',\n      '',\n      escapeHtml(buildData.title),\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      'Vault path: <code>' + escapeHtml(buildData.path) + '</code>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
+        "jsCode": "const checkResult = $input.first();\nconst buildData = $('Build Filename').first().json;\n\n// With onError: continueRegularOutput, a missing GitHub file appears as an error item.\n// If there is no error, the title-derived path already exists and should not be captured again.\nconst fileExists = !checkResult.error && !checkResult.json?.error;\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nfunction pageUrlFor(path) {\n  return SITE + '/' + encodeURI(quartzSlug(path));\n}\n\nlet filename = buildData.filename;\nlet path = buildData.path;\nlet duplicateArticle = false;\nlet duplicateReason = '';\n\nif (fileExists) {\n  duplicateArticle = true;\n  duplicateReason = 'same filename already exists';\n}\n\nconst commitMessage = 'Capture: ' + buildData.title;\nconst text = duplicateArticle\n  ? [\n      '♻️ <b>Already captured</b>',\n      '',\n      '<b>' + escapeHtml(buildData.title) + '</b>',\n      '',\n      'Matched on ' + escapeHtml(duplicateReason) + '.',\n      '',\n      '📖 <a href=\"' + escapeHtml(pageUrlFor(buildData.path)) + '\">Read it on the Knowledge Hub</a>',\n    ].join('\\n')\n  : '';\n\nreturn [{ json: { filename, path, commitMessage, title: buildData.title, url: buildData.url, body: buildData.body, clipping: buildData.clipping, duplicateArticle, duplicateReason, chatId: $('Session Manager').first().json.chatId, text } }];"
       },
       "id": "679bdeb9-a684-4a23-83fd-3370c848cd1b",
       "name": "Resolve Filename",
@@ -318,7 +324,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst chatId = $('Session Manager').first().json.chatId;\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : 'See clipping';\n\nconst text = [\n  'Captured',\n  '',\n  escapeHtml(title),\n  '',\n  escapeHtml(summaryLine),\n  '',\n  'Suggested topics: ' + escapeHtml(suggestedTopics),\n  '',\n  'Vault path: <code>Clippings/Telegram/' + escapeHtml(filename) + '</code>',\n].join('\\n');\n\nreturn [{ json: { chatId, text } }];"
+        "jsCode": "const resolveData = $('Resolve Filename').first().json;\nconst body = resolveData.body || '';\nconst title = resolveData.title;\nconst filename = resolveData.filename;\nconst sourceUrl = resolveData.url || '';\nconst chatId = $('Session Manager').first().json.chatId;\n\nconst SITE = 'https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev';\n\nfunction escapeHtml(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n\n// Mirror Quartz's slug rules: whitespace -> \"-\", \"&\" -> \"-and-\", \"%\" -> \"-percent\", strip \"?\" and \"#\"\nfunction quartzSlug(path) {\n  return path\n    .replace(/\\.md$/, '')\n    .split('/')\n    .map(function (s) {\n      return s\n        .replace(/\\s/g, '-')\n        .replace(/&/g, '-and-')\n        .replace(/%/g, '-percent')\n        .replace(/\\?/g, '')\n        .replace(/#/g, '');\n    })\n    .join('/');\n}\nconst pageUrl = SITE + '/' + encodeURI(quartzSlug('Clippings/Telegram/' + filename));\n\n// Extract 'In summary,' sentence\nconst summaryMatch = body.match(/^In summary,\\s*(.+)/m);\nconst summaryLine = summaryMatch ? ('In summary, ' + summaryMatch[1].trim()).substring(0, 220) : body.substring(0, 200);\n\n// Extract Suggested Topics\nconst topicsMatch = body.match(/## Suggested Topics\\s*\\n+([^\\n#]+)/);\nconst suggestedTopics = topicsMatch ? topicsMatch[1].trim() : '';\n\n// Extract Matched Topics, e.g. [[Generative AI]], [[SEO]] -> Generative AI, SEO\nconst matchedMatch = body.match(/## Matched Topics\\s*\\n+([^\\n#]+)/);\nconst matchedTopics = matchedMatch\n  ? matchedMatch[1].replace(/\\[\\[([^\\]|]+)(?:\\|[^\\]]*)?\\]\\]/g, '$1').trim()\n  : '';\n\nconst nl = String.fromCharCode(10);\nconst lines = [\n  '✅ <b>Captured</b>',\n  '',\n  '<b>' + escapeHtml(title) + '</b>',\n  '',\n  escapeHtml(summaryLine),\n];\nif (suggestedTopics) lines.push('', '<b>Suggested topics:</b> ' + escapeHtml(suggestedTopics));\nif (matchedTopics) lines.push('<b>Matched topics:</b> ' + escapeHtml(matchedTopics));\nlines.push(\n  '',\n  '📖 <a href=\"' + escapeHtml(pageUrl) + '\">Read it on the Knowledge Hub</a>',\n  '<i>It appears on the site a few minutes after capture.</i>'\n);\nif (sourceUrl) lines.push('', '🔗 <a href=\"' + escapeHtml(sourceUrl) + '\">Original article</a>');\n\nconst text = lines.join(nl);\nreturn [{ json: { chatId, text } }];"
       },
       "id": "d4b62565-bc7f-48b3-8d05-3f4491b8e601",
       "name": "Build Success Reply",
@@ -334,7 +340,8 @@
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "parse_mode": "HTML"
+          "parse_mode": "HTML",
+          "appendAttribution": false
         }
       },
       "id": "76c7e6c9-7bbf-437b-b2af-cad30e69d9f7",
@@ -370,7 +377,9 @@
       "parameters": {
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "a48898d6-feb9-42e5-81a6-57fc586f07d3",
       "name": "List Topics Reply",
@@ -393,7 +402,8 @@
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "📚 *Knowledge Hub Bot*\n\n*Commands:*\n• /clip and paste a URL → captures the article as a clipping\n• /list\\_topics → shows your current topic notes\n• /help → shows this message\n• /cancel or /reset → clears the current session\n\n*How it works:*\n1\\. Send me a link\n2\\. I fetch and summarise the article \\(\\~30 seconds\\)\n3\\. A formatted clipping appears in your Obsidian vault under Clippings/Telegram/\n4\\. The clipping includes a summary, headlines, entities, and suggested topics",
         "additionalFields": {
-          "parse_mode": "MarkdownV2"
+          "parse_mode": "MarkdownV2",
+          "appendAttribution": false
         }
       },
       "id": "66b5a83b-06b3-475a-935e-3b14bc94e13f",
@@ -416,7 +426,9 @@
       "parameters": {
         "chatId": "={{ $('Session Manager').first().json.chatId }}",
         "text": "Forward me a link to capture, or use /help.",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "id": "cdcc26f1-4b24-4bf5-84dc-5c5a7e8a7330",
       "name": "Fallback Reply",
@@ -693,7 +705,8 @@
         "chatId": "={{ $json.chatId }}",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "parse_mode": "HTML"
+          "parse_mode": "HTML",
+          "appendAttribution": false
         }
       },
       "id": "7a0255df-500b-4099-a866-a874d3142ef9",
