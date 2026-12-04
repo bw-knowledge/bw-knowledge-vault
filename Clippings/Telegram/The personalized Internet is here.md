@@ -29,7 +29,7 @@ In summary, Google's AI-powered personalized search fundamentally restructures h
 
 - **Revenue and customer lifetime value must replace impressions and rankings as SEO measurement.** Keyword positions and organic click aggregates become meaningless signals when personalization determines whether a user ever encounters your business, requiring attribution aligned to actual business outcomes.
 
-- **Personalization is built on continuously accumulating behavioral flags that compound over time.** Each search sets signals that inform all future searches, creating an increasingly accurate personal context that shapes product recommendations, location suggestions, and topical answers.
+- **[[Personalisation|Personalization]] is built on continuously accumulating behavioral flags that compound over time.** Each search sets signals that inform all future searches, creating an increasingly accurate personal context that shapes product recommendations, location suggestions, and topical answers.
 
 ## Things
 

@@ -5,7 +5,6 @@ aliases:
   - Vibe Code
   - Vibe Coded
 ---
-
 # Resources 
 
 ![[Articles.base#Vibe Coding]]

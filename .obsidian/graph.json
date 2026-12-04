@@ -5,7 +5,7 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": true,
+  "collapse-color-groups": false,
   "colorGroups": [
     {
       "query": "path:Clippings  ",
@@ -34,6 +34,27 @@
         "a": 1,
         "rgb": 5431378
       }
+    },
+    {
+      "query": "path:AGENTS",
+      "color": {
+        "a": 1,
+        "rgb": 5431378
+      }
+    },
+    {
+      "query": "path:README",
+      "color": {
+        "a": 1,
+        "rgb": 5431378
+      }
+    },
+    {
+      "query": "file:base",
+      "color": {
+        "a": 1,
+        "rgb": 1842204
+      }
     }
   ],
   "collapse-display": true,
@@ -46,6 +67,6 @@
   "repelStrength": 9.21875,
   "linkStrength": 0.143229166666667,
   "linkDistance": 88,
-  "scale": 0.363407709749111,
-  "close": false
+  "scale": 0.25920980229185886,
+  "close": true
 }
