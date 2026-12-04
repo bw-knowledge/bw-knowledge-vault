@@ -5,7 +5,7 @@ filters:
         - ContentType == "Post"
         - ContentType == "Report"
 formulas:
-  Domain: source.toString().replace(/^(?:https?:\/\/)?(?:www\.)?([^\/?#]+).*$/, "$1")
+  Domain: if(source.toString().startsWith("http"), source.toString().replace(/^(?:https?:\/\/)?(?:www\.)?([^\/?#]+).*$/, "$1"), "File upload")
 properties:
   formula.Domain:
     displayName: Domain

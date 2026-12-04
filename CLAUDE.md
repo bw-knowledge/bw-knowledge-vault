@@ -177,4 +177,4 @@ GitHub is the source of truth. Obsidian Git pulls commits automatically into the
 
 `Topics/` notes are hand-curated. The bot's **Suggested Topics** are Claude's unconstrained proposals; **Matched Topics** cross-reference existing `Topics/` notes. Wikilinks (`[[Topic Name]]`) are currently added manually during reading.
 
-The `Bases/Articles.base` database auto-filters clippings by linked topic using `file.hasLink()` and extracts domains via a regex formula on the `source` field.
+The `Bases/Articles.base` database includes clippings whose `ContentType` is `Article`, `Post` or `Report` (the same list is in `site/prepare.mjs`; add new types in both) and auto-filters them by linked topic using `file.hasLink()` and extracts domains via a regex formula on the `source` field.
