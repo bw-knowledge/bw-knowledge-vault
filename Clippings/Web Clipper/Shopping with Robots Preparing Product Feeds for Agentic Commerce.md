@@ -1,11 +1,11 @@
 ---
-title: "Shopping with Robots Preparing Product Feeds for Agentic Commerce"
+title: Shopping with Robots Preparing Product Feeds for Agentic Commerce
 created: 2026-12-04
-source: "Telegram file: Shopping_with_Robots_Preparing_Product_Feeds_for_Agentic_Commerce.md"
+source: https://www.womenintechseo.com/knowledge/shopping-with-robots-preparing-product-feeds-for-agentic-commerce/
 tags:
-ContentType: "Article"
-captured_via: "Telegram (file)"
-captured_at: "2026-12-04T15:19:13.393Z"
+ContentType: Article
+captured_via: Telegram (file)
+captured_at: 2026-12-04T15:19:13.393Z
 ---
 
 In summary, product feeds have become a critical SEO and GEO tactic for agentic commerce, requiring retailers to optimize data completeness, trust signals, freshness, variant structure, and schema parity to ensure AI agents can discover and recommend their products effectively during complex shopping journeys.
