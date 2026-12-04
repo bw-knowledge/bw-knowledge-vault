@@ -1,15 +1,15 @@
 ---
-title: "[Great Britain] Searching for answers: How AI is changing online discovery in ​2026"
+title: Searching for answers How AI is changing online discovery in ​2026 (UK)
 created: 2026-07-21
-source: "https://yougov.com/en-gb/reports/55114-uk-websearch-ai-report-2026"
+source: https://yougov.com/en-gb/reports/55114-uk-websearch-ai-report-2026
 tags:
-ContentType: "Report"
-captured_via: "Telegram"
-captured_at: "2026-07-21T15:22:40.236Z"
-report_type: "Full report (PDF)"
-report_pdf: "GB_tech_thematic_report_AI_and_web_search.pdf"
-enriched_from: "GB_tech_thematic_report_AI_and_web_search.pdf"
-enriched_at: "2026-07-23"
+ContentType: Report
+captured_via: Telegram
+captured_at: 2026-07-21T15:22:40.236Z
+report_type: Full report (PDF)
+report_pdf: GB_tech_thematic_report_AI_and_web_search.pdf
+enriched_from: GB_tech_thematic_report_AI_and_web_search.pdf
+enriched_at: 2026-07-23
 ---
 
 In summary, traditional search engines remain the default gateway to online information for British consumers (85% used one in the past 30 days), but AI assistants have carved out a regular role in the search journey — especially for direct answers, summaries and verification — with trust, not utility, remaining the decisive barrier to wider adoption.
@@ -52,9 +52,6 @@ AI search adoption, Search behavior, Consumer trust in AI, Generative Engine Opt
 ## Full Article
 
 > **Source note:** The text below is reconstructed from the full YouGov PDF report — *Great Britain web search and AI report 2026* (`GB_tech_thematic_report_AI_and_web_search.pdf`, 27 pp.). The original Telegram capture only reached the report's download-gate landing page; this version replaces that marketing copy with the report's actual findings. Figures are transcribed from the report's narrative callouts and data tables.
-
-![[GB_tech_thematic_report_AI_and_web_search.pdf]]
-
 ### Foreword
 
 The search box is one of the internet's most familiar interfaces: users type a query, search engines return links, and people decide which sources to trust. AI assistants challenge that pattern by offering an answer itself rather than a list of links. YouGov's findings suggest Brits are **not** abandoning search engines, but AI assistants are carving out a role in the search journey — especially when users want answers to direct questions, summaries, or help checking information.
