@@ -13,6 +13,6 @@ git -C "$WORK" checkout "$QUARTZ_COMMIT"
 cp "$VAULT/site/quartz.config.ts" "$VAULT/site/quartz.layout.ts" "$WORK/"
 cp "$VAULT/site/custom.scss" "$WORK/quartz/styles/custom.scss"
 cp "$VAULT/site/static/"* "$WORK/quartz/static/"
-python3 "$VAULT/site/patch-graph.py" "$WORK"
+python3 "$VAULT/site/patch-quartz.py" "$WORK"
 node "$VAULT/site/prepare.mjs" "$VAULT" "$WORK/content" "$WORK"
 (cd "$WORK" && npx quartz build -d content -o "$VAULT/site/public")
