@@ -275,7 +275,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\n// LinkedIn short links (lnkd.in) redirect to the real page, which Firecrawl handles better than the short link\nasync function resolveShortLink(u) {\n  if (!u || !/^https?:\\/\\/lnkd\\.in\\//i.test(u)) return u;\n  try {\n    const res = await this.helpers.httpRequest({ method: 'GET', url: u, followRedirect: false, ignoreHttpStatusCodes: true, returnFullResponse: true, headers: { 'User-Agent': 'Mozilla/5.0' } });\n    const loc = res && res.headers && (res.headers.location || res.headers.Location);\n    if (loc && /^https?:\\/\\//.test(loc)) return loc;\n  } catch (error) {\n    // keep the short link if it cannot be resolved\n  }\n  return u;\n}\n// Personal share-tracking parameters on LinkedIn post links are removed\nfunction cleanLinkedIn(u) {\n  return u && /linkedin\\.com\\/(posts|feed\\/update|pulse)\\//i.test(u) ? u.replace(/\\?.*$/, '') : u;\n}\nurl = cleanLinkedIn(await resolveShortLink.call(this, url));\n\n// PDF sent as a file (the /clip caption may also carry a link to the original)\nconst msg = $input.first().json.message || {};\nconst doc = msg.document;\nconst isPdf = Boolean(doc && (doc.mime_type === 'application/pdf' || /\\.pdf$/i.test(doc.file_name || '')));\nconst isTextFile = Boolean(doc && !isPdf && (/\\.(md|markdown|txt)$/i.test(doc.file_name || '') || ['text/plain', 'text/markdown'].includes(doc.mime_type)));\nlet pdf = {};\nif (isTextFile) {\n  pdf = { isTextFile: true, isPdf: false, fileId: doc.file_id, fileName: doc.file_name || 'clipping.md', sourceIsLink: url !== null };\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else if (isPdf) {\n  const caption = ($input.first().json.text || '').replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/, '').trim();\n  pdf = {\n    isPdf: true,\n    fileId: doc.file_id,\n    fileName: doc.file_name || 'document.pdf',\n    pdfNote: caption,\n    sourceIsLink: url !== null,\n  };\n  // No link in the caption: use a stable pseudo-source so the source index can still de-duplicate\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else {\n  pdf = { isPdf: false, isTextFile: false };\n  // Pasted text (e.g. a LinkedIn post): /clip followed by a substantial amount of text beyond any links\n  function decodeEntities(t) {\n    return t\n      .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16)))\n      .replace(/&#(\\d+);/g, (m, n) => String.fromCharCode(parseInt(n, 10)))\n      .replace(/&quot;/g, '\"').replace(/&apos;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')\n      .replace(/&amp;/g, '&');\n  }\n  const rawText = decodeEntities($input.first().json.text || '')\n    // LinkedIn copies add a tracking-redirect wrapper in brackets after each link: drop it\n    .replace(/\\s*\\(https?:\\/\\/(?:www\\.)?linkedin\\.com\\/safety\\/go\\/[^)]*\\)/g, '');\n  const urlPattern = /https?:\\/\\/[^\\s]+/g;\n  const trimUrl = (u) => u.replace(/[)\\].,;:!?'\"]+$/, '');\n  const stripped = rawText.replace(/^\\/clip\\S*/, '').replace(urlPattern, '').trim();\n  const hasAnyUrl = (rawText.match(urlPattern) || []).length > 0;\n  // With no link at all, a /clip can only mean pasted text, so a short post is fine; with a link, require a longer text\n  if (!doc && stripped.length >= (hasAnyUrl ? 200 : 20)) {\n    const allUrls = (rawText.match(urlPattern) || []).map(trimUrl);\n    // Only a link to the post itself counts as its source. Links inside the post (people, companies, shortened\n    // links to reports) are just mentions, and the link the user gives in a follow-up reply always wins.\n    const PERMALINK = /linkedin\\.com\\/(posts|feed\\/update|pulse)\\/|(x|twitter)\\.com\\/[^\\/]+\\/status\\/|instagram\\.com\\/(p|reel|tv)\\/|threads\\.(net|com)\\/[^\\/]+\\/post\\/|bsky\\.app\\/profile\\/[^\\/]+\\/post\\/|tiktok\\.com\\/[^\\/]+\\/video\\/|youtube\\.com\\/watch|youtu\\.be\\/|lnkd\\.in\\/p\\/|reddit\\.com\\/r\\/[^\\/]+\\/comments\\/|substack\\.com\\/p\\/|medium\\.com\\/.+-[0-9a-f]{8,}/i;\n    const chosenRaw = $input.first().json.pastedSourceUrl || allUrls.find((u) => PERMALINK.test(u)) || null;\n    const chosen = chosenRaw ? cleanLinkedIn(await resolveShortLink.call(this, chosenRaw)) : null;\n    // Stable hash of the normalised text for de-duplication (cyrb53)\n    const norm = stripped.toLowerCase().replace(/\\s+/g, ' ');\n    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;\n    for (let i = 0; i < norm.length; i++) {\n      const ch = norm.charCodeAt(i);\n      h1 = Math.imul(h1 ^ ch, 2654435761);\n      h2 = Math.imul(h2 ^ ch, 1597334677);\n    }\n    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);\n    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);\n    const hash = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);\n    // Keep the post text as pasted (links inside it stay), minus the /clip command and a line holding only the source link\n    const pastedText = rawText.replace(/^\\/clip\\S*\\s*/, '').split(String.fromCharCode(10)).filter((l) => { const t = trimUrl(l.trim()); return t !== chosen && t !== chosenRaw; }).join(String.fromCharCode(10)).trim();\n    url = chosen ? chosen.replace(/\\?.*$/, '') : 'pasted-text://' + hash;\n    pdf = { isPdf: false, isTextFile: false, isPastedText: true, pastedText, sourceIsLink: Boolean(chosen), needsSource: !chosen && !$input.first().json.followUpDone, pastedAuthor: $input.first().json.pastedAuthor || '', pastedPlatform: $input.first().json.pastedPlatform || '' };\n  }\n}\n\nreturn [{ json: { ...$input.first().json, ...pdf, url, hasUrl: url !== null } }];"
+        "jsCode": "const text = $input.first().json.text || '';\nconst urlMatch = text.match(/https?:\\/\\/[^\\s]+/);\nlet url = urlMatch ? urlMatch[0] : null;\n\nif (url) {\n  // Strip text fragments (#:~:text=...)\n  url = url.replace(/#:~:text=[^#]*/, '');\n\n  const hashIdx = url.indexOf('#');\n  let fragment = hashIdx !== -1 ? url.slice(hashIdx) : '';\n  if (hashIdx !== -1) url = url.slice(0, hashIdx);\n\n  const qIdx = url.indexOf('?');\n  let base = qIdx !== -1 ? url.slice(0, qIdx) : url;\n  let query = qIdx !== -1 ? url.slice(qIdx + 1) : '';\n\n  const TRACKING = new Set([\n  'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',\n  'fbclid','gclid','msclkid','mc_eid','mc_cid',\n  '_ga','_gl','twclid','igshid','s_kwcid','ef_id',\n  'ck_subscriber_id'\n]);\n\n  if (query) {\n    const filtered = query.split('&').filter(p => !TRACKING.has(p.split('=')[0]));\n    query = filtered.length ? '?' + filtered.join('&') : '';\n  }\n\n  url = base + query + fragment;\n}\n\n// Personal share-tracking parameters on LinkedIn post links are removed\nfunction cleanLinkedIn(u) {\n  return u && /linkedin\\.com\\/(posts|feed\\/update|pulse)\\//i.test(u) ? u.replace(/\\?.*$/, '') : u;\n}\nurl = cleanLinkedIn(url);\n\n// PDF sent as a file (the /clip caption may also carry a link to the original)\nconst msg = $input.first().json.message || {};\nconst doc = msg.document;\nconst isPdf = Boolean(doc && (doc.mime_type === 'application/pdf' || /\\.pdf$/i.test(doc.file_name || '')));\nconst isTextFile = Boolean(doc && !isPdf && (/\\.(md|markdown|txt)$/i.test(doc.file_name || '') || ['text/plain', 'text/markdown'].includes(doc.mime_type)));\nlet pdf = {};\nif (isTextFile) {\n  pdf = { isTextFile: true, isPdf: false, fileId: doc.file_id, fileName: doc.file_name || 'clipping.md', sourceIsLink: url !== null };\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else if (isPdf) {\n  const caption = ($input.first().json.text || '').replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/, '').trim();\n  pdf = {\n    isPdf: true,\n    fileId: doc.file_id,\n    fileName: doc.file_name || 'document.pdf',\n    pdfNote: caption,\n    sourceIsLink: url !== null,\n  };\n  // No link in the caption: use a stable pseudo-source so the source index can still de-duplicate\n  if (url === null) url = 'telegram-file://' + doc.file_unique_id + '/' + encodeURIComponent(pdf.fileName);\n} else {\n  pdf = { isPdf: false, isTextFile: false };\n  // Pasted text (e.g. a LinkedIn post): /clip followed by a substantial amount of text beyond any links\n  function decodeEntities(t) {\n    return t\n      .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16)))\n      .replace(/&#(\\d+);/g, (m, n) => String.fromCharCode(parseInt(n, 10)))\n      .replace(/&quot;/g, '\"').replace(/&apos;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')\n      .replace(/&amp;/g, '&');\n  }\n  const rawText = decodeEntities($input.first().json.text || '')\n    // LinkedIn copies add a tracking-redirect wrapper in brackets after each link: drop it\n    .replace(/\\s*\\(https?:\\/\\/(?:www\\.)?linkedin\\.com\\/safety\\/go\\/[^)]*\\)/g, '');\n  const urlPattern = /https?:\\/\\/[^\\s]+/g;\n  const trimUrl = (u) => u.replace(/[)\\].,;:!?'\"]+$/, '');\n  const stripped = rawText.replace(/^\\/clip\\S*/, '').replace(urlPattern, '').trim();\n  const hasAnyUrl = (rawText.match(urlPattern) || []).length > 0;\n  // With no link at all, a /clip can only mean pasted text, so a short post is fine; with a link, require a longer text\n  if (!doc && stripped.length >= (hasAnyUrl ? 200 : 20)) {\n    const allUrls = (rawText.match(urlPattern) || []).map(trimUrl);\n    // Only a link to the post itself counts as its source. Links inside the post (people, companies, shortened\n    // links to reports) are just mentions, and the link the user gives in a follow-up reply always wins.\n    const PERMALINK = /linkedin\\.com\\/(posts|feed\\/update|pulse)\\/|(x|twitter)\\.com\\/[^\\/]+\\/status\\/|instagram\\.com\\/(p|reel|tv)\\/|threads\\.(net|com)\\/[^\\/]+\\/post\\/|bsky\\.app\\/profile\\/[^\\/]+\\/post\\/|tiktok\\.com\\/[^\\/]+\\/video\\/|youtube\\.com\\/watch|youtu\\.be\\/|lnkd\\.in\\/p\\/|reddit\\.com\\/r\\/[^\\/]+\\/comments\\/|substack\\.com\\/p\\/|medium\\.com\\/.+-[0-9a-f]{8,}/i;\n    const chosenRaw = $input.first().json.pastedSourceUrl || allUrls.find((u) => PERMALINK.test(u)) || null;\n    const chosen = chosenRaw ? cleanLinkedIn(chosenRaw) : null;\n    // Stable hash of the normalised text for de-duplication (cyrb53)\n    const norm = stripped.toLowerCase().replace(/\\s+/g, ' ');\n    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;\n    for (let i = 0; i < norm.length; i++) {\n      const ch = norm.charCodeAt(i);\n      h1 = Math.imul(h1 ^ ch, 2654435761);\n      h2 = Math.imul(h2 ^ ch, 1597334677);\n    }\n    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);\n    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);\n    const hash = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);\n    // Keep the post text as pasted (links inside it stay), minus the /clip command and a line holding only the source link\n    const pastedText = rawText.replace(/^\\/clip\\S*\\s*/, '').split(String.fromCharCode(10)).filter((l) => { const t = trimUrl(l.trim()); return t !== chosen && t !== chosenRaw; }).join(String.fromCharCode(10)).trim();\n    url = chosen ? chosen.replace(/\\?.*$/, '') : 'pasted-text://' + hash;\n    pdf = { isPdf: false, isTextFile: false, isPastedText: true, pastedText, sourceIsLink: Boolean(chosen), needsSource: !chosen && !$input.first().json.followUpDone, pastedAuthor: $input.first().json.pastedAuthor || '', pastedPlatform: $input.first().json.pastedPlatform || '' };\n  }\n}\n\nreturn [{ json: { ...$input.first().json, ...pdf, url, hasUrl: url !== null } }];"
       },
       "id": "dc1a5493-f358-49bf-aa9d-2e0dc37f9ff2",
       "name": "Extract URL",
@@ -1640,6 +1640,90 @@
           "name": "bwclipper_bot"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-short",
+              "leftValue": "={{ (() => { const t = $json.text || ''; const links = (t.match(/https?:\\/\\/lnkd\\.in\\/[^\\s)]+/g) || []); const target = links.find((l) => /lnkd\\.in\\/p\\//.test(l)) || links[0] || ''; if (!target) return false; const rest = t.replace(/^\\/clip\\S*/, '').replace(/https?:\\/\\/[^\\s]+/g, '').trim(); return rest.length < 200 || /lnkd\\.in\\/p\\//.test(target); })() }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8b6f6f29-72b5-4bd8-9c3d-8287703ef255",
+      "name": "LinkedIn Short Link?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        13168,
+        2800
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ (() => { const t = $json.text || ''; const links = (t.match(/https?:\\/\\/lnkd\\.in\\/[^\\s)]+/g) || []); const target = links.find((l) => /lnkd\\.in\\/p\\//.test(l)) || links[0] || ''; return target; })() }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "b76f053b-56f6-405e-85bf-28138254e4c3",
+      "name": "Resolve Short Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        13280,
+        2720
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Session Manager').first().json;\nconst res = $input.first().json || {};\nconst headers = res.headers || {};\nconst loc = String(headers.location || headers.Location || '');\nlet text = prev.text || '';\nif (/^https?:\\/\\//.test(loc)) {\n  const links = text.match(/https?:\\/\\/lnkd\\.in\\/[^\\s)]+/g) || [];\n  const target = links.find((l) => /lnkd\\.in\\/p\\//.test(l)) || links[0];\n  if (target) text = text.replace(target, loc.replace(/\\?.*$/, ''));\n}\nreturn [{ json: { ...prev, text } }];"
+      },
+      "id": "cdebd849-594c-4257-8585-3a4fe2c586cf",
+      "name": "Apply Resolved Link",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        13392,
+        2720
+      ]
     }
   ],
   "pinData": {},
@@ -1691,7 +1775,7 @@
         ],
         [
           {
-            "node": "Extract URL",
+            "node": "LinkedIn Short Link?",
             "type": "main",
             "index": 0
           }
@@ -2297,6 +2381,46 @@
         [
           {
             "node": "Ask Source Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Short Link?": {
+      "main": [
+        [
+          {
+            "node": "Resolve Short Link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Short Link": {
+      "main": [
+        [
+          {
+            "node": "Apply Resolved Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Resolved Link": {
+      "main": [
+        [
+          {
+            "node": "Extract URL",
             "type": "main",
             "index": 0
           }
