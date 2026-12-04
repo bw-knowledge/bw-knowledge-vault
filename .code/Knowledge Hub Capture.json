@@ -1088,8 +1088,8 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "=\"❌ Couldn't capture that URL.\\n\\n*Reason:* {{ $json.error.message }}\"",
+        "chatId": "={{ $('Session Manager').first().json.chatId }}",
+        "text": "={{ (() => { const e = $json.error; let m = typeof e === 'string' ? e : ((e && (e.message || e.description)) || $json.message || ''); m = String(m).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); const nl = String.fromCharCode(10, 10); const url = $('Extract URL').first().json.url || ''; let t = '❌ Couldn\\'t capture that URL.' + nl + '<b>Reason:</b> ' + (m || 'unknown error'); if (/linkedin\\.com|lnkd\\.in/i.test(url)) { t += nl + 'LinkedIn blocks automatic reading of most posts. Paste the post text after /clip instead (up to 4,000 characters) and I\\'ll capture it from that.'; } return t; })() }}",
         "additionalFields": {
           "parse_mode": "HTML",
           "appendAttribution": false
