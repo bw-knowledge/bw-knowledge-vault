@@ -37,6 +37,14 @@
   border-right: 1px solid var(--dark);
   padding-right: 1.2rem;
 }
+.sidebar.left .explorer-content ul li > a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 article h1.article-title {
   font-weight: 800;
   letter-spacing: -0.02em;
