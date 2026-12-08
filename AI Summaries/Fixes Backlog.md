@@ -16,3 +16,6 @@
 ### Visible Slashes in content
 - Noticed on `/clippings/web-clipper/from-national-gift-to-national-insult-how-starbucks-korea-destroyed-a-legacy-in-a-single-day`
 - e.g. ` \“Tank Day\” `
+
+### Reader Mode Improvements
+- Can it hide the sidebar and then pull the content to the centre of the page?
