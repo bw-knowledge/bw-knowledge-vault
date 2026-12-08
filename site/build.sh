@@ -13,3 +13,4 @@ npx quartz plugin install
 python3 "$VAULT/site/patch-quartz.py" "$WORK"
 node "$VAULT/site/prepare.mjs" "$VAULT" "$WORK/content" "$WORK"
 npx quartz build -d content -o "$VAULT/site/public"
+cp "$VAULT/site/_redirects" "$VAULT/site/public/_redirects"
