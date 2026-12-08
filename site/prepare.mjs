@@ -48,7 +48,7 @@ for (const f of walk(path.join(content, "Topics")).filter((f) => f.endsWith(".md
   const frontmatterBlock = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/)
   if (!aliases.length || !frontmatterBlock) continue
   const aliasLine = `<p class="topic-aliases"><strong>Also known as:</strong> ${aliases.map(escapeHtml).join(" · ")}</p>`
-  fs.writeFileSync(f, text.replace(frontmatterBlock[0], `${frontmatterBlock[0]}\n${aliasLine}\n`))
+  fs.writeFileSync(f, text.replace(frontmatterBlock[0], `${frontmatterBlock[0]}\n${aliasLine}\n\n`))
 }
 
 const clippings = walk(path.join(content, "Clippings"))
