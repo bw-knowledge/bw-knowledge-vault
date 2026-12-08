@@ -62,7 +62,7 @@ const views = new Map((base.views ?? []).map((v) => [v.name, v]))
 const render = (view) => {
   if (!view) return "_Article list unavailable._"
   const raw = JSON.stringify(view.filters ?? {})
-  const m = raw.match(/hasLink\(\\"Topics\/(.+?)\.md\\"\)/)
+  const m = raw.match(/hasLink\(\\"(?:Topics\/)?(.+?)\.md\\"\)/)
   if (!m) return listFor(clippings)
   const topic = m[1].toLowerCase()
   return listFor(clippings.filter((c) => c.links.has(topic)))
