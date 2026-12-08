@@ -44,6 +44,12 @@
   line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
+  padding: 0.25rem 0.35rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+.sidebar.left .explorer-content ul li > a:hover,
+.sidebar.left .explorer-content ul li > a:focus-visible {
+  background: var(--highlight);
 }
 article h1.article-title {
   font-weight: 800;

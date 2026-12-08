@@ -3,6 +3,7 @@
 1. Colour graph nodes by vault folder, mirroring the Obsidian graph colour groups.
 2. Do not treat things like "#4-10" as tags (Obsidian needs a letter in a tag).
 3. Exclude the generated homepage from backlinks on content pages.
+4. Exclude the generated homepage from the site graph.
 Usage: patch-quartz.py <quartzDir>. Fails loudly if Quartz's code no longer matches (pinned version: see build.sh)."""
 import sys, pathlib
 
@@ -60,4 +61,10 @@ patch("quartz/components/Backlinks.tsx",
 '''  const backlinkFiles = allFiles.filter(
     (file) => file.frontmatter?.title !== "Fieldwork Knowledge Hub" && file.links?.includes(slug),
   )''')
+
+# The homepage links are for navigation; omit it and its links from graph data.
+patch("quartz/components/scripts/graph.inline.ts",
+'''  const validLinks = new Set(data.keys())''',
+'''  data.delete(simplifySlug("index" as FullSlug))
+  const validLinks = new Set(data.keys())''')
 print("quartz patched")
