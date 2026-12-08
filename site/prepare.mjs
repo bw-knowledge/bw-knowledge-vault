@@ -101,9 +101,20 @@ const listFor = (items) =>
 
 // Let BasesPage render the same saved views used by Obsidian.
 fs.mkdirSync(path.join(content, "Bases"), { recursive: true })
-for (const name of ["Articles.base", "Topics.base"]) {
-  fs.copyFileSync(path.join(vault, "Bases", name), path.join(content, "Bases", name))
+const baseDir = path.join(content, "Bases")
+fs.copyFileSync(path.join(vault, "Bases", "Topics.base"), path.join(baseDir, "Topics.base"))
+const articlesBase = yaml.load(fs.readFileSync(path.join(vault, "Bases", "Articles.base"), "utf8"))
+const allArticles = articlesBase.views.find(view => view.name === "Table")
+allArticles.order = ["file.name", "formula.Domain", "created"]
+allArticles.sort = [{ property: "created", direction: "DESC" }, { property: "file.name", direction: "ASC" }]
+delete allArticles.columnSize
+articlesBase.properties = {
+  ...articlesBase.properties,
+  "file.name": { displayName: "Article" },
+  "formula.Domain": { displayName: "Source" },
+  created: { displayName: "Captured" },
 }
+fs.writeFileSync(path.join(baseDir, "Articles.base"), yaml.dump(articlesBase))
 
 // --- home page ---
 const topics = fs

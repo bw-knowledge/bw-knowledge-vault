@@ -42,3 +42,8 @@ plugins:
   - source: "@quartz-community/created-modified-date"
     options:
       priority: [frontmatter, filesystem]
+layout:
+  byPageType:
+    bases:
+      positions:
+        right: []

@@ -32,6 +32,10 @@ replace_once(parser, r"/^[\d/]+$/.test(tag2)", r"/^[\d/_-]+$/.test(tag2)")
 # Register the directory filter alongside BasesPage's own sort and saved-view controls.
 bases, = (p for p in (packages / "bases-page/dist").glob("*.js")
           if "Component.afterDOMLoaded = [bases_inline_default, ...viewScripts]" in p.read_text(encoding="utf-8"))
+# The directory has one browsable article list. Topic embeds still use their named views.
+replace_once(bases, "const views = basesData.views ?? [];",
+             'const views = slug === "bases/articles.base" && basesData.views?.length > 1 '
+             '? basesData.views.filter(view => view.name === "Table") : basesData.views ?? [];')
 client = Path(__file__).with_name("filter-bases.js").read_text(encoding="utf-8")
 replace_once(bases, "[bases_inline_default, ...viewScripts];",
              "[bases_inline_default, ...viewScripts, " + json.dumps(client) + "];")
