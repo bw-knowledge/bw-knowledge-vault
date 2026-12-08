@@ -1,4 +1,4 @@
-@use "./base.scss";
+
 
 // Fieldwork look: chalk ground, ink hairlines, signal red accent, square corners.
 // Tokens from the Fieldwork Design System.
@@ -150,3 +150,6 @@ a.internal:hover {
   li.clippings::before { background: #ff4b3c; }
   li.topics::before { background: #b6966d; }
 }
+
+.directory-filter { width: 100%; max-width: 24rem; padding: .5rem; margin-bottom: .75rem; background: var(--light); color: var(--dark); border: 1px solid var(--gray); }
+.bases-table tr[hidden] { display: none; }

@@ -56,7 +56,7 @@ To update the workflow: edit `.code/Knowledge Hub Capture.json` and import it in
 The team read the vault on a read-only site rather than through Git or Obsidian.
 
 - **URL:** https://fieldwork-knowledge-hub.lively-haze-8c82.workers.dev/ (Cloudflare Worker `fieldwork-knowledge-hub`, behind Cloudflare Access with a one-time PIN)
-- **Build:** Quartz in `site/`; `bash site/build.sh` writes `site/public` (gitignored). `site/prepare.mjs` copies Topics, Clippings and Attachments and turns Bases embeds into plain article lists. Config is `site/quartz.config.ts`, `site/quartz.layout.ts` and `site/custom.scss`; Quartz is pinned to a commit in `build.sh`.
+- **Build:** Quartz in `site/`; `bash site/build.sh` writes `site/public` (gitignored). `site/prepare.mjs` copies Topics, Clippings, Attachments and the Articles and Topics Bases. Quartz renders the saved views. Config is `site/quartz.config.yaml` and `site/custom.scss`; Quartz is pinned to a release in `build.sh`.
 - **Deploy:** Cloudflare Workers Builds rebuilds on every commit to `main` (including bot captures), so a new capture appears a few minutes later. Branch pushes get preview builds. The Worker name must match `name` in `wrangler.jsonc`.
 - **Theme:** follows each visitor's device light/dark setting.
 - **If captures stop appearing:** check the n8n GitHub token first (90-day expiry), then the Cloudflare build log.

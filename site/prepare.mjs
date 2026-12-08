@@ -1,7 +1,7 @@
 // Prepares a Quartz content folder from the vault.
 // Usage: node prepare.mjs <vaultDir> <contentDir> <quartzDir>
 // - copies Topics, Clippings and Attachments (skips Templates, .obsidian, .code)
-// - replaces Obsidian Bases embeds (![[Articles.base#View]]) with plain article lists
+// - publishes the two team Bases with their saved views
 // - writes a home page
 import fs from "node:fs"
 import path from "node:path"
@@ -81,7 +81,7 @@ const clippings = walk(path.join(content, "Clippings"))
   .map((f) => {
     const text = fs.readFileSync(f, "utf8")
     const fm = frontmatter(text)
-    const rel = path.relative(content, f).replace(/\.md$/, "")
+    const rel = path.relative(content, f).split(path.sep).join("/").replace(/\.md$/, "")
     let domain = ""
     try {
       domain = new URL(String(fm.source)).hostname.replace(/^www\./, "")
@@ -99,26 +99,10 @@ const listFor = (items) =>
     ? items.map((c) => `- [[${c.rel}|${c.title.replace(/[|\]\[]/g, " ")}]] — ${c.domain || "unknown source"}, ${c.created}`).join("\n")
     : "_No articles yet._"
 
-// --- views from the base file ---
-const base = yaml.load(fs.readFileSync(path.join(vault, "Bases", "Articles.base"), "utf8"))
-const views = new Map((base.views ?? []).map((v) => [v.name, v]))
-const render = (view) => {
-  if (!view) return "_Article list unavailable._"
-  const raw = JSON.stringify(view.filters ?? {})
-  const m = raw.match(/hasLink\(\\"(?:Topics\/)?(.+?)\.md\\"\)/)
-  if (!m) return listFor(clippings)
-  const topic = m[1].toLowerCase()
-  return listFor(clippings.filter((c) => c.links.has(topic)))
-}
-
-let replaced = 0
-for (const f of walk(content).filter((f) => f.endsWith(".md"))) {
-  const text = fs.readFileSync(f, "utf8")
-  const out = text.replace(/!\[\[Articles\.base#([^\]]+)\]\]/g, (_, name) => {
-    replaced++
-    return render(views.get(name.trim()))
-  })
-  if (out !== text) fs.writeFileSync(f, out)
+// Let BasesPage render the same saved views used by Obsidian.
+fs.mkdirSync(path.join(content, "Bases"), { recursive: true })
+for (const name of ["Articles.base", "Topics.base"]) {
+  fs.copyFileSync(path.join(vault, "Bases", name), path.join(content, "Bases", name))
 }
 
 // --- home page ---
@@ -135,6 +119,8 @@ title: Fieldwork Knowledge Hub
 
 Fieldwork's internal collection of articles and research on AI search, GEO, SEO, digital PR and AI in marketing. Read-only: add new links by sending them to the Telegram bot.
 
+[Browse topics](Bases/Topics.base) · [Browse articles](Bases/Articles.base)
+
 ## Latest articles
 
 ${listFor(clippings.slice(0, 15))}
@@ -144,4 +130,4 @@ ${listFor(clippings.slice(0, 15))}
 ${topics.map((t) => `- [[Topics/${t}|${t}]]`).join("\n")}
 `,
 )
-console.log(`clippings: ${clippings.length}, topics: ${topics.length}, base embeds replaced: ${replaced}`)
+console.log(`clippings: ${clippings.length}, topics: ${topics.length}`)

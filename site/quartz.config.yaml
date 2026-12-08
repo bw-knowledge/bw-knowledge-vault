@@ -1,0 +1,44 @@
+extends: default
+configuration:
+  pageTitle: Fieldwork Knowledge Hub
+  locale: en-GB
+  baseUrl: fieldwork-knowledge-hub.lively-haze-8c82.workers.dev
+  analytics: null
+  theme:
+    typography:
+      header: Hanken Grotesk
+      body: Quattrocento
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#fcf5ed"
+        lightgray: "#ddd5c7"
+        gray: "#a49a87"
+        darkgray: "#3a3a38"
+        dark: "#111111"
+        secondary: "#d8331f"
+        tertiary: "#ff4b3c"
+        highlight: "rgba(255, 75, 60, 0.10)"
+        textHighlight: "#ffe4e0aa"
+      darkMode:
+        light: "#111111"
+        lightgray: "#38342d"
+        gray: "#7d7566"
+        darkgray: "#ddd5c7"
+        dark: "#fcf5ed"
+        secondary: "#ff6a5c"
+        tertiary: "#ff4b3c"
+        highlight: "rgba(255, 75, 60, 0.14)"
+        textHighlight: "rgba(255, 75, 60, 0.30)"
+plugins:
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/created-modified-date"
+    options:
+      priority: [frontmatter, filesystem]
