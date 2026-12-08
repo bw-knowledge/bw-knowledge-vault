@@ -1,6 +1,6 @@
 ## Overview
 
-Knowledge Hub is a knowledge capture pipeline. You send a link to a Telegram bot, and within ~30 seconds a structured clipping appears in your Obsidian vault — fully formatted, AI-summarised, and version-controlled in GitHub.
+The Fieldwork Knowledge Hub is a knowledge capture pipeline. You send a link to a Telegram bot, and within ~30 seconds a structured clipping appears in your Obsidian vault — fully formatted, AI-summarised, and version-controlled in GitHub.
 
 ---
 
