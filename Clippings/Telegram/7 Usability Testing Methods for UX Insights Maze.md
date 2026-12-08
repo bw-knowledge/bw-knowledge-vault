@@ -7,7 +7,7 @@ ContentType: Article
 captured_via: Telegram
 captured_at: 2026-05-14T14:52:07.736Z
 ---
-In summary, seven core usability testing methods—lab testing, contextual inquiry, guerrilla testing, video interviews, session recording, tree testing, and [[AB Testing|A/B Testing]]—provide different approaches to gathering qualitative and quantitative user feedback, with selection depending on budget, timeline, and whether moderated, remote, or in-person research is needed.
+In summary, seven core usability testing methods—lab testing, contextual inquiry, guerrilla testing, video interviews, session recording, tree testing, and [[AB Testing]]—provide different approaches to gathering qualitative and quantitative user feedback, with selection depending on budget, timeline, and whether moderated, remote, or in-person research is needed.
 
 ## Suggested Topics
 
@@ -15,7 +15,7 @@ Usability testing methods, UX research, User testing
 
 ## Matched Topics
 
-None, [[Qualitative Data]], [[Quantitative Data]]
+[[Qualitative Data]], [[Quantitative Data]]
 
 ## Headlines
 

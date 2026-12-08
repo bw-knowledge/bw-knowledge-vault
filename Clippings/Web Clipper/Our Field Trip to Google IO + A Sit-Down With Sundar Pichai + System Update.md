@@ -1,20 +1,20 @@
 ---
-title: "Our Field Trip to Google I/O + A Sit-Down With Sundar Pichai + System Update"
+title: Our Field Trip to Google IO + A Sit-Down With Sundar Pichai + System Update
 created: 2026-05-28
-source: "https://www.nytimes.com/2026/05/22/podcasts/our-field-trip-to-google-i-o-a-sit-down-with-sundar-pichai-system-update.html"
+source: https://www.nytimes.com/2026/05/22/podcasts/our-field-trip-to-google-i-o-a-sit-down-with-sundar-pichai-system-update.html
 tags:
-ContentType: "Article"
+ContentType: Article
 author:
-  - "Kevin Roose"
-  - "Casey Newton"
-  - "Rachel Cohn"
-  - "Whitney Jones"
-  - "Vjeran Pavic"
-  - "Katie McMurran"
-  - "Dan Powell"
-  - "Elisheba Ittoop"
-  - "Rowan Niemisto"
-  - "Alyssa Moxley"
+  - Kevin Roose
+  - Casey Newton
+  - Rachel Cohn
+  - Whitney Jones
+  - Vjeran Pavic
+  - Katie McMurran
+  - Dan Powell
+  - Elisheba Ittoop
+  - Rowan Niemisto
+  - Alyssa Moxley
 ---
 
 ## Matched Topics
@@ -22,7 +22,7 @@ author:
 [[AI Hallucinations]], [[Google AI Mode]]
 
 ## Highlights
-- In summary, [[Google IO|Google I/O]] 2026 demonstrated that the company has stabilized its position in the AI race by prioritizing speed and cost efficiency over cutting-edge capabilities, while the broader tech industry continues grappling with public skepticism about AI despite unprecedented technical progress toward [[Artificial General Intelligence (AGI)]].
+- In summary, [[Google IO]] 2026 demonstrated that the company has stabilized its position in the AI race by prioritizing speed and cost efficiency over cutting-edge capabilities, while the broader tech industry continues grappling with public skepticism about AI despite unprecedented technical progress toward [[Artificial General Intelligence (AGI)]].
 
 ## Headlines
 
