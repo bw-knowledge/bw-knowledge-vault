@@ -19,8 +19,10 @@ views:
       - file.name
       - formula.Domain
       - source
-      - file.ctime
+      - created
     sort:
+      - property: created
+        direction: DESC
       - property: file.ctime
         direction: DESC
       - property: formula.Domain
@@ -55,7 +57,7 @@ views:
       - formula.Domain
       - author
       - source
-      - watched
+      - created
     sort:
       - property: file.name
         direction: DESC
@@ -1713,6 +1715,42 @@ views:
       - author
       - source
       - watched
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Test
+    filters:
+      or:
+        - file.hasLink("Topics/Test.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - file.created
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 261
+      formula.Domain: 197
+      source: 218
+  - type: table
+    name: Test2
+    filters:
+      or:
+        - file.hasLink("Topics/Test2.md")
+    order:
+      - file.name
+      - formula.Domain
+      - author
+      - source
+      - created
     sort:
       - property: file.name
         direction: DESC

@@ -25,7 +25,7 @@ if (!viewExists) {
       - formula.Domain
       - author
       - source
-      - watched
+      - created
     sort:
       - property: file.name
         direction: DESC
