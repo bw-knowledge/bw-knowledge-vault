@@ -1,11 +1,11 @@
 ---
-title: "My take on Google's 2026 I/O Keynote - and what it means for UK marketers"
+title: My take on Google's 2026 IO Keynote - and what it means for UK marketers
 created: 2026-05-20
-source: "https://www.linkedin.com/pulse/my-take-googles-2026-io-keynote-what-means-uk-marketers-coley-vduze/"
+source: https://www.linkedin.com/pulse/my-take-googles-2026-io-keynote-what-means-uk-marketers-coley-vduze/
 tags:
-ContentType: "Article"
-captured_via: "Telegram"
-captured_at: "2026-05-20T14:46:01.057Z"
+ContentType: Article
+captured_via: Telegram
+captured_at: 2026-05-20T14:46:01.057Z
 ---
 
 In summary, Google's 2026 I/O keynote announced major shifts in search functionality—including an AI-powered intelligent search box, [[AI Agent|agentic]] capabilities, and Universal Cart—that will significantly alter how consumers find information and make purchasing decisions, requiring marketers to fundamentally reconsider their SEO and e-commerce strategies.
