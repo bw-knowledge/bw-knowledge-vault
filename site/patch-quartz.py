@@ -59,7 +59,9 @@ patch("quartz/plugins/transformers/ofm.ts",
 patch("quartz/components/Backlinks.tsx",
 '''  const backlinkFiles = allFiles.filter((file) => file.links?.includes(slug))''',
 '''  const backlinkFiles = allFiles.filter(
-    (file) => file.frontmatter?.title !== "Fieldwork Knowledge Hub" && file.links?.includes(slug),
+    (file) =>
+      file.frontmatter?.title !== "Fieldwork Knowledge Hub" &&
+      file.links?.some((link) => simplifySlug(link as NonNullable<typeof fileData.slug>) === slug),
   )''')
 
 # The homepage links are for navigation; omit it and its links from graph data.

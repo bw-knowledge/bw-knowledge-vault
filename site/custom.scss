@@ -51,6 +51,20 @@
 .sidebar.left .explorer-content ul li > a:focus-visible {
   background: var(--highlight);
 }
+.sidebar.right .backlinks ul.overflow > li > a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0.35rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+.sidebar.right .backlinks ul.overflow > li > a:hover,
+.sidebar.right .backlinks ul.overflow > li > a:focus-visible {
+  background: var(--highlight);
+}
 article h1.article-title {
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -79,6 +93,15 @@ article .topic-aliases {
   line-height: 1.5;
 }
 article .topic-aliases strong {
+  color: var(--darkgray);
+}
+article .article-source {
+  margin: 0 0 1rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+article .article-source strong {
   color: var(--darkgray);
 }
 .search > .search-button,

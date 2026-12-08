@@ -36,7 +36,12 @@ const frontmatter = (text) => {
 
 // Surface Topic aliases on the website while keeping the vault files unchanged.
 const escapeHtml = (value) =>
-  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
 for (const f of walk(path.join(content, "Topics")).filter((f) => f.endsWith(".md"))) {
   const text = fs.readFileSync(f, "utf8")
   const fm = frontmatter(text)
@@ -49,6 +54,26 @@ for (const f of walk(path.join(content, "Topics")).filter((f) => f.endsWith(".md
   if (!aliases.length || !frontmatterBlock) continue
   const aliasLine = `<p class="topic-aliases"><strong>Also known as:</strong> ${aliases.map(escapeHtml).join(" · ")}</p>`
   fs.writeFileSync(f, text.replace(frontmatterBlock[0], `${frontmatterBlock[0]}\n${aliasLine}\n\n`))
+}
+
+// Surface the clipping source on the website while leaving the vault copy unchanged.
+for (const f of walk(path.join(content, "Clippings")).filter((f) => f.endsWith(".md"))) {
+  const text = fs.readFileSync(f, "utf8")
+  const fm = frontmatter(text)
+  if (!["Article", "Post", "Report"].includes(fm.ContentType)) continue
+  const source = String(fm.source ?? "").trim()
+  let sourceUrl
+  try {
+    sourceUrl = new URL(source)
+  } catch {
+    continue
+  }
+  if (!["http:", "https:"].includes(sourceUrl.protocol)) continue
+  const frontmatterBlock = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/)
+  if (!frontmatterBlock) continue
+  const host = sourceUrl.hostname.replace(/^www\./, "")
+  const sourceLine = `<p class="article-source"><strong>Source:</strong> <a href="${escapeHtml(sourceUrl.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(host)}</a></p>`
+  fs.writeFileSync(f, text.replace(frontmatterBlock[0], `${frontmatterBlock[0]}\n${sourceLine}\n\n`))
 }
 
 const clippings = walk(path.join(content, "Clippings"))
