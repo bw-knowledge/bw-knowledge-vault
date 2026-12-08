@@ -1,11 +1,11 @@
 ---
-title: "How To Write With AI Without Sounding Like a Machine Chima Mmeje"
+title: How To Write With AI Without Sounding Like a Machine Chima Mmeje
 created: 2026-12-04
-source: "Telegram file: How_To_Write_With_AI_Without_Sounding_Like_a_Machine_Chima_Mmeje.md"
+source: https://moz.com/blog/how-to-write-with-ai
 tags:
-ContentType: "Article"
-captured_via: "Telegram (file)"
-captured_at: "2026-12-04T17:42:15.121Z"
+ContentType: Article
+captured_via: Telegram (file)
+captured_at: 2026-12-04T17:42:15.121Z
 ---
 
 In summary, effective AI-assisted content writing requires unlearning expectations of automation and copy-paste results, instead treating AI as a collaborative tool that demands significant human editorial refinement, strategic structuring through frameworks like PILL (Pain, lived experience, external validation, Links), and a commitment to storytelling that preserves authentic voice and demonstrable expertise.

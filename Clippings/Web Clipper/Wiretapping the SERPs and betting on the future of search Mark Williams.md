@@ -1,11 +1,11 @@
 ---
-title: "Wiretapping the SERPs and betting on the future of search Mark Williams"
+title: Wiretapping the SERPs and betting on the future of search Mark Williams
 created: 2026-12-04
-source: "Telegram file: Wiretapping_the_SERPs_and_betting_on_the_future_of_search_Mark_Williams.md"
+source: https://www.youtube.com/watch?v=xOuP70njoP8
 tags:
-ContentType: "Article"
-captured_via: "Telegram (file)"
-captured_at: "2026-12-04T17:43:31.173Z"
+ContentType: Article
+captured_via: Telegram (file)
+captured_at: 2026-12-04T17:43:31.173Z
 ---
 
 In summary, language distribution and factors beyond direct control are increasingly determining search success, shifting SEO strategy from tactical lever-pulling toward influence-building through digital PR, content freshness alignment, and brand authority.

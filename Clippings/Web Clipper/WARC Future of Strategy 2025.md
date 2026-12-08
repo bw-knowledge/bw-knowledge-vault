@@ -1,12 +1,12 @@
 ---
-title: "WARC | The Future of Strategy 2025"
+title: WARC | The Future of Strategy 2025
 author:
-  - "WARC"
+  - WARC
 created: 2026-11-20
-source: "PDF upload (WARC, Future of Strategy 2025, 66 pages)"
+source: https://www.warc.com/en/article/the-future-of-strategy-2025-62dcd594f24642c1a7f0d1fca0d0c53e
 tags:
-ContentType: "Report"
-captured_via: "Manual PDF extraction"
+ContentType: Report
+captured_via: Manual PDF extraction
 captured_at: 2026-11-20T17:48:00+00:00
 ---
 In summary, WARC's 2025 survey of 1,127 strategists finds that agency strategy is in decline at the very moment clients most need clear thinking, with work moving to independents and AI leaving the profession divided on its own future.

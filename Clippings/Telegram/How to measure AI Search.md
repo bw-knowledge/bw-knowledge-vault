@@ -1,11 +1,11 @@
 ---
-title: "How to measure AI Search"
+title: How to measure AI Search
 created: 2026-12-04
-source: "PDF upload: How to measure AI Search (Obsero Webinar).pdf"
+source: https://obsero.ai/webinar-ai-search-metrics
 tags:
-ContentType: "Report"
-captured_via: "Telegram (PDF)"
-captured_at: "2026-12-04T15:40:56.309Z"
+ContentType: Report
+captured_via: Telegram (PDF)
+captured_at: 2026-12-04T15:40:56.309Z
 ---
 > [How to measure AI Search (Obsero Webinar)](https://netorg19050995-my.sharepoint.com/:b:/r/personal/matty_obsero_ai/Documents/How%20to%20measure%20AI%20Search%20\(Obsero%20Webinar\).pdf?d=w7281e0e3710a4842aed03964985cd5c4&csf=1&web=1&e=XLiOFJ)
 

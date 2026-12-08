@@ -40,7 +40,7 @@ Replay will be available for those who can’t make the live recording!
 
 👉 Sign up here: [https://lnkd.in/gyxWge8S](https://lnkd.in/gyxWge8S)
 
-![No alternative text description for this image](https://media.licdn.com/dms/image/v2/D5622AQHBt75e_RpDQQ/feedshare-shrink_800/B56Z78n_NFGcAg-/0/1782354801915?e=1784160000&v=beta&t=ZwKi2SD4mtaW-He2_X6hqjWT3eiBZ_mJU5njtINK8Bc)
+![[Insight Iceberg.png]]
 
 ---
 

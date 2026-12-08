@@ -1,11 +1,11 @@
 ---
-title: "The 10 Skill Rules - a RoboNuggets guide"
+title: The 10 Skill Rules - a RoboNuggets guide
 created: 2026-12-04
-source: "PDF upload: The 10 SKILL Rules.pdf"
+source: https://www.youtube.com/watch?v=VQyYzLJ6xos
 tags:
-ContentType: "Report"
-captured_via: "Telegram (PDF)"
-captured_at: "2026-12-04T17:48:28.793Z"
+ContentType: Report
+captured_via: Telegram (PDF)
+captured_at: 2026-12-04T17:48:28.793Z
 ---
 
 In summary, effective Claude skills require thirteen specific structural and content rules derived from Anthropic's official guidance, covering everything from file organization and content depth to model-specific testing and feedback mechanisms, with an auditable prompt that checks all rules across a skill folder and suggests fixes before applying them.

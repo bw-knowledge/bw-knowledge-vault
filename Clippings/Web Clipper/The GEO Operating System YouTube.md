@@ -1,11 +1,11 @@
 ---
-title: "The GEO Operating System   YouTube"
+title: The GEO Operating System   YouTube
 created: 2026-12-04
-source: "Telegram file: The GEO Operating System - YouTube.md"
+source: https://www.youtube.com/watch?v=NVcLF2reldk
 tags:
-ContentType: "Article"
-captured_via: "Telegram (file)"
-captured_at: "2026-12-04T17:43:03.528Z"
+ContentType: Article
+captured_via: Telegram (file)
+captured_at: 2026-12-04T17:43:03.528Z
 ---
 
 In summary, generative engine optimization requires organizations to adopt a cross-functional operating system that moves beyond traditional SEO to measure AI search visibility across input, channel, and performance metrics while expanding brand presence across the full content ecosystem.

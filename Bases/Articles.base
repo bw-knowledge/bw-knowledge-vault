@@ -21,7 +21,7 @@ views:
       - source
       - created
     sort:
-      - property: created
+      - property: source
         direction: DESC
       - property: file.ctime
         direction: DESC
