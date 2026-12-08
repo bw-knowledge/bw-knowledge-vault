@@ -424,7 +424,7 @@ views:
     name: Large Language Models
     filters:
       or:
-        - file.hasLink("Topics/Large Language Models.md")
+        - file.hasLink("Topics/Large Language Models (LLMs).md")
     order:
       - file.name
       - formula.Domain
