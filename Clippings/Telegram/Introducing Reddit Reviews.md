@@ -24,7 +24,7 @@ Product Reviews, Social Commerce, AI Search
 
 - **Half of U.S. shoppers use Reddit to validate AI recommendations.** Reddit positions its new Reviews feature as a response to growing demand for trusted, experience-based product perspectives as an alternative to AI-generated shopping advice.
 
-- **AI organizes Reddit conversations while community voting prevents paid placement and spam.** Reddit Reviews uses machine learning to extract product insights from discussions while maintaining human moderation, sitewide safety rules, and community voting as safeguards against inauthentic content.
+- **AI organizes Reddit conversations while community voting prevents paid placement and spam.** Reddit Reviews uses [[machine learning]] to extract product insights from discussions while maintaining human moderation, sitewide safety rules, and community voting as safeguards against inauthentic content.
 
 - **Initial rollout covers ~10,000 frequently discussed products across four categories.** Reddit Reviews launches with products in Electronics, Health & Beauty, Home & Garden, and Fashion & Apparel, with plans to expand throughout 2027.
 

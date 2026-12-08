@@ -4,6 +4,7 @@ aliases:
   - AI-Generated Slop
   - Dead Internet Theory
   - Dead Internet
+  - Workslop
 ---
 
 # Resources 

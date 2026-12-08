@@ -8,7 +8,7 @@ captured_via: "Telegram"
 captured_at: "2026-11-05T09:19:39.772Z"
 ---
 
-In summary, Meta has achieved a 100x throughput improvement in its ads retrieval system by co-designing machine learning models, system architecture, and GPU hardware together, enabling the platform to score over one billion ads per second while maintaining near-ranking-level performance and delivering a 2.4% increase in conversions.
+In summary, Meta has achieved a 100x throughput improvement in its ads retrieval system by co-designing [[machine learning]] models, system architecture, and GPU hardware together, enabling the platform to score over one billion ads per second while maintaining near-ranking-level performance and delivering a 2.4% increase in conversions.
 
 ## Suggested Topics
 

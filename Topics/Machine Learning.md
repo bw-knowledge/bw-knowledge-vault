@@ -1,5 +1,7 @@
 ---
 aliases:
+  - Machine-Learning
+  - ML
 ---
 
 # Resources 

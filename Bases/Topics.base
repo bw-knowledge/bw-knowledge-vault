@@ -1,0 +1,20 @@
+filters:
+  and:
+    - file.folder == "Topics"
+formulas:
+  back: file.backlinks.map(value.asFile().path).filter(value.startsWith("Clippings/")).unique().length
+properties:
+  formula.back:
+    displayName: backlinks count
+views:
+  - type: table
+    name: View
+    order:
+      - file.name
+      - formula.back
+      - aliases
+    sort:
+      - property: formula.back
+        direction: DESC
+    summaries: {}
+    columnSize: {}

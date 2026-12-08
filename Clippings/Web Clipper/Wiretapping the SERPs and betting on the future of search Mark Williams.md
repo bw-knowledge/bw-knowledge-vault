@@ -129,7 +129,7 @@ Chapters
 
 **2:49** · other people to link to you. That's crazy.
 
-**2:51** · And then people are like oh wait we can just pay people to pull the levers and we can make our own levers and yada yada and this kind of progressed down you know where user signals like various machine learning models. So we got more and more of these levers that were kind of out of reach.
+**2:51** · And then people are like oh wait we can just pay people to pull the levers and we can make our own levers and yada yada and this kind of progressed down you know where user signals like various [[machine learning]] models. So we got more and more of these levers that were kind of out of reach.
 
 **3:07** · And that's I think gone up exponentially now when I think about I would call it like language distribution and by language distribution I mean all of the text on the internet is now every little word is a tiny tiny little lever that's out of your control cuz it's written by someone else and it would be impossible for you to write a statistically significant chunk of the entire internet yourself, right?
 
