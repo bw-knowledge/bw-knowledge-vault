@@ -33,6 +33,24 @@ const frontmatter = (text) => {
     return {}
   }
 }
+
+// Surface Topic aliases on the website while keeping the vault files unchanged.
+const escapeHtml = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+for (const f of walk(path.join(content, "Topics")).filter((f) => f.endsWith(".md"))) {
+  const text = fs.readFileSync(f, "utf8")
+  const fm = frontmatter(text)
+  const pageName = path.basename(f, ".md").toLowerCase()
+  const aliases = Array.isArray(fm.aliases)
+    ? [...new Set(fm.aliases.map((alias) => String(alias).trim()).filter(Boolean))]
+        .filter((alias) => alias.toLowerCase() !== pageName)
+    : []
+  const frontmatterBlock = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/)
+  if (!aliases.length || !frontmatterBlock) continue
+  const aliasLine = `<p class="topic-aliases"><strong>Also known as:</strong> ${aliases.map(escapeHtml).join(" · ")}</p>`
+  fs.writeFileSync(f, text.replace(frontmatterBlock[0], `${frontmatterBlock[0]}\n${aliasLine}\n`))
+}
+
 const clippings = walk(path.join(content, "Clippings"))
   .filter((f) => f.endsWith(".md"))
   .map((f) => {

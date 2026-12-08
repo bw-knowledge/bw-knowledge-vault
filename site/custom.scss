@@ -70,6 +70,17 @@ article > ol {
   font-size: 1.1rem;
   line-height: 1.6;
 }
+article .topic-aliases {
+  margin: 0 0 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--lightgray);
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+article .topic-aliases strong {
+  color: var(--darkgray);
+}
 .search > .search-button,
 .darkmode,
 .readermode,
