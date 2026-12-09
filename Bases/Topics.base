@@ -13,6 +13,9 @@ views:
       - file.name
       - formula.back
       - aliases
+      - wiki_updated
+      - wiki_status
+      - wiki_reviewed
     sort:
       - property: formula.back
         direction: DESC
