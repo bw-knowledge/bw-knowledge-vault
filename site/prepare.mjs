@@ -117,11 +117,6 @@ articlesBase.properties = {
 fs.writeFileSync(path.join(baseDir, "Articles.base"), yaml.dump(articlesBase))
 
 // --- home page ---
-const topics = fs
-  .readdirSync(path.join(content, "Topics"))
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => f.replace(/\.md$/, ""))
-  .sort((a, b) => a.localeCompare(b))
 fs.writeFileSync(
   path.join(content, "index.md"),
   `---
@@ -135,10 +130,6 @@ Fieldwork's internal collection of articles and research on AI search, GEO, SEO,
 ## Latest articles
 
 ${listFor(clippings.slice(0, 15))}
-
-## Topics
-
-${topics.map((t) => `- [[Topics/${t}|${t}]]`).join("\n")}
 `,
 )
-console.log(`clippings: ${clippings.length}, topics: ${topics.length}`)
+console.log(`clippings: ${clippings.length}`)
