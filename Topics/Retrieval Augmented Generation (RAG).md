@@ -7,10 +7,11 @@ aliases:
   - Retrieval
 wiki_status: draft
 wiki_reviewed: false
-wiki_updated: 2026-12-08
+wiki_updated: 2026-12-09
 ---
 
-> **Wiki draft · Human review pending · Updated 8 December 2026**  
+> **Wiki draft · Human review pending · Updated 9 December 2026**
+>
 > This page synthesizes the linked Fieldwork clippings. It is a working overview, not a substitute for checking the original sources.
 
 ## In brief
@@ -35,7 +36,7 @@ The system needs to find material that is relevant to the question, sufficiently
 
 ### Evidence quality and traceability
 
-Retrieval cannot repair weak or circular source material. The Trakkr clipping reports that, in its sample of AI-generated statistics, only 40% of traced claims reached original research; it also describes figures changing as they were repeated. That is a warning to follow citations back to primary evidence, especially for statistics and business-critical claims, and to account for [[AI Hallucinations|hallucinations]] and unsupported claims. ([Zombie Stats: Where the Numbers AI Quotes Come From](../Clippings/Telegram/Zombie%20Stats%20Where%20the%20Numbers%20AI%20Quotes%20Come%20From%20Trakkr%20Research.md))
+Retrieval can surface weak or circular source material. In Trakkr’s study of statistics cited by five AI assistants, an estimated 40% of citation trails reached original research that supported the statistic. Another 8% reached original research where the number or context differed. For statistics and business-critical claims, follow citations back to the primary evidence and check for [[AI Hallucinations|hallucinations]] and unsupported claims. ([Zombie Stats: Where the Numbers AI Quotes Come From](../Clippings/Telegram/Zombie%20Stats%20Where%20the%20Numbers%20AI%20Quotes%20Come%20From%20Trakkr%20Research.md))
 
 The AI Slop Loop clipping describes false claims being repeated across online sources and then returned by AI search systems. It also cites research in which some apparently correct answers were not supported by their citations. These examples show why “the answer has citations” is weaker than “the cited evidence supports the answer.” ([The AI Slop Loop](../Clippings/Telegram/The%20AI%20Slop%20Loop%20-%20Lily%20Ray.md))
 
