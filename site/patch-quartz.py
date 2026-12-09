@@ -32,6 +32,20 @@ replace_once(parser, r"/^[\d/]+$/.test(tag2)", r"/^[\d/_-]+$/.test(tag2)")
 # Register the directory filter alongside BasesPage's own sort and saved-view controls.
 bases, = (p for p in (packages / "bases-page/dist").glob("*.js")
           if "Component.afterDOMLoaded = [bases_inline_default, ...viewScripts]" in p.read_text(encoding="utf-8"))
+# Keep long bylines compact while retaining the full value for table sorting.
+row_cell = 'return /* @__PURE__ */ jsx("td", { "data-value": display, style, children: isPrimary'
+replace_once(bases, row_cell, '''if ((column === "author" || column === "note.author") && Array.isArray(value) && value.length > 2) {
+      return jsx("td", { "data-value": display, style, children: jsxs("details", {
+        class: "byline-list",
+        children: [
+          jsx("summary", { children: `${value.length} authors` }),
+          jsx("ul", { tabIndex: 0, "aria-label": "Authors", children:
+            value.map(author => jsx("li", { children: renderCellValue(author, ctx) }))
+          })
+        ]
+      }) });
+    }
+    ''' + row_cell)
 # The directory has one browsable article list. Topic embeds still use their named views.
 replace_once(bases, "const views = basesData.views ?? [];",
              'const views = slug === "bases/articles.base" && basesData.views?.length > 1 '

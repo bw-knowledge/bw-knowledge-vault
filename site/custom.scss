@@ -170,3 +170,19 @@ a.internal:hover {
 .directory-tools input { flex: 1 1 16rem; min-width: 0; }
 .directory-tools button { cursor: pointer; }
 .bases-table tr[hidden] { display: none; }
+
+.bases-table .byline-list {
+  summary {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  ul {
+    max-block-size: 6lh;
+    min-inline-size: 12ch;
+    overflow-y: auto;
+    margin: .35rem 0 0;
+    padding: 0 .5rem 0 0;
+    list-style: none;
+  }
+  li { margin: 0; }
+}
