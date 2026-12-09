@@ -31,6 +31,10 @@ configuration:
         highlight: "rgba(255, 75, 60, 0.14)"
         textHighlight: "rgba(255, 75, 60, 0.30)"
 plugins:
+  - source: "@quartz-community/graph"
+    layout:
+      position: right
+      condition: not-index
   - source: "@quartz-community/og-image"
     enabled: false
   - source: "@quartz-community/note-properties"
