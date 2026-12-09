@@ -18,7 +18,7 @@ reviewed:
 ## Headlines
 
 - **The AI productivity paradox is real.** Companies are massively investing in and deploying generative AI tools, yet 95% report no measurable return on investment, suggesting implementation without strategic purpose.
-- **\\"[[AI Slop|Workslop]]\\" is replacing thoughtful work.** Workers are following mandates to use AI tools, but the output lacks quality and value, creating busywork rather than genuine productivity gains.
+- **"[[AI Slop|Workslop]]" is replacing thoughtful work.** Workers are following mandates to use AI tools, but the output lacks quality and value, creating busywork rather than genuine productivity gains.
 - **Enthusiasm without strategy drives waste.** The contradiction between high AI adoption rates and zero ROI indicates that companies are deploying technology without clear use cases or success metrics.
 
 ## Things
