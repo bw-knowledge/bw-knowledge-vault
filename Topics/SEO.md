@@ -4,6 +4,7 @@ aliases:
   - Search Engine Optimisation
   - Natural Search
   - Organic Search
+  - Test Alias
 wiki_status: draft
 wiki_reviewed: false
 wiki_updated: 2026-12-09
