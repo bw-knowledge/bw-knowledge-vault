@@ -36,7 +36,7 @@ AI Overviews, Search Visibility, Generative Engine Optimisation (GEO)
 - **Places:** United States; Google; YouTube; Reddit; Wikipedia; Facebook; Instagram; TikTok; Quora; Fandom; Amazon; ChatGPT; Britannica; NIH; Healthline; Apple; Yahoo; Alibaba; Reuters; The Guardian; AP News; The Washington Post; GitHub; Stack Overflow; Discord
 - **Numbers:** 190M+ keywords analyzed; 165M+ AI answers analyzed; 1.1B+ backlinks analyzed; 61.43% AI Overview presence (August 2026); 5.93% AI Overview presence (September 2024); 29.3% to 34.8% increase in 5+ word queries on desktop (September 2025 to August 2026); 10.41 percentage point CTR decline for Position #1 on desktop; 12.20 percentage point CTR decline for Position #2 on desktop; 42–45% of clicks captured by AI Overviews; 70.44% AI Overview trigger rate for informational queries (Q3 2026); 51.35% AI Overview trigger rate for commercial queries (Q3 2026); 69.68% AI Overview rate for Health industry; 22.27% AI Overview rate for Real Estate industry; 51.9M YouTube citations in AI Overviews; 25.1M Reddit citations in AI Overviews; 4.88M Wikipedia citations in ChatGPT; 32.15% of top-10 SERPs containing Reddit (Q3 2026); 31% higher median referring domains for #1 ranking positions versus positions 4–10; 1,571 median referring domains for KD 81–100 keywords cited in AI Overviews; 282 median referring domains for KD 1–20 keywords cited in AI Overviews; 10,000+ customers globally using DataForSEO; 30PB data processed in 2026; 310B pages crawled in 2026; 3.5T backlinks indexed in 2026; 2.3B SERPs collected in 2026; 71B keywords collected in 2026; 290M+ LLM prompts collected in 2026
 - **Things:** Google Search; Google AI Overviews (AIOs); ChatGPT; Featured Snippets; Reddit; YouTube; Wikipedia; Facebook; Instagram; TikTok; Quora; Fandom; Amazon; Google Gemini; DataForSEO APIs; SEO; GEO (Generative Engine Optimisation); SERP; CTR (click-through rate); UGC (user-generated content); Backlinks; Referring domains
-- **Concepts:** Search intent (informational, commercial, navigational, transactional); Keyword difficulty (KD); Cost per click (CPC); Search volume; Click economy; AI citations; Organic rankings; Backlink profile; Referring domains; Featured snippets; SERP features; User-generated content; Query length; Desktop versus mobile search behavior; Industry-specific search patterns; Zero-click searches
+- **Concepts:** Search intent (informational, commercial, navigational, transactional); Keyword difficulty (KD); Cost per click (CPC); Search volume; Click economy; AI citations; Organic rankings; Backlink profile; Referring domains; Featured snippets; SERP features; User-generated content; Query length; Desktop versus mobile search behavior; Industry-specific search patterns; [[Zero Click|Zero-click]] searches
 
 ---
 
@@ -433,7 +433,7 @@ behavior are driving this decline.
 The decline in organic CTR raises a broader question: how does the presence of 
 AI-generated answers affect where clicks go in search results? Our analysis 
 shows a substantial difference in the estimated click distribution between 
-search results with and without AI Overviews (excluding zero-click searches).
+search results with and without AI Overviews (excluding [[Zero Click|zero-click]] searches).
 
 Across all four search intents, AIOve r v i ew citations capt u r e an estimated 42–
 45% of clicks whe n pr e sent. Meanwhile, the to p organic result sees its 

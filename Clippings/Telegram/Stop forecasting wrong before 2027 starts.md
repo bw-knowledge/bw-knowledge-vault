@@ -34,7 +34,7 @@ SEO Forecasting, AI Search Impact, Search Attribution
 - **Places:** Google, Chrome
 - **Numbers:** 10-15% growth (historical expectation); 59% visibility lift (Groupe SEB case study); 1.4% to 2.4% conversion rate range (example scenario); 80%+ browser market share (Chrome); 2027 (forecast year)
 - **Things:** TAM (Total Addressable Market), Product-Led SEO, Scaling Visibility in the AI Era, Semrush, Grok Bot, Instinct, Muse, Search Console, Google AI Mode
-- **Concepts:** Click curve decay, zero-click searches, attribution challenges, top-of-funnel dynamics, demand decoupling, revenue-focused KPIs, brand presence, AI absorption, transactional vs. informational intent, organizational political capital
+- **Concepts:** Click curve decay, [[Zero Click|zero-click]] searches, attribution challenges, top-of-funnel dynamics, demand decoupling, revenue-focused KPIs, brand presence, AI absorption, transactional vs. informational intent, organizational political capital
 
 ---
 
@@ -177,7 +177,7 @@ Subscribe
 
 **Has traffic slipped over the last few months?**
 
-You are not alone, as zero-click searches and AI answers are reshaping how buyers discover brands online. Instead of throwing random tactics at the problem, partner with a vetted agency or freelancer to run a deep performance audit. Get clear answers on what broke, what changed, and how to fix it.
+You are not alone, as [[Zero Click|zero-click]] searches and AI answers are reshaping how buyers discover brands online. Instead of throwing random tactics at the problem, partner with a vetted agency or freelancer to run a deep performance audit. Get clear answers on what broke, what changed, and how to fix it.
 
 **Reply to this email, and I will connect you with freelancers in my network who can conduct an audit for you.**
 

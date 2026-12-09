@@ -38,7 +38,7 @@ AI search optimization, SEO strategy, Competitive positioning
 
 - **Numbers:** 44% of citations pull from the first 30% of a page; 40-60% citation increases expected within 6 months with 30% capacity allocation to authority building and 20% to conversational content; 15-20% of assisted conversions influenced by citation increases; 85% accuracy in synthetic persona simulations; 70 users tracked across 8 tasks in Google AI Overviews study; 250 sessions analyzed in AI Mode user behavior study; 1.2M search results analyzed for AI citation patterns; 35,000 datapoints analyzed on backlinks and AI visibility
 
-- **Things:** AI Visibility Awards, AI Visibility Index, AI Mode, AEO (AI-powered Engine Optimization), GEO (Generative Engine Optimisation), ChatGPT & Co., Gemini, zero-click environments, ski-ramp data, 5x Why analysis, topic-first SEO, product-led SEO, digital PR, synthetic personas, internal linking entity maps
+- **Things:** AI Visibility Awards, AI Visibility Index, AI Mode, AEO (AI-powered Engine Optimization), GEO (Generative Engine Optimisation), ChatGPT & Co., Gemini, [[Zero Click|zero-click]] environments, ski-ramp data, 5x Why analysis, topic-first SEO, product-led SEO, digital PR, synthetic personas, internal linking entity maps
 
 - **Concepts:** business problem identification, unique competitive advantages, research-driven strategy, brand visibility erosion, pipeline protection, category definition, conversion influence decay, citation baseline measurement, scenario planning, quarterly strategy reviews, tactical reversibility, topical authority, brand authority, authority multiplication, product-led content, community signal amplification, conversational-query content, technical accessibility for LLM crawlers, entity reinforcement
 

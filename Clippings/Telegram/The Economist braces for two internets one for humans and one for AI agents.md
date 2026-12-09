@@ -36,7 +36,7 @@ Generative AI Strategy, Agent-Ready Content, AI Discovery Infrastructure
 - **Places:** The Economist Group
 - **Numbers:** Five months (CarPlay delivery acceleration); Six to eight product pods; Five additional AI Lab roles being hired; 300-page house style guide
 - **Things:** CarPlay app, ChatGPT, Gemini, Claude, academic journal crawlers, Chief of Staff agent, automated performance reports
-- **Concepts:** Two-track internet, agent optimization, vibe coding, discovery vs. retention, AI infrastructure, zero-click future, agent-readable content structures, product velocity, cross-functional pods, technical invisibility
+- **Concepts:** Two-track internet, agent optimization, vibe coding, discovery vs. retention, AI infrastructure, [[Zero Click|zero-click]] future, agent-readable content structures, product velocity, cross-functional pods, technical invisibility
 
 ---
 

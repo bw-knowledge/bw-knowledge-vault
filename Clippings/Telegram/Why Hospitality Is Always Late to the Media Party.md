@@ -22,7 +22,7 @@ Hospitality Marketing, Social Media Strategy, Brand Building
 
 - **Hospitality brands must establish social media presence now or lose organic growth forever.** The hospitality industry's pattern of arriving late to media platforms—from Instagram in 2010 to TikTok today—has shifted from a competitive disadvantage to a structural threat as booking behavior migrates directly into social platforms through features like TikTok GO.
 
-- **Google's AI Overviews are dismantling the paid search funnel hospitality brands depend on.** Zero-click searches now account for 58% of Google queries, click-through rates have dropped significantly, and generic search traffic is collapsing, leaving only branded queries viable—forcing brands to build recognition through owned and social channels.
+- **Google's AI Overviews are dismantling the paid search funnel hospitality brands depend on.** [[Zero Click|Zero-click]] searches now account for 58% of Google queries, click-through rates have dropped significantly, and generic search traffic is collapsing, leaving only branded queries viable—forcing brands to build recognition through owned and social channels.
 
 - **Luxury hospitality can no longer claim demographic or format objections to platforms like TikTok.** Users over 30 now represent 38% of TikTok's base, up from 22% in 2021, and luxury competitors in fashion and goods have demonstrated that sophisticated brands succeed by maintaining their identity rather than mimicking platform conventions.
 
@@ -36,7 +36,7 @@ Hospitality Marketing, Social Media Strategy, Brand Building
 - **Places:** Starwood, Hilton, Marriott, Choice Hotels, Fairmont, Ritz-Carlton, Four Seasons, Equinox Hotel New York, Aman, Belmond, Oetker, Ace Hotel, Ritz London
 - **Numbers:** 1.9 billion monthly active users on TikTok by early 2026; 300 million users added in 2025; 61 minutes average daily time spent; 3.80% engagement rate on TikTok vs 0.65% on Instagram Reels; 7 million US businesses use TikTok for marketing; $23 billion ad revenue in 2024 (up from $2.6 billion in 2020); 58% of searches end with zero clicks; 33% drop in follower growth rates in 2025; 38% of TikTok users over 30 (up from 22% in 2021); 33% drop in Google referral traffic to media sites; 13.1 million followers for Louis Vuitton; 68,000 followers for Four Seasons; 20 million monthly active subscribers on Substack with 50 million unique monthly visitors; 34,000 followers gained in 18 hours by Michael Kors' first Instagram sponsored post
 - **Things:** Instagram, TikTok, TikTok GO, Booking.com, Expedia Group, Viator, GetYourGuide, Google Search, AI Overviews, Substack, OTA, email marketing
-- **Concepts:** Organic growth, booking funnel, paid search, brand recognition, owned channels, creator economy, content grammar, aspiration formation, guest relationship, media ecosystem, zero-click searches, algorithmic reach, commissioning structures, direct booking, platform adoption cycles
+- **Concepts:** Organic growth, booking funnel, paid search, brand recognition, owned channels, creator economy, content grammar, aspiration formation, guest relationship, media ecosystem, [[Zero Click|zero-click]] searches, algorithmic reach, commissioning structures, direct booking, platform adoption cycles
 
 ---
 
