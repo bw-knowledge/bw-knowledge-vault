@@ -13,8 +13,10 @@ If you cannot tell which mode is wanted, answer in chat and offer the briefing.
 - Search `Clippings/**` and `Topics/` for relevant material. Rank files by how often they mention the term (e.g. `rg -ci "<term>" Clippings | sort -t: -k2 -nr`) and read the top ones, not just the first hits. Vault clippings often hold numbers in the `Things` and body text, so check them before saying the vault has no data. Use the vault as evidence, and label anything from the web as web-sourced.
 - Fetch primary sources for any fact you state. Prefer official pages over commentary.
 
-## Citing paths
-Always cite vault paths from the vault root, e.g. `Clippings/Telegram/<file>.md`. Never include the mount or workspace prefix (`/workspace/...`, `./workspace/...`).
+## Citing paths and writing files
+- **In text** (answers, footnotes), cite vault paths from the vault root, e.g. `Clippings/Telegram/<file>.md`. Never include the mount or workspace prefix.
+- **When writing a file**, always use the absolute path `/workspace/bw-knowledge-vault/AI Summaries/Research/<file>.md`. Never use a relative path: your file tools resolve relative paths to `/root` inside the container, which is not the vault and is lost.
+- After writing, run `ls -l "/workspace/bw-knowledge-vault/AI Summaries/Research/<file>.md"` to confirm the file exists there, and report that result. Do not claim a file was saved until you have seen it.
 
 ## Output rules
 - Copy the template structure exactly. Fill `created`, `research_question`, `matched_topics`; leave `status: draft` and `agent: researcher`.
