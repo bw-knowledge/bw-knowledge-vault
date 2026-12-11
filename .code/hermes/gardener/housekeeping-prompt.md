@@ -25,6 +25,6 @@ A person ticks the proposals they accept. A separate non-model step (`scripts/ap
 ## Stop and report instead of acting when
 - You would need to write anywhere outside `AI Summaries/Gardener/`.
 - More than five new topics qualify (take the five with most clippings, list the rest).
-- You are unsure. A short PR with a question beats a confident wrong edit.
+- You are unsure. A short run note with a question beats a confident wrong proposal.
 
 British English, plain and short.
