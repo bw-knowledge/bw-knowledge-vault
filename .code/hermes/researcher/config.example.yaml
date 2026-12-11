@@ -1,0 +1,21 @@
+# Example Hermes config for the Researcher agent. Check key names with `hermes config check`
+# before use: they came from the Hermes docs and have not been tested against this vault.
+model:
+  provider: openrouter
+  default: ~anthropic/claude-sonnet-latest   # needs >= 64K context
+fallback_providers: []                        # add a second OpenRouter model here
+
+terminal:
+  backend: docker
+  # Mount the vault clone read-only, then only the research folder writable.
+  # Adjust to your paths; see the Hermes docs for docker_volumes syntax.
+  docker_volumes:
+    - "/path/to/bw-knowledge-vault:/workspace:ro"
+    - "/path/to/bw-knowledge-vault/AI Summaries/Research:/workspace/AI Summaries/Research:rw"
+
+skills:
+  auto_load:
+    - fieldwork-vault
+
+memory:
+  write_approval: true      # stop the agent saving stale notes about the vault
