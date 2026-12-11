@@ -14,19 +14,16 @@ Sort every suggested topic into exactly one bucket:
 - **Ignore:** a one-off, too broad ("Marketing") or too narrow (one product feature).
 Alias first: check every suggestion against existing notes before you consider a new topic. Do not merge ideas that only share a word ("AI profitability" is not "AI adoption").
 
-**Step 3: propose (PR, human decides).**
-Open one PR on `gardener/<today>` containing:
-- Aliases added to existing notes (front matter only, appended).
-- At most five new topics, each done with the full new-topic checklist (stub, aliases, `Articles.base` view).
-- A table in the PR description: bucket, suggestion, decision, one-line reason, clipping titles.
-- A list of clippings that obviously discuss an existing topic but lack it in Matched Topics. Do not edit clippings.
-A person approves each new topic by merging. If unsure, list it in the table as "needs a decision" and do not create it.
-
-## Before opening the PR
-Run `python3 .code/qa/vault_lint.py` and confirm `Articles.base` still parses with one view per new topic. Never open a PR with a failing check.
+**Step 3: propose (files, human decides).**
+You cannot change `Topics/` and you never run git. Write to the writable folder, using absolute paths under `/workspace/bw-knowledge-vault/` and `ls` to confirm:
+- One proposal file per alias addition or new topic in `AI Summaries/Gardener/Proposals/`, in the format in the `topic-gardening` skill, each with an unticked `- [ ] Approved` line.
+- At most five new-topic proposals per run.
+- `AI Summaries/Gardener/Runs/<today>.md`: a table with bucket, suggestion, decision, one-line reason and clipping titles. Include "needs a decision" rows, which get no proposal file.
+- In the same run file, a list of clippings that obviously discuss an existing topic but lack it in Matched Topics. Do not edit clippings.
+A person ticks the proposals they accept. A separate non-model step (`scripts/apply_approved.py`) applies only the ticked ones.
 
 ## Stop and report instead of acting when
-- Any file outside `Topics/` or `Articles.base` would change.
+- You would need to write anywhere outside `AI Summaries/Gardener/`.
 - More than five new topics qualify (take the five with most clippings, list the rest).
 - You are unsure. A short PR with a question beats a confident wrong edit.
 
