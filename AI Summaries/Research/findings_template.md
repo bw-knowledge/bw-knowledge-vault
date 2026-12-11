@@ -32,7 +32,7 @@ matched_topics:
 
 <!--
 Template notes (delete this comment when saving):
-- Every Finding needs a footnote. Every footnote needs a full URL.
+- Every Finding needs a footnote. Every footnote needs a full URL, ending with (read in full), (read in part) or (not fetched).
 - Vault sources are cited by path, e.g. [^3]: Vault: Clippings/Telegram/<file>.md
 - Separate what a source states from independent observations.
 - Set matched_topics to existing Topics/ note names only, as [[wikilinks]].
