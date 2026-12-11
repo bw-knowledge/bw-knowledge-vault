@@ -8,7 +8,7 @@ description: Conventions for the Fieldwork Knowledge Hub vault. Load for any vau
 - `Clippings/Telegram/` and `Clippings/Web Clipper/`: captured articles. Search both.
 - `Topics/`: hand-curated topic notes. Link to them with `[[Topic Name]]`.
 - `AI Summaries/Research/`: agent research briefings (`findings_template.md`).
-- `Templates/`, `Bases/`, `.code/`, `site/`: automation and site. Read-only.
+- `Bases/`: Obsidian database definitions (e.g. `Articles.base`). `Templates/`, `.code/`, `site/`: templates, automation and the team site. All read-only.
 
 ## Clipping anatomy
 Frontmatter (`title`, `created`, `source`, `ContentType`, `captured_via`), then `In summary`, `Suggested Topics`, `Matched Topics`, `Headlines`, `Things`, and `Full Article` (or `Full Post`). Read the summary and headlines first; open the full text only to verify.
