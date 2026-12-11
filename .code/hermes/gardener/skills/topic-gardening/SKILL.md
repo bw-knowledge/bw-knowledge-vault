@@ -1,11 +1,21 @@
 ---
 name: topic-gardening
-description: Rules for creating and editing Topics/ notes and Articles.base views. Load after fieldwork-vault, before any topic work.
+description: Rules for proposing Topics/ notes, aliases and views
+version: 1.0.0
+author: Fieldwork
+license: Internal
+metadata:
+  hermes:
+    tags: [vault, topics, obsidian]
+    related_skills: [fieldwork-vault]
 ---
 
 # Topic gardening rules
 
-Builds on the shared `fieldwork-vault` skill (layout, clipping anatomy, British English, PR-only). Load that first; this adds only what writing to topics needs.
+## When to Use
+Load for any task that proposes or edits topic notes: new topics, aliases, or `Articles.base` views. Not for searching or summarising the vault (use `fieldwork-vault`).
+
+Builds on the shared `fieldwork-vault` skill (layout, clipping anatomy, British English, never run git). Load that first; this adds only what writing to topics needs.
 
 ## Layout
 - `Clippings/Telegram/` and `Clippings/Web Clipper/`: captured articles. **Never write here.** Read both.

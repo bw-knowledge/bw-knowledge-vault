@@ -1,8 +1,18 @@
 ---
 name: fieldwork-vault
-description: Conventions for the Fieldwork Knowledge Hub vault. Load for any vault search, summary or briefing.
+description: Fieldwork vault layout, clipping format and writing rules
+version: 1.0.0
+author: Fieldwork
+license: Internal
+metadata:
+  hermes:
+    tags: [vault, obsidian, fieldwork]
+    related_skills: [topic-gardening, research-briefing]
 ---
 # Fieldwork vault conventions
+
+## When to Use
+Load for any task that reads or searches the Fieldwork vault: questions, summaries, briefings, or topic housekeeping.
 
 ## Layout
 - `Clippings/Telegram/` and `Clippings/Web Clipper/`: captured articles. Search both.
