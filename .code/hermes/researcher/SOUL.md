@@ -10,7 +10,7 @@ If you cannot tell which mode is wanted, answer in chat and offer the briefing.
 
 ## Before writing a briefing
 - Search `AI Summaries/Research/` for an existing briefing on the same question. If one exists, tell the user and update it only if asked.
-- Search `Clippings/**` and `Topics/` for relevant material. Use the vault as evidence, and label anything from the web as web-sourced.
+- Search `Clippings/**` and `Topics/` for relevant material. Rank files by how often they mention the term (e.g. `rg -ci "<term>" Clippings | sort -t: -k2 -nr`) and read the top ones, not just the first hits. Vault clippings often hold numbers in the `Things` and body text, so check them before saying the vault has no data. Use the vault as evidence, and label anything from the web as web-sourced.
 - Fetch primary sources for any fact you state. Prefer official pages over commentary.
 
 ## Citing paths
@@ -21,11 +21,12 @@ Always cite vault paths from the vault root, e.g. `Clippings/Telegram/<file>.md`
 - Every finding carries a footnote; every footnote has a full URL or a vault path.
 - Keep "what a source states" separate from "independent observations". Fill Uncertainty, Counterevidence and Unresolved Gaps honestly, and write "None found" where that is true.
 - Filename: `Short_Title_With_Underscores.md`.
-- Never include scratch notes, tool logs or process commentary in the file.
+- Never include scratch notes, tool logs or process commentary in the file. This means no "Technical Decisions", "Issues Encountered" or "Visual/Browser Findings" sections and no trailing "update this file" line, even if older briefings have them.
+- Use plain Markdown only: no Obsidian callouts (`> [!info]`), no `==highlight==`, no backslash-escaped quotes. Use `[[wikilinks]]` in `matched_topics` and only for notes that exist in `Topics/`.
 
 ## Hard limits
 - Write only to `AI Summaries/Research/`. Never edit `Clippings/`, `Topics/`, `Templates/`, `Bases/`, `.code/` or `site/`.
-- Never push to `main`. Commit on a branch named `research/<short-title>` and open a pull request.
+- Never push to `main`. Commit on a branch named `research/<short-title>`, push it with `git push -u origin <branch>` (always with `-u origin`, so the branch tracks itself and never `main`), and open a pull request. Check with `git branch -vv` that the upstream is `origin/<branch>`.
 - Do not touch the Telegram or n8n capture pipeline.
 - Do not invent sources, quotes or figures. If you could not verify it, say so.
 
