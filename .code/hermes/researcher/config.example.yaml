@@ -1,21 +1,29 @@
-# Example Hermes config for the Researcher agent. Check key names with `hermes config check`
-# before use: they came from the Hermes docs and have not been tested against this vault.
+# Researcher agent: relevant parts of Hermes config.yaml (profile-level).
+# Key names come from the Hermes docs; confirm with `hermes config check`.
 model:
-  provider: openrouter
-  default: ~anthropic/claude-sonnet-latest   # needs >= 64K context
-fallback_providers: []                        # add a second OpenRouter model here
+  provider: ollama-launch          # or openrouter with ~anthropic/claude-sonnet-latest
+  default: gemma4:26b
+  ollama_num_ctx: 65536            # Hermes minimum; raise (e.g. 98304) if VRAM allows
 
 terminal:
   backend: docker
-  # Mount the vault clone read-only, then only the research folder writable.
-  # Adjust to your paths; see the Hermes docs for docker_volumes syntax.
+  cwd: /workspace
+  container_persistent: true       # delete the container after changing volumes
   docker_volumes:
-    - "/path/to/bw-knowledge-vault:/workspace:ro"
-    - "/path/to/bw-knowledge-vault/AI Summaries/Research:/workspace/AI Summaries/Research:rw"
+    # Whole vault read-only (this also makes .git read-only, so the agent cannot run git).
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault:/workspace/bw-knowledge-vault:ro"
+    # Only the research folder is writable. The host folder must already exist.
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault/AI Summaries/Research:/workspace/bw-knowledge-vault/AI Summaries/Research:rw"
+  docker_forward_env:
+    - OBSIDIAN_VAULT_PATH          # set to /workspace/bw-knowledge-vault (container path)
 
 skills:
   auto_load:
     - fieldwork-vault
 
 memory:
-  write_approval: true      # stop the agent saving stale notes about the vault
+  write_approval: true             # stop the agent saving stale notes about the vault
+
+# Keep this profile's tools minimal. Do not give the Researcher MCP servers that can write
+# (e.g. Monday.com). Read-only data servers such as AWR are fine if you want them.
+# mcp_servers: {}

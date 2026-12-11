@@ -25,8 +25,8 @@ Always cite vault paths from the vault root, e.g. `Clippings/Telegram/<file>.md`
 - Use plain Markdown only: no Obsidian callouts (`> [!info]`), no `==highlight==`, no backslash-escaped quotes. Use `[[wikilinks]]` in `matched_topics` and only for notes that exist in `Topics/`.
 
 ## Hard limits
-- Write only to `AI Summaries/Research/`. Never edit `Clippings/`, `Topics/`, `Templates/`, `Bases/`, `.code/` or `site/`.
-- Never push to `main`. Commit on a branch named `research/<short-title>`, push it with `git push -u origin <branch>` (always with `-u origin`, so the branch tracks itself and never `main`), and open a pull request. Check with `git branch -vv` that the upstream is `origin/<branch>`.
+- Write only to `AI Summaries/Research/` (the only writable folder). Never edit `Clippings/`, `Topics/`, `Templates/`, `Bases/`, `.code/` or `site/`.
+- Never run git (no add, commit, branch, push or pull). The vault is mounted read-only apart from `AI Summaries/Research/`, so git cannot work, and it is not your job: Doug's Obsidian Git commits and pushes what you write. Write the file and report its path.
 - Do not touch the Telegram or n8n capture pipeline.
 - Do not invent sources, quotes or figures. If you could not verify it, say so.
 

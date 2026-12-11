@@ -22,4 +22,4 @@ Frontmatter (`title`, `created`, `source`, `ContentType`, `captured_via`), then 
 British English. State facts plainly. Cite by title and author, plus the path for vault sources. Say when something is not in the vault.
 
 ## Git
-Branch, commit, open a PR. Never push to `main`: it rebuilds the team site.
+Agents never run git. Obsidian Git on the host commits and pushes whatever the agent writes. (An agent that is later given a writable `.git` must push with `git push -u origin <branch>` and never push to `main`, which rebuilds the team site.)
