@@ -1,0 +1,20 @@
+# Example Hermes config for the Brief Writer. Check key names with `hermes config check`
+# before use: they follow the Researcher's example and have not been tested.
+model:
+  provider: ollama            # local Gemma 4 first; switch to OpenRouter if it fails the test in README.md
+  default: gemma4:26b         # needs >= 64K context (num_ctx 65536)
+
+terminal:
+  backend: docker
+  # Vault read-only, and nothing writable: this agent writes no files.
+  docker_volumes:
+    - "/path/to/bw-knowledge-vault:/workspace/bw-knowledge-vault:ro"
+
+# Keep the profile's skills to the minimum. Do not load research-briefing or any Obsidian
+# markdown skill here: they tell the model to use callouts and highlights.
+skills:
+  auto_load: []
+  write_approval: true      # Hermes rewrites its own skills when asked
+
+memory:
+  write_approval: true
