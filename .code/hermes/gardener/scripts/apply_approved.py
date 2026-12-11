@@ -5,7 +5,7 @@ Usage: python3 -I scripts/apply_approved.py [vault_root] [--apply]
 Default is a dry run. Proposals live in 'AI Summaries/Gardener/Proposals/*.md'.
 A proposal is applied only if it contains the line '- [x] Approved'.
 Applied proposals move to 'AI Summaries/Gardener/Applied/<date>/'.
-A proposal containing '- [x] Rejected' is moved to 'Rejected/<date>/' and recorded in
+A proposal containing '- [x] Rejected' is moved to 'Rejected/<date>/' and recorded (with any 'Why rejected:' line) in
 'AI Summaries/Gardener/Decisions.md', which the collect script feeds back to the model.
 Writes only: Topics/, Bases/Articles.base, and the Gardener folder."""
 import datetime, glob, os, re, shutil, sys
@@ -101,14 +101,16 @@ for f in sorted(glob.glob(f"{PROP}/*.md")):
     if rejected:
         d = parse(text) or {}
         topic, kind = d.get("topic", ""), d.get("kind", "")
-        lines = [f"- rejected: {a} -> {topic}" for a in d.get("aliases", [])] if kind == "alias" else [f"- ignore: {a}" for a in d.get("aliases", [])]
+        why = re.search(r"^Why rejected:\s*(.+?)\s*$", text, re.M | re.I)
+        why = (" | why: " + why.group(1)) if why else ""
+        lines = [f"- rejected: {a} -> {topic}{why}" for a in d.get("aliases", [])] if kind == "alias" else [f"- ignore: {a}{why}" for a in d.get("aliases", [])]
         log.append(f"- {os.path.basename(f)}: rejected, recorded {len(lines)} decision(s)")
         if APPLY:
             os.makedirs(os.path.dirname(DECISIONS), exist_ok=True)
             new = not os.path.exists(DECISIONS)
             with open(DECISIONS, "a", encoding="utf-8", newline="\n") as fh:
                 if new:
-                    fh.write("# Gardener decisions\n\nEdit freely. `rejected: X -> Note` means X is not an alias of Note. `ignore: X` means never propose X.\n\n")
+                    fh.write("# Gardener decisions\n\nEdit freely. `rejected: X -> Note | why: reason` means X is not an alias of Note. `ignore: X` means never propose X. `rule: ...` is a general rule the gardener must follow.\n\n")
                 fh.write("\n".join(lines) + "\n")
             os.makedirs(REJ, exist_ok=True)
             shutil.move(f, os.path.join(REJ, os.path.basename(f)))

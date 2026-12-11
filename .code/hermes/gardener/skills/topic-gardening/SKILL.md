@@ -78,7 +78,7 @@ Reason: <why these terms mean the same, in terms of meaning, not a restatement o
 Clippings:
 - <clipping title>
 ```
-Only a person ticks the boxes. A ticked Rejected box is recorded in `Decisions.md` so the same idea is not proposed again. A separate step, `scripts/apply_approved.py`, applies ticked proposals (stub note, aliases, `Articles.base` view) in a run that has `Topics/` and `Bases/Articles.base` writable. You never apply proposals yourself.
+Only a person ticks the boxes. A ticked Rejected box is recorded in `Decisions.md` so the same idea is not proposed again. The person may add a `Why rejected:` line; treat it as a lesson and apply it to similar suggestions, not just that pair. `rule:` lines in `Decisions.md` are standing instructions. A separate step, `scripts/apply_approved.py`, applies ticked proposals (stub note, aliases, `Articles.base` view) in a run that has `Topics/` and `Bases/Articles.base` writable. You never apply proposals yourself.
 
 ## Before finishing a run
 Check each proposal: `kind` is `new-topic` or `alias`, the name has no `/ \ : * ? " < > | # ^ [ ]`, it collides with no existing note or alias, and for `alias` the note exists. After a person has applied proposals, `python3 .code/qa/vault_lint.py` (the QA linter) checks front matter, broken wikilinks and duplicate sources.
