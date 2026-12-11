@@ -25,7 +25,7 @@ For a plain question, answer in chat instead and do not write a file.
 2. **Check for an existing briefing.** Search `AI Summaries/Research/` for the same question. If one exists, say so and stop unless asked to update it. Never write a second file on the same question.
 3. **Search the vault first.** Run at least two differently worded searches over `Clippings/` and `Topics/`. Rank files by mentions (`rg -ci "<term>" Clippings | sort -t: -k2 -nr`) and read the top ones, including the `Things` section and tables. Do not claim the vault has no data until you have checked.
 4. **Research the web** for anything the vault lacks. Prefer official and primary sources. Fetch each page you cite.
-5. **Write the file** from `findings_template.md`: frontmatter (`created`, `type`, `status: draft`, `agent`, `research_question`, `matched_topics`) and the headings Summary, Findings, Uncertainty, Counterevidence, Unresolved Gaps, Sources.
+5. **Write the file** to the absolute path `/workspace/bw-knowledge-vault/AI Summaries/Research/<Short_Title>.md` (never a relative path), then `ls -l` it to confirm. Use `findings_template.md`: frontmatter (`created`, `type`, `status: draft`, `agent`, `research_question`, `matched_topics`) and the headings Summary, Findings, Uncertainty, Counterevidence, Unresolved Gaps, Sources.
 6. **Apply the `OUTPUT` constraints** from the handoff:
    - British English.
    - **Source marking:** end each footnote with `(read in full)`, `(read in part)` or `(not fetched)`.
