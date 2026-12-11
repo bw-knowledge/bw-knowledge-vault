@@ -15,7 +15,7 @@ Setup notes:
 - Model: try a local Gemma 4 first, because the job is a fixed template. Move up to a stronger OpenRouter model if it drops the OUTPUT spec or claims a source was read when it was not.
 - Output shape follows the research-subagent section of the `handoff` skill.
 
-Test plan:
+Test plan (cases and pass criteria are in `test-cases.md`):
 1. Give it the raw sources behind the six 11 Dec 2026 SEO Automations briefs (ChatGPT businesses, Search Console bots, Fact Hygiene, December Google updates, branded filter, Quality Rater Guidelines).
 2. Compare with the human-written briefs: all blocks present, word cap kept, "read in full / not opened" honest, no client names.
 
