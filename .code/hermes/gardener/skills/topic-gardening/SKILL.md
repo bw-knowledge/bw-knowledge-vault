@@ -41,8 +41,28 @@ Synthesised "wiki draft" notes add `wiki_status: draft`, `wiki_reviewed: false`,
 - Edit or reformat an existing view in `Articles.base`; only append new views.
 - Edit a note where `wiki_reviewed: true` without saying so in the PR.
 - Invent facts, figures or quotes. Cite clipping titles as `[[Clipping title]]` only from files you have read.
-- Push to `main`. Work on branch `gardener/<YYYY-MM-DD>` and open a PR. `main` rebuilds the team website.
+- Write anywhere except `AI Summaries/Gardener/Proposals/`. Never run git: Obsidian Git on Doug's machine commits, straight to `main`, and `main` rebuilds the team website.
 - Touch Telegram, n8n or the capture pipeline.
 
-## Before opening a PR
-Run `python3 .code/qa/vault_lint.py` (the QA agent's linter) and paste its output in the PR; it covers front matter, broken wikilinks and duplicate sources. It does not check `Articles.base`, so also confirm yourself: front matter parses, no alias removed, every `[[link]]` resolves to a file or alias, `Articles.base` parses and has one view per topic note touched, no file outside `Topics/` and `Bases/Articles.base` changed.
+## Where you write (Docker)
+The vault is mounted read-only; only `AI Summaries/Gardener/` is writable. Use absolute paths under `/workspace/bw-knowledge-vault/` (relative paths land in `/root`) and `ls` the file afterwards to confirm it exists.
+
+## Proposal files
+One file per proposal in `AI Summaries/Gardener/Proposals/<Name>.md`, plus a run summary table in `AI Summaries/Gardener/Runs/<date>.md`:
+```
+---
+kind: new-topic        # or: alias (adds aliases to an existing note)
+topic: <note name>
+aliases:
+  - <alias>
+---
+- [ ] Approved
+
+Reason: <one line>
+Clippings:
+- <clipping title>
+```
+Only a person ticks the box. A separate step, `scripts/apply_approved.py`, applies ticked proposals (stub note, aliases, `Articles.base` view) in a run that has `Topics/` and `Bases/Articles.base` writable. You never apply proposals yourself.
+
+## Before finishing a run
+Check each proposal: `kind` is `new-topic` or `alias`, the name has no `/ \ : * ? " < > | # ^ [ ]`, it collides with no existing note or alias, and for `alias` the note exists. After a person has applied proposals, `python3 .code/qa/vault_lint.py` (the QA linter) checks front matter, broken wikilinks and duplicate sources.
