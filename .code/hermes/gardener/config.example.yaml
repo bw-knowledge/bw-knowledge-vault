@@ -1,0 +1,29 @@
+# Topic gardener: relevant parts of Hermes config.yaml (profile-level). Mirrors the Researcher's.
+# Key names come from the Hermes docs; confirm with `hermes config check`.
+model:
+  provider: ollama-launch          # Gemma 4 is fine for housekeeping
+  default: gemma4:26b
+  ollama_num_ctx: 65536            # the collect script's output (~205 suggestions) fits comfortably
+
+terminal:
+  backend: docker
+  cwd: /workspace
+  container_persistent: true       # delete the container after changing volumes
+  docker_volumes:
+    # Whole vault read-only (also makes .git read-only, so the agent cannot run git).
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault:/workspace/bw-knowledge-vault:ro"
+    # Only the Gardener staging folder is writable. The host folder (with Proposals/ and Runs/ inside) must already exist.
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault/AI Summaries/Gardener:/workspace/bw-knowledge-vault/AI Summaries/Gardener:rw"
+
+skills:
+  auto_load:
+    - fieldwork-vault
+    - topic-gardening
+
+memory:
+  write_approval: true
+
+# Applying ticked proposals is NOT done by this profile. Run scripts/apply_approved.py yourself
+# (dry run first, then --apply) from a shell or a second profile where Topics/ and
+# Bases/Articles.base are writable. Never give the gardener profile those mounts.
+# mcp_servers: {}
