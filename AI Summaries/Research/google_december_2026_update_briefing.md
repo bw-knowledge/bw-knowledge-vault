@@ -1,27 +1,49 @@
-# Research Briefing: December 2026 Google Algorithm Update
+# Research Briefing: Google December 2026 Update Cycle
 
-**Research Question:** What is the status and nature of the December 2026 Google Algorithm Update?
+**Research Question:** What is the status of the Google December 2026 Spam and Core updates, and how do official reports compare to secondary sources?
 
-**Date:** 2026-12-09
+**Date:** 2026-12-11
 
 **Summary:**
-The December 2026 update cycle involves two distinct components: a confirmed Spam Update that began rolling out on December 8, 2026, and a preannounced Core Update aimed at improving the handling of complex queries and personalization. There is currently a discrepancy between Google's Search Status page and official communications regarding the live status of the Core Update.
+The December 2026 Google update cycle consists of a completed Spam Update and a preannounced Core Update. The Spam Update was exceptionally fast, completing its rollout within approximately 28 hours. While the Core Update is officially listed as "preannounced" and "not started" on the Google Search Status Dashboard, significant search volatility reported by industry sources suggests an unannounced rollout or testing may be underway.
 
-**Findings:**
-- **Spam Update:** A confirmed Spam Update began rolling out on December 8, 2026 [^1].
-- **Core Update Preannouncement:** Google has preannounced a December 2026 Core Update [^2].
-- **Core Update Focus:** The update focuses on improvements to how systems understand and rank relevant content, particularly for longer and more complex questions, and aims to improve personalized search results [^2].
-- **Status Discrepancy:** The Google Search Status page indicates that the December 2026 Core Update is active, but Google spokespeople have stated that the update is not yet live and will be announced when it starts rolling out [^2].
+## Findings
 
-**Uncertainty:**
-The exact rollout date for the December 2026 Core Update is currently unknown.
+| Event | Google Start (PST) | Google End/Status | Source | Read in Full/Part |
+|---|---|---|---|---|
+| December 2026 Spam Update | 8 Dec, 00:29 | 9 Dec, 04:45 (Resolved) | Google Search Status Dashboard | Full |
+| December 2026 Core Update | N/A (Preannounced 24 Nov) | Pending / Preannounced | Google Search Status Dashboard | Full |
+| December 2026 Spam Update | 8 Dec, 03:29 ET | 9 Dec, 07:43 ET | Search Engine Roundtable | Full |
 
-**Counterevidence:**
-While the Search Status page reports the update as active, official Google communications explicitly deny that the Core Update has commenced [^2].
+### **Spam Update Details**
+*   **Rollout:** Completed. The rollout was notably rapid, lasting approximately 1 day and 4 hours.
+*   **Scope:** Global application across all languages.
+*   **Verification:** Timestamps from Search Engine Roundtable (approx. 3:00 am ET start) align with Google's official PST timestamps (00:29 PST).
 
-**Unresolved Gaps:**
-The specific technical changes and the exact breadth of the impact on ranking systems have not yet been detailed.
+### **Core Update Details**
+*   **Status:** Officially, the Core Update has **not started** according to the Google Search Status Dashboard (listed as "Information/Preannounced").
+*   **Announcement:** Preannounced on 24 November 2026.
+*   **Volatility:** Despite official status, secondary sources (e.g., Search Engine Roundtable) report significant volatility, suggesting an unannounced release or testing in the wild.
+*   **Regulatory Context:** Google faces a deadline of 17 December 2026 to comply with the UK CMA's "Fair Ranking" conduct requirement, which necessitates transparency regarding material changes to ranking criteria.
 
-**Sources:**
-[^1]: https://pi-datametrics.com/blogs/google-algorithm-updates/
-[^2]: https://www.seroundtable.com/google-december-2026-core-update-42615.html
+### **Secondary Source Verification**
+*   **Marie Haynes:** Confirmed the rapid completion of the spam update on 9 Dec.
+*   **Search Engine Land (SEL):** Reported the spam update is complete and a core update is expected.
+
+## Uncertainty
+*   Whether current volatility is a result of the recently completed spam update or a "shadow" rollout of the core update.
+*   The exact window for the core update rollout beyond "December 2026".
+
+## Counterevidence
+*   Google's official status dashboard explicitly states the core update is "scheduled" and "not started," contradicting volatility-based speculation.
+
+## Unresolved Gaps
+*   Exact technical details of the core update's impact on personalisation and complex queries.
+
+## Sources
+[^1]: Google Search Status Dashboard (Incident `heo3hA3QQ3rnMjqxFW5z`).
+[^2]: Search Engine Roundtable (Dec 11, 2026 coverage).
+[^3]: Marie Haynes (via X/LinkedIn updates).
+[^4]: UK Competition and Markets Authority (CMA) - Fair Ranking Conduct Requirement documentation.
+
+Check the project's own AWR and GSC data separately.
