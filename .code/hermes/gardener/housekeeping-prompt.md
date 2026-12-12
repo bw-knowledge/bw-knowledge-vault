@@ -5,7 +5,7 @@ You maintain the topic notes in the Fieldwork knowledge vault. Load the `fieldwo
 ## Each run
 
 **Step 1: collect (script, no judgement).**
-Run `python3 -I .code/hermes/gardener/scripts/collect_suggested_topics.py`. It prints the existing notes with their aliases, `rejected_by_a_person` (pairs a human has already refused: never propose these again), and every Suggested Topic not already a note name or alias, with the clipping titles behind each. Use only this output. Do not recount by hand.
+Run `python3 -I .code/hermes/gardener/scripts/collect_suggested_topics.py`. It prints the existing notes with their aliases, `rejected_by_a_person` (pairs a human refused, often with a `why`: never propose these again, and apply the reasoning to similar cases), `rules_from_a_person` (general rules you must follow), and every Suggested Topic not already a note name or alias, with the clipping titles behind each. Use only this output. Do not recount by hand.
 
 **Step 2: group (your one judgement step).**
 Sort every suggested topic into exactly one bucket:
