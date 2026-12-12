@@ -29,7 +29,7 @@ Frontmatter (`title`, `created`, `source`, `ContentType`, `captured_via`), then 
 3. Try synonyms (e.g. GEO / AEO / LLM visibility / AI search).
 
 ## Writing files
-Inside the container the vault is at `/workspace/bw-knowledge-vault`. Write briefings only to the absolute path `/workspace/bw-knowledge-vault/AI Summaries/Research/`; relative paths resolve to `/root` and are lost. Confirm with `ls -l` after writing.
+Inside the container the vault is at `/workspace/bw-knowledge-vault`. Write only to the one writable folder your task or loaded skill names (e.g. briefings go to `/workspace/bw-knowledge-vault/AI Summaries/Research/`, Librarian reports to `/workspace/bw-knowledge-vault/AI Summaries/Librarian/`), always by absolute path; relative paths resolve to `/root` and are lost. Confirm with `ls -l` after writing.
 
 ## Style
 British English. State facts plainly. Cite by title and author, plus the path for vault sources. Say when something is not in the vault.
