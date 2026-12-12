@@ -1,0 +1,28 @@
+# Librarian: relevant parts of Hermes config.yaml (profile-level). Mirrors the Gardener's.
+# Key names come from the Hermes docs; confirm with `hermes config check`.
+model:
+  provider: ollama-launch          # Gemma 4 is enough: the script does the checking
+  default: gemma4:26b
+  ollama_num_ctx: 65536
+
+terminal:
+  backend: docker
+  cwd: /workspace
+  container_persistent: true       # delete the container after changing volumes
+  docker_volumes:
+    # Whole vault read-only (also makes .git read-only, so the agent cannot run git).
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault:/workspace/bw-knowledge-vault:ro"
+    # Only the Librarian report folder is writable. The host folder must already exist.
+    - "C:/Users/Doug/Documents/Coding/Claude/Hermes-Workspace/bw-knowledge-vault/AI Summaries/Librarian:/workspace/bw-knowledge-vault/AI Summaries/Librarian:rw"
+
+skills:
+  auto_load:
+    - fieldwork-vault
+    - vault-lint
+
+memory:
+  write_approval: true
+
+# Schedule: weekly, Monday 07:00 UK, with a prompt such as "Run the vault-lint skill."
+# No web search, browser or MCP servers. Fixes (case-mismatched links, missing captured_via)
+# are made by you in Obsidian; an apply script like the Gardener's can come later.
