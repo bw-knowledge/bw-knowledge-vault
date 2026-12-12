@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 1 of the gardener: list every Suggested Topic, cleaned and de-duplicated. Read-only.
 Usage: python3 .code/hermes/gardener/scripts/collect_suggested_topics.py [vault_root]
-Prints JSON: {"existing": {note: [aliases]}, "suggested": {topic: [clipping titles]}}"""
+Prints JSON: {"existing", "rejected_by_a_person": {note: [aliases]}, "suggested": {topic: [clipping titles]}}"""
 import glob, json, os, re, sys
 
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -14,6 +14,16 @@ for f in sorted(glob.glob("Topics/*.md")):
     existing[os.path.basename(f)[:-3]] = re.findall(r"^\s+-\s+(.+?)\s*$", m.group(1), re.M) if m else []
 known = {n.lower() for n in existing} | {a.lower() for al in existing.values() for a in al}
 
+rejected, ignore = [], set()
+if os.path.exists("AI Summaries/Gardener/Decisions.md"):
+    for line in open("AI Summaries/Gardener/Decisions.md", encoding="utf-8"):
+        m = re.match(r"^- rejected:\s*(.+?)\s*->\s*(.+?)\s*$", line)
+        if m:
+            rejected.append({"suggestion": m.group(1), "not_an_alias_of": m.group(2)})
+        m = re.match(r"^- ignore:\s*(.+?)\s*$", line)
+        if m:
+            ignore.add(m.group(1).lower())
+
 suggested = {}
 for f in sorted(glob.glob("Clippings/**/*.md", recursive=True)):
     t = open(f, encoding="utf-8", errors="replace").read()
@@ -23,8 +33,8 @@ for f in sorted(glob.glob("Clippings/**/*.md", recursive=True)):
     title = (re.search(r'^title:\s*"?(.*?)"?\s*$', t, re.M) or [None, os.path.basename(f)])[1]
     for raw in m.group(1).split(","):
         s = re.sub(r"\[\[|\]\]", "", raw).split("|")[-1].strip()
-        if s and s.lower() not in known:
+        if s and s.lower() not in known and s.lower() not in ignore:
             suggested.setdefault(s.lower(), {"name": s, "clippings": []})["clippings"].append(title)
 
-print(json.dumps({"existing": existing,
+print(json.dumps({"existing": existing, "rejected_by_a_person": rejected,
                   "suggested": {v["name"]: v["clippings"] for v in suggested.values()}}, indent=1))

@@ -5,6 +5,8 @@ Usage: python3 -I scripts/apply_approved.py [vault_root] [--apply]
 Default is a dry run. Proposals live in 'AI Summaries/Gardener/Proposals/*.md'.
 A proposal is applied only if it contains the line '- [x] Approved'.
 Applied proposals move to 'AI Summaries/Gardener/Applied/<date>/'.
+A proposal containing '- [x] Rejected' is moved to 'Rejected/<date>/' and recorded in
+'AI Summaries/Gardener/Decisions.md', which the collect script feeds back to the model.
 Writes only: Topics/, Bases/Articles.base, and the Gardener folder."""
 import datetime, glob, os, re, shutil, sys
 
@@ -14,7 +16,9 @@ root = os.path.abspath(args[0] if args else ".")
 os.chdir(root)
 PROP = "AI Summaries/Gardener/Proposals"
 DONE = os.path.join("AI Summaries/Gardener/Applied", datetime.date.today().isoformat())
-BAD = set('/\\:*?"<>|#^[]')
+BAD = set('/\\:*?"<>|#^[]&;')
+REJ = os.path.join("AI Summaries/Gardener/Rejected", datetime.date.today().isoformat())
+DECISIONS = "AI Summaries/Gardener/Decisions.md"
 log = []
 
 def front(text):
@@ -74,6 +78,7 @@ def new_topic(name, aliases):
     names = {os.path.basename(f)[:-3].lower() for f in glob.glob("Topics/*.md")}
     if name.lower() in names:
         return f"skipped: '{name}' collides with an existing note name"
+    aliases = [a for a in aliases if a.lower() != name.lower()]
     block = "".join(f"  - {a}\n" for a in aliases)
     stub = f"---\naliases:\n{block}---\n\n# Resources \n\n![[Articles.base#{name}]]\n"
     base = open("Bases/Articles.base", encoding="utf-8").read()
@@ -88,7 +93,27 @@ def new_topic(name, aliases):
 
 for f in sorted(glob.glob(f"{PROP}/*.md")):
     text = open(f, encoding="utf-8").read()
-    if not re.search(r"^- \[[xX]\] Approved\s*$", text, re.M):
+    approved = re.search(r"^- \[[xX]\] Approved\s*$", text, re.M)
+    rejected = re.search(r"^- \[[xX]\] Rejected\s*$", text, re.M)
+    if approved and rejected:
+        log.append(f"- INVALID (ticked both Approved and Rejected), left in place: {os.path.basename(f)}")
+        continue
+    if rejected:
+        d = parse(text) or {}
+        topic, kind = d.get("topic", ""), d.get("kind", "")
+        lines = [f"- rejected: {a} -> {topic}" for a in d.get("aliases", [])] if kind == "alias" else [f"- ignore: {a}" for a in d.get("aliases", [])]
+        log.append(f"- {os.path.basename(f)}: rejected, recorded {len(lines)} decision(s)")
+        if APPLY:
+            os.makedirs(os.path.dirname(DECISIONS), exist_ok=True)
+            new = not os.path.exists(DECISIONS)
+            with open(DECISIONS, "a", encoding="utf-8", newline="\n") as fh:
+                if new:
+                    fh.write("# Gardener decisions\n\nEdit freely. `rejected: X -> Note` means X is not an alias of Note. `ignore: X` means never propose X.\n\n")
+                fh.write("\n".join(lines) + "\n")
+            os.makedirs(REJ, exist_ok=True)
+            shutil.move(f, os.path.join(REJ, os.path.basename(f)))
+        continue
+    if not approved:
         log.append(f"- not ticked: {os.path.basename(f)}")
         continue
     d = parse(text)

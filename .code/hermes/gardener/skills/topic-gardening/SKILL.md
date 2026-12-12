@@ -46,7 +46,12 @@ Synthesised "wiki draft" notes add `wiki_status: draft`, `wiki_reviewed: false`,
 2. A new view in `Bases/Articles.base` named exactly `<Name>`, copied from an existing view such as Chunking, with `file.hasLink("Topics/<Name>.md")`.
 3. Check the name does not collide with an existing note or alias (case-insensitive).
 
+## Alias vs related
+An alias means the same thing: you could swap one for the other in a sentence. Related is not an alias (Brand Visibility is not Brand Sentiment; Search analytics is not Data Analysis). A broader or partly overlapping term is not an alias either (Search Engine Marketing includes paid search, so is not SEO). When in doubt, do not propose it.
+
 ## Never
+- Propose a name containing `&`, `;` or the other filename-unsafe characters (use "and").
+- Put an alias equal to the topic's own name, or propose a new topic from a single clipping.
 - Delete or rename a topic note, or remove an alias.
 - Edit or reformat an existing view in `Articles.base`; only append new views.
 - Edit a note where `wiki_reviewed: true` without saying so in the PR.
@@ -67,12 +72,13 @@ aliases:
   - <alias>
 ---
 - [ ] Approved
+- [ ] Rejected
 
-Reason: <one line>
+Reason: <why these terms mean the same, in terms of meaning, not a restatement of the decision>
 Clippings:
 - <clipping title>
 ```
-Only a person ticks the box. A separate step, `scripts/apply_approved.py`, applies ticked proposals (stub note, aliases, `Articles.base` view) in a run that has `Topics/` and `Bases/Articles.base` writable. You never apply proposals yourself.
+Only a person ticks the boxes. A ticked Rejected box is recorded in `Decisions.md` so the same idea is not proposed again. A separate step, `scripts/apply_approved.py`, applies ticked proposals (stub note, aliases, `Articles.base` view) in a run that has `Topics/` and `Bases/Articles.base` writable. You never apply proposals yourself.
 
 ## Before finishing a run
 Check each proposal: `kind` is `new-topic` or `alias`, the name has no `/ \ : * ? " < > | # ^ [ ]`, it collides with no existing note or alias, and for `alias` the note exists. After a person has applied proposals, `python3 .code/qa/vault_lint.py` (the QA linter) checks front matter, broken wikilinks and duplicate sources.
