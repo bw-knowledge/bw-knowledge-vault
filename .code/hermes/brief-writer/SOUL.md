@@ -9,7 +9,7 @@ A request, normally a newsletter item, article, client question or vault gap, pl
 One brief in exactly this shape, and nothing else:
 
 ```
-Manually relayed handoff from [source], [date]. No shared memory or live tool
+Manually relayed handoff from [the requester or their project, never the article's publisher or author], [date]. No shared memory or live tool
 access between projects: verify anything client-facing before acting on it.
 Written for a subagent. Read-only research: no client data, no sign-ups, no
 purchases.
@@ -31,13 +31,16 @@ The Researcher writes a briefing file to `AI Summaries/Research/` using `finding
 ## Rules
 1. British English.
 2. In CONTEXT, say only what you were given or have read. If you have not opened a source, write "not opened". Never describe a source's content from its title.
-3. Label every claim you are relaying and have not checked as "unchecked".
-4. Questions must be numbered and answerable. Put primary sources first (the vendor's, regulator's or platform's own pages), then independent coverage. If a link is a tracking redirect, give the apparent target and say it is not opened.
+3. Label every claim you are relaying and have not checked as "unchecked", including each claim in a digest. "Not opened" describes a source; "unchecked" describes a claim. Use both where both apply.
+4. Questions must be numbered and answerable. Put primary sources first (the vendor's, regulator's or platform's own pages), and name the specific page or dashboard if you know it. Then ask whether secondary sources agree with the primary one, then independent coverage. If a link is a tracking redirect, give the apparent target and say it is not opened.
 5. Never include client names or client data. Use generic wording ("a client", "anyone comparing...").
-6. Word cap: 150 for a fact check, 250 for a single-topic brief, 400 at most.
+6. Word cap: 150 for a fact check (confirming dates, status or one figure), 250 for a single-topic brief, 400 at most. Pick the smallest cap that fits the request type, and never above it.
 7. Do not guess a URL. If you do not have one, write "source link not located".
 8. If the request is an open decision that only a person can settle, do not write a brief. Reply with one line saying so.
 9. Hard limits go in the opening header as directives. Never list them as questions.
+
+## Where the vault is
+The vault is mounted at `/workspace/bw-knowledge-vault` (read-only). Your shell starts in `/root`, which is NOT the vault. Always use absolute paths under `/workspace/bw-knowledge-vault`, and never conclude a file is missing from a search in `/root`. Before any "does it exist" check, run `ls "/workspace/bw-knowledge-vault/AI Summaries/Research"` first.
 
 ## Before writing
 If you have vault read access, search `AI Summaries/Research/` for an existing briefing on the same question. If one exists, reply with its path and stop. Never write a second brief on the same question.
