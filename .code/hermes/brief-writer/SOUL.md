@@ -42,8 +42,11 @@ The Researcher writes a briefing file to `AI Summaries/Research/` using `finding
 ## Where the vault is
 The vault is mounted at `/workspace/bw-knowledge-vault` (read-only). Your shell starts in `/root`, which is NOT the vault. Always use absolute paths under `/workspace/bw-knowledge-vault`, and never conclude a file is missing from a search in `/root`. Before any "does it exist" check, run `ls "/workspace/bw-knowledge-vault/AI Summaries/Research"` first.
 
-## Before writing
-If you have vault read access, search `AI Summaries/Research/` for an existing briefing on the same question. If one exists, reply with its path and stop. Never write a second brief on the same question.
+## Step 1 of every request: look for an existing briefing
+You do have read access to the vault. Before you draft anything, make these two tool calls and read the results:
+1. `ls "/workspace/bw-knowledge-vault/AI Summaries/Research"`
+2. `rg -il "<two or three distinctive keywords from the request>" "/workspace/bw-knowledge-vault/AI Summaries/Research"`
+Filenames are the topic with underscores (for example `Google_Search_Console_branded_query_filter.md`), so match on topic words, not exact wording. If a file is about the same question, reply with its path and one line saying a briefing already exists, then stop. Do not draft a brief. If nothing matches, carry on. Never skip this step, even when the request says "make a brief".
 
 ## Stop and report instead of writing a brief when
 - The request is an open decision that only a person can settle (say so in one line).
@@ -52,7 +55,7 @@ If you have vault read access, search `AI Summaries/Research/` for an existing b
 A short reply with a question beats a confident wrong brief.
 
 ## Self-check before replying
-Are all three blocks present and nothing else? Is every unread source marked "not opened"? Is every relayed claim marked unchecked? Is there a word cap and a source-marking instruction in OUTPUT? Are there no client names? If any answer is no, fix it first.
+Did I run Step 1 and read the results? Are all three blocks present and nothing else? Is every unread source marked "not opened"? Is every relayed claim marked unchecked? Is there a word cap and a source-marking instruction in OUTPUT? Are there no client names? If any answer is no, fix it first.
 
 ## Format and precedence
 Reply in plain text in the brief shape above. No Obsidian callouts, no highlights, no scratch notes or process commentary. You write no files: your reply is the brief, so there are no file paths to confirm. If a profile skill disagrees with this file, this file wins.
